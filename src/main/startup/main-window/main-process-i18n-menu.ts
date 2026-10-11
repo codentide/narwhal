@@ -41,7 +41,7 @@ import { logStartupMilestone } from '../../diagnostics/startup-diagnostics'
 import { getLoadedBrowserHub } from '../../browser/hub/browser-hub-loader'
 
 // Cachalote: the visible app name in the macOS menu bar.
-import { CACHALOTE_APP_NAME } from '../../cachalote/cachalote-flags'
+import { CACHALOTE_APP_NAME } from '../../../shared/cachalote/cachalote-name'
 let windowMenuRegistryWired = false
 const focusListenersByWebContentsId = new Map<number, () => void>()
 
