@@ -1,4 +1,4 @@
-import { app, BrowserWindow } from 'electron'
+import { BrowserWindow } from 'electron'
 import { MAIN_WINDOW_KEY } from '../../../shared/window-ownership/window-claims'
 import { setMainUiLanguage } from '../../i18n/main-i18n'
 import {
@@ -40,6 +40,8 @@ import {
 import { logStartupMilestone } from '../../diagnostics/startup-diagnostics'
 import { getLoadedBrowserHub } from '../../browser/hub/browser-hub-loader'
 
+// Cachalote: the visible app name in the macOS menu bar.
+import { CACHALOTE_APP_NAME } from '../../cachalote/cachalote-flags'
 let windowMenuRegistryWired = false
 const focusListenersByWebContentsId = new Map<number, () => void>()
 
@@ -110,7 +112,7 @@ export async function initializeMainProcessI18nAndMenu(): Promise<void> {
   logStartupMilestone('i18n-ready')
   wireWindowMenuRegistrySync()
   registerAppMenu({
-    appMenuLabel: state.devInstanceIdentity?.name ?? app.name,
+    appMenuLabel: state.devInstanceIdentity?.name ?? CACHALOTE_APP_NAME,
     ...getAppMenuQuitHandlers(),
     onCheckForUpdates: (options) => {
       runUserInitiatedUpdateCheck(options)
