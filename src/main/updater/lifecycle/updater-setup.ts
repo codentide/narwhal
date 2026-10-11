@@ -44,6 +44,7 @@ import type {
 } from './updater-state'
 import { resolveWindowsUpdateInstallDirectory } from './windows-update-install-directory'
 
+import { CACHALOTE_AUTO_UPDATE_DISABLED } from '../cachalote/cachalote-flags'
 export type UpdaterSetupOptions = UpdateNudgeStore &
   UpdaterSettingsSource & {
     getMainWindow?: () => BrowserWindow | null
@@ -230,6 +231,10 @@ export class UpdaterSetup {
       return
     }
 
+    // Cachalote: same early exit as an unpackaged build; see cachalote-flags.ts.
+    if (CACHALOTE_AUTO_UPDATE_DISABLED) {
+      return
+    }
     const autoUpdater = feed.autoUpdater()
     configureMacShipItScheduling()
     // Start automatic downloads after Orca publishes the offer and finishes release checks.
