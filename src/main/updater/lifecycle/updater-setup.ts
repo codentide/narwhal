@@ -37,7 +37,8 @@ import type {
 } from './updater-state'
 import { getGenericUpdateFeedOptions } from '../updater-generic-feed-options'
 
-import { CACHALOTE_AUTO_UPDATE_DISABLED } from '../cachalote/cachalote-flags'
+import { CACHALOTE_AUTO_UPDATE_DISABLED } from '../../cachalote/cachalote-flags'
+import { startCachaloteBackgroundChecks } from '../../cachalote/cachalote-self-update'
 export type UpdaterSetupOptions = {
   getMainWindow?: () => BrowserWindow | null
   getLastUpdateCheckAt?: () => number | null
@@ -190,6 +191,7 @@ export class UpdaterSetup extends UpdaterDownloadInstall {
 
     // Cachalote: same early exit as an unpackaged build; see cachalote-flags.ts.
     if (CACHALOTE_AUTO_UPDATE_DISABLED) {
+      startCachaloteBackgroundChecks()
       return
     }
     const autoUpdater = this.getAutoUpdater()
