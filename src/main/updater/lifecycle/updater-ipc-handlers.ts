@@ -10,6 +10,8 @@ import { updaterErrorMessage } from './updater-coded-error'
 import { updaterCodedMessage } from '../../../shared/updater/updater-failure-copy'
 import { getLoadedUpdateStatus, loadUpdaterService } from '../updater-service-slot'
 import { ensureAutoUpdaterConfigured } from './main-window-updater'
+// Cachalote: the update card's Update button.
+import { registerCachaloteUpdateHandlers } from '../../cachalote/cachalote-self-update'
 
 const UPDATER_IPC_CHANNELS = [
   'updater:getStatus',
@@ -26,6 +28,8 @@ const UPDATER_IPC_CHANNELS = [
 ] as const
 
 export function registerUpdaterHandlers(): void {
+  // Cachalote
+  registerCachaloteUpdateHandlers()
   for (const channel of UPDATER_IPC_CHANNELS) {
     ipcMain.removeHandler(channel)
   }
