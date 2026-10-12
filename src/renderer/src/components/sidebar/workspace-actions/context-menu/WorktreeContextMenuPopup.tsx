@@ -28,6 +28,8 @@ import {
 } from './WorktreeContextMenuSubMenus'
 import { shouldRevealWorktreeDeveloperMenu } from './worktree-context-menu-policy'
 import { WorktreeHandToBotMenuItem } from '@/components/bots/hand-to-bot/WorktreeHandToBotMenuItem'
+// Cachalote: feature groups.
+import { WorktreeGroupMenuItems } from '../../../../cachalote/worktree-groups/WorktreeGroupMenuItems'
 import {
   shouldShowWorktreeContextMenuDeleteShortcut,
   useWorktreeContextMenuDeleteShortcut
@@ -191,6 +193,8 @@ export function WorktreeContextMenuPopup({
             onAssignWorkspaceStatus={handleAssignWorkspaceStatus}
             workspaceStatuses={workspaceStatuses}
           />
+          {/* Cachalote: feature groups, below the workspace status. */}
+          <WorktreeGroupMenuItems targets={model.activeContextWorktrees} disabled={isDeleting} />
           {!isMultiContext && (
             <WorktreeHandToBotMenuItem worktree={worktree} disabled={isDeleting} />
           )}

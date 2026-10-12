@@ -1,4 +1,6 @@
 import { selectWslHostsServing } from '../../../../runtime/hosts/wsl/use-wsl-hosts-enabled'
+// Cachalote: feature groups.
+import { useWorktreeGroupsStore } from '../../../../cachalote/worktree-groups/worktree-groups-store'
 import { useCallback, useMemo, useState } from 'react'
 import { persistedUIValuesEqual } from '../../../../../../shared/collections/persisted-ui-equality'
 import { useShallow } from 'zustand/react/shallow'
@@ -105,6 +107,10 @@ export function useSidebarSectionRows(args: SectionRowsArgs) {
   const workspaceHostOrder = useAppStore((s) => s.workspaceHostOrder)
   const { setWorkspaceHostOrder } = getAppStoreState()
 
+  // Cachalote: data-only view so actions never rebuild the rows.
+  const worktreeGroups = useWorktreeGroupsStore(
+    useShallow((s) => ({ groups: s.groups, membership: s.membership, collapsed: s.collapsed }))
+  )
   // Why: manual header order is bound to state.repos; Recent/Smart derive order from the sorted worktree stream.
   const allRepoIds = useMemo(() => repos.map((r) => r.id), [repos])
   const repoOrder = useMemo(() => getLogicalRepoOrderRankById(allRepoIds), [allRepoIds])
@@ -172,6 +178,8 @@ export function useSidebarSectionRows(args: SectionRowsArgs) {
         hostLabelById,
         defaultHostId,
         pinnedDisplayPolicy: args.pinnedDisplayPolicy,
+        // Cachalote: worktree groups
+        worktreeGroups,
         filterRepoIds: args.filterRepoIds,
         hiddenProjects: indexHiddenProjects(repos, defaultHostId)
       }),
@@ -199,6 +207,8 @@ export function useSidebarSectionRows(args: SectionRowsArgs) {
       pendingCreations,
       hostLabelById,
       args.pinnedDisplayPolicy,
+      // Cachalote: worktree groups
+      worktreeGroups,
       args.filterRepoIds
     ]
   )
