@@ -42,8 +42,6 @@ import { getLoadedBrowserHub } from '../../browser/hub/browser-hub-loader'
 
 // Cachalote: the visible app name in the macOS menu bar.
 import { CACHALOTE_APP_NAME } from '../../../shared/cachalote/cachalote-name'
-import { CACHALOTE_AUTO_UPDATE_DISABLED } from '../../cachalote/cachalote-flags'
-import { runCachaloteUpdateCheck } from '../../cachalote/cachalote-self-update'
 let windowMenuRegistryWired = false
 const focusListenersByWebContentsId = new Map<number, () => void>()
 
@@ -117,11 +115,6 @@ export async function initializeMainProcessI18nAndMenu(): Promise<void> {
     appMenuLabel: state.devInstanceIdentity?.name ?? CACHALOTE_APP_NAME,
     ...getAppMenuQuitHandlers(),
     onCheckForUpdates: (options) => {
-      // Cachalote: updates come from cachalote-sync, not upstream's feed.
-      if (CACHALOTE_AUTO_UPDATE_DISABLED) {
-        runCachaloteUpdateCheck()
-        return
-      }
       runUserInitiatedUpdateCheck(options)
     },
     onBeforeReload: ({ ignoreCache, webContentsId }) => {
