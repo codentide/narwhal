@@ -27,6 +27,12 @@ type WorktreeDragUnitRow =
   | { type: 'pending-creation' }
   | { type: 'folder-workspace' }
   | { type: 'project-window-marker' }
+  // Cachalote: feature groups.
+  | {
+      type: 'cachalote-worktree-group'
+      memberHostKeys: readonly string[]
+      collapsed: boolean
+    }
 
 /** The dragged card's workspace parent rows, whose children it can reorder among. */
 function getSplitParentIndexes(
@@ -115,6 +121,27 @@ export function getWorktreeDragUnitGroups(
       if (row.type === 'folder-workspace') {
         folderChildUnit = { units: [], depth: Number.POSITIVE_INFINITY }
         split = null
+      }
+      continue
+    }
+    // Cachalote: a feature group drags as one unit; its depth-1 members attach to it below.
+    if (row.type === 'cachalote-worktree-group') {
+      folderChildUnit = null
+      split = null
+      const groupSectionKey = hostScopedDragGroupKey(ALL_GROUP_KEY, hostHeaderKey)
+      if (!current || (!current.fromHeader && current.key !== groupSectionKey)) {
+        current = { key: groupSectionKey, units: [], fromHeader: false }
+        groups.push({
+          key: current.key,
+          units: current.units,
+          worktreeIds: current.units.map((unit) => unit.worktreeId)
+        })
+      }
+      if (row.memberHostKeys[0]) {
+        current.units.push({
+          worktreeId: row.memberHostKeys[0],
+          worktreeIds: row.collapsed ? [...row.memberHostKeys] : []
+        })
       }
       continue
     }

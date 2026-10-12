@@ -71,6 +71,9 @@ export function getRowHostId(row: Row, defaultHostId: ExecutionHostId): Executio
       return row.hostId
     case 'header':
       return row.repo ? getRepoExecutionHostIdOrDefault(row.repo, defaultHostId) : null
+    // Cachalote: a feature group can span hosts; its members carry their own.
+    case 'cachalote-worktree-group':
+      return null
   }
 }
 

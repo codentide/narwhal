@@ -60,7 +60,9 @@ export function getWorktreeDragGroups(rows: HostSectionRow[]): WorktreeDragGroup
       row.type === 'new-external-worktrees-inbox' ||
       row.type === 'pending-creation' ||
       row.type === 'folder-workspace' ||
-      row.type === 'project-window-marker'
+      row.type === 'project-window-marker' ||
+      // Cachalote: its members follow as ordinary rows of this section.
+      row.type === 'cachalote-worktree-group'
     ) {
       continue
     }

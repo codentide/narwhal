@@ -6,6 +6,8 @@ import type { Repo } from '../repository/repo-types'
 import type { DetectedWorktree, WorkspaceStatus, Worktree } from '../worktree/types'
 import type { ExecutionHostId } from '../execution-host/execution-host'
 import type { PRGroupKey } from '../workspace-view/workspace-pr-groups'
+// Cachalote: feature group row.
+import type { CachaloteWorktreeGroupRow } from '../cachalote/worktree-groups/worktree-group-rows'
 
 /** A child workspace on its own host: worktree IDs can repeat across paired hosts. */
 export type LineageChildRef = { readonly id: string; readonly hostId: ExecutionHostId }
@@ -170,6 +172,8 @@ export type Row =
   | PendingCreationRow
   | FolderWorkspaceRow
   | ProjectWindowMarkerRow
+  // Cachalote
+  | CachaloteWorktreeGroupRow
 
 /** The registration a project header reorders by, or none for a repeated copy. */
 export function getHeaderDragRepo(row: GroupHeaderRow): Repo | undefined {
