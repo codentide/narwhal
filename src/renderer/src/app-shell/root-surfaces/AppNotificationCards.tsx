@@ -20,6 +20,8 @@ import { StarNagCard } from '../../components/star-nag/StarNagCard'
 import { WorkspaceCleanupRunCard } from '../../components/workspace-cleanup/removal/run/WorkspaceCleanupRunCard'
 import { isMainWindow } from '@/lib/workspace/ownership/window-ownership-client'
 import { OverlayBoundary } from './app-root-surface-boundaries'
+// Cachalote: update card.
+import { CachaloteUpdateCard } from '../../cachalote/update/CachaloteUpdateCard'
 import { useAppStoreFieldsWhen, useAppStoreKey } from '@/store/use-app-store-keys'
 
 const AgentCliUpdateCard = lazy(() =>
@@ -154,6 +156,8 @@ export function AppNotificationCards({
         </OverlayBoundary>
       ) : null}
       <NotificationCardStack>
+      {/* Cachalote: own update flow (cachalote-sync); upstream's card stays idle. */}
+      <CachaloteUpdateCard />
         {stackIntro ? intro : null}
         {mainWindow && chatUiHereCornerCardOpen ? (
           <Suspense fallback={null}>
