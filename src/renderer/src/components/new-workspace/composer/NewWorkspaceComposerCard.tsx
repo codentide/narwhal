@@ -25,6 +25,8 @@ import {
   ComposerRunTarget,
   NewWorkspaceComposerProjectSection
 } from './NewWorkspaceComposerProjectSection'
+// Cachalote: pick the worktree group while creating.
+import { ComposerWorktreeGroupField } from '../../../cachalote/worktree-groups/ComposerWorktreeGroupField'
 import {
   EMPTY_EPHEMERAL_VM_RECIPES,
   EMPTY_PROJECT_HOST_SETUP_OPTIONS,
@@ -349,6 +351,8 @@ export default function NewWorkspaceComposerCard(
     />
   )
   const memberBranchesSection = (
+        {/* Cachalote: only worktree creations go through the group binding. */}
+        {props.selectedRepoIsGit ? <ComposerWorktreeGroupField /> : null}
     <ComposerMemberBaseBranchesSection
       key={JSON.stringify([
         selectedProjectId ?? selectedRepoProjectId,

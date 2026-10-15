@@ -1,3 +1,5 @@
+// Cachalote: file the created worktree under the composer's worktree group.
+import { applyComposerWorktreeGroup } from '../../../cachalote/worktree-groups/composer-worktree-group'
 import { prepareWorktreeCreationHooks, setupCreateArgs } from './worktree-creation-hook-preparation'
 import { useAppStore } from '@/store/index'
 import { appStoreActions } from '@/store/actions'
@@ -156,6 +158,7 @@ export async function executeWorktreeCreation(
   }
   // The VM's checkout is now this workspace (or its project), so the sidebar may list it.
   releaseVmCreateCheckout(creationId)
+  applyComposerWorktreeGroup(creationId, worktree.id) // Cachalote: composer worktree group
   await attachEphemeralVmRuntimeToWorkspace(preparedRequest, worktree.id)
 
   // Remote/paired-server creates bypass local IPC claiming; claim into this workspace window before checking owner.
