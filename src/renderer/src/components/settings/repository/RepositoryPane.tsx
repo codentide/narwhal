@@ -23,6 +23,9 @@ import { SettingsGroup } from '../section-layout/SettingsGroup'
 import { RepositorySidebarVisibilitySection } from './RepositorySidebarVisibilitySection'
 import { RepositoryRemoveProjectSection } from './RepositoryRemoveProjectSection'
 import { matchesSettingsSearch } from '../search/settings-search'
+// Cachalote: per-project branch name format.
+import { BranchFormatSettingsSection } from '../../../cachalote/branch-format/BranchFormatSettingsSection'
+import { BRANCH_FORMAT_SEARCH_ENTRY } from '../../../cachalote/branch-format/branch-format-settings'
 import { useAppStore } from '@/store/index'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
 import { getRepositoryPaneSearchMetadata } from './repository-search'
@@ -282,6 +285,12 @@ export function RepositoryPane({
         key={`sparse-presets:${getRepoHostIdentity(repo)}`}
         repo={repo}
       />
+    ) : null,
+    // Cachalote: per-project branch name format.
+    !isFolder &&
+    (forceFullPaneForRepoMatch ||
+      matchesSettingsSearch(searchQuery, BRANCH_FORMAT_SEARCH_ENTRY)) ? (
+      <BranchFormatSettingsSection key={`cachalote-branch-format:${repo.id}`} repo={repo} />
     ) : null,
     forceFullPaneForRepoMatch || matchesSettingsSearch(searchQuery, mcpEntries) ? (
       <RepositoryMcpSection key={`mcp-configs:${selectedHostId}:${repo.id}`} repo={repo} />
