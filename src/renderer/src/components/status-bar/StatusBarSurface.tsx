@@ -15,6 +15,8 @@ import { WorkspaceCleanupStatusChip } from '../workspace-cleanup/removal/run/Wor
 import { TOGGLE_FLOATING_TERMINAL_EVENT } from '@/store/workspaces/floating/floating-workspace-open-intent'
 import { FloatingTerminalIconContextMenu } from '@/components/floating-terminal/trigger/FloatingTerminalIconContextMenu'
 import { CLOSE_ALL_CONTEXT_MENUS_EVENT } from '@/lib/overlay-interaction/close-all-context-menus'
+// Cachalote: Sonar slots.
+import { LiveStatusSegment } from '../../cachalote/live/LiveStatusSegment'
 import { useStatusBarController } from './composition/use-status-bar-controller'
 import { StatusBarUsageArea } from './StatusBarUsageArea'
 import { usePublishStatusBarUsageView } from './usage/status-bar-usage-view'

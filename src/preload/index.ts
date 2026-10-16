@@ -64,6 +64,8 @@ import { petApi } from './api/pets/pet-bridge'
 import { petWindowApi } from './api/pets/pet-window-bridge'
 import { appIconApi } from './api/window-ui/app-icon-bridge'
 import { browserPasswordsApi } from './api/browser/browser-passwords-bridge'
+// Cachalote: Sonar slots.
+import { cachaloteLiveApi } from './api/cachalote-live-bridge'
 import { browserApi } from './api/browser/browser-bridge'
 import { emulatorApi } from './api/emulator/emulator-bridge'
 import { hooksApi } from './api/agent-hooks/hooks-bridge'
@@ -185,6 +187,8 @@ const api = {
   avatarGeneration: avatarGenerationApi,
   skills: skillsApi,
   pet: petApi,
+  // Cachalote: Sonar slots.
+  cachaloteLive: cachaloteLiveApi,
   petWindow: petWindowApi,
   appIcon: appIconApi,
   browser: browserApi,
