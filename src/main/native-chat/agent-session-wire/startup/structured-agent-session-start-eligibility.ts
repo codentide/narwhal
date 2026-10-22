@@ -11,6 +11,8 @@ import type { StructuredAgentSessionAttachContext } from '../acquisition/structu
 import { effectiveHandoverExecutionOptions } from '../delivery/structured-agent-session-handover-dispatch'
 import type { StructuredAgentSessionResumeOutcome } from './structured-agent-session-agent-start'
 import { hostCanStartRecord } from '../providers/structured-agent-session-provider-support'
+// Cachalote: a chat that ceded its conversation to a terminal.
+import { isCachaloteCededChat } from '../../../cachalote/chat-handoff/ceded-chats'
 import {
   structuredAgentSessionResumeOperationId,
   structuredAgentSessionResumeParams
@@ -42,6 +44,14 @@ export async function structuredAgentSessionStartParams(
       'agent_session_identity_required',
       { reason: 'recordMissing' },
       'No structured session exists by that id.'
+    )
+  }
+  // Cachalote: a chat that ceded its conversation to a terminal never writes it again.
+  if (isCachaloteCededChat(sessionId)) {
+    return refusedStructuredAgentSessionStart(
+      'agent_session_conflict',
+      { reason: 'conversationHeldElsewhere' },
+      'This chat handed its conversation back to a terminal.'
     )
   }
   if (!hostCanStartRecord(context.deps, record)) {

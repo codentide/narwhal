@@ -6,6 +6,8 @@ import type {
 import type { StructuredAgentId } from '../../../../shared/agent-session/lifecycle/provider-handles/agent-session-provider-handle'
 import { agentSessionOwnerObservationVerdict } from '../../../../shared/agent-session/lifecycle/leases/agent-session-lease-adjudication'
 import { structuredAgentRuntimeMetadata } from '../../../runtime/agent-session/installation/structured-agent-runtime-metadata'
+// Cachalote: a chat that ceded its conversation to a terminal.
+import { isCachaloteCededChat } from '../../../cachalote/chat-handoff/ceded-chats'
 import type { AgentSessionConversationKeys } from '../../../runtime/agent-session/records/agent-session-conversation-key-index'
 import {
   conversationFamily,
@@ -56,6 +58,10 @@ export function listStructuredProviderSessionOwnership(
   records: readonly AgentSessionConversationView[]
 ): (StructuredProviderSessionOwnership & { role: 'head' | 'earlier' })[] {
   return records.flatMap((record) => {
+    // Cachalote: a chat that ceded its conversation to a terminal owns it no more.
+    if (isCachaloteCededChat(record.sessionId)) {
+      return []
+    }
     const history = structuredAgentRuntimeMetadata(record.provider)?.sessionHistory
     const head = record.providerHandleChain.at(-1)
     const headKey = head ? recordConversationKey(record, head) : null

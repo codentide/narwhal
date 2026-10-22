@@ -35,6 +35,11 @@ import {
 import { adoptingAgentOnHost } from '@/lib/agent-session/resume/history/ai-vault-session-resume-in-chat-launch'
 import { createListenerSet } from '../../../../../shared/collections/listener-set'
 
+// Cachalote: the same conversation between terminal and chat.
+import {
+  isCachaloteTerminalToChat,
+  runCachaloteTerminalToChat
+} from '@/cachalote/chat-handoff/terminal-to-chat'
 const pending = new Map<string, { controller: AbortController; source: CliChatResumeSource }>()
 const listeners = createListenerSet()
 const keyFor = (source: CliChatResumeSource) =>
@@ -68,6 +73,15 @@ export async function runCliChatResume(
   }
   source = settled
   key = keyFor(source)
+  // Cachalote: local Claude is asked to exit first, then the chat opens on Cachalote's own launch.
+  if (isCachaloteTerminalToChat(source)) {
+    pending.set(key, { controller: new AbortController(), source })
+    changed()
+    return runCachaloteTerminalToChat(source).finally(() => {
+      pending.delete(key)
+      changed()
+    })
+  }
   const target = structuredAgentSessionTargetForHost(source.executionHostId)
   if (pending.has(key) || source.hostUpdateRequired || !target) {
     listeners.notify()

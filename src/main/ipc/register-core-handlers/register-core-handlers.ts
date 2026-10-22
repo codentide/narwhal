@@ -1,3 +1,5 @@
+// Cachalote: the same conversation between terminal and chat.
+import { registerCachaloteChatHandoffHandlers } from '../../cachalote/chat-handoff/chat-to-terminal'
 import { registerDesktopReceipts } from '../settings/desktop-cli-receipts'
 import { registerAgentCliAutoUpdate } from '../settings/agent-cli-auto-update'
 import { app, BrowserWindow, ipcMain, type IpcMainInvokeEvent } from 'electron'
@@ -261,6 +263,8 @@ export async function registerCoreHandlers({
         })
     )
     registerLazyWorkspacePortHandlers(store, ipcMain)
+    // Cachalote: the same conversation between terminal and chat.
+    registerCachaloteChatHandoffHandlers()
     registerFilesystemHandlers(store, commitMessageAgentEnv, (path) =>
       runtime.parts.workspaces.beforeEditorSave(path)
     )
