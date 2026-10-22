@@ -125,7 +125,7 @@ export function appendWorktreeRows(
   const groupDepth = options.groupDepth
   const collapsedGroups = options.collapsedGroups
   // Cachalote: grouped worktrees render first, under their group; the loop below sees the rest.
-  spliceWorktreeGroupRows(result, occurrences, repoMap, options)
+  spliceWorktreeGroupRows(result, occurrences, repoOf, options)
   for (let i = 0; i < occurrences.length; i += 1) {
     const occurrence = occurrences[i]
     const worktree = occurrence.row
