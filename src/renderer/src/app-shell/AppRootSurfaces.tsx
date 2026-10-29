@@ -51,6 +51,8 @@ import { useLocalAgentCliUpdateCheck } from '../components/agent-cli-update/use-
 import * as surfaceSettings from './root-surfaces/app-root-surface-settings'
 import type { FloatingWorkspacePanelState } from '../components/floating-terminal/workspace/use-floating-workspace-panel'
 import type { OnboardingGate } from './startup/use-onboarding-and-feature-tips'
+// Cachalote: the titlebar's app name comes from the translation catalog.
+import '../cachalote/i18n/app-name-translation'
 
 import {
   AddProjectFromFolderDialog,

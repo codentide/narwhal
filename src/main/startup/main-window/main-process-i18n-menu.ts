@@ -42,6 +42,8 @@ import { getLoadedBrowserHub } from '../../browser/hub/browser-hub-loader'
 
 // Cachalote: the visible app name in the macOS menu bar.
 import { CACHALOTE_APP_NAME } from '../../../shared/cachalote/cachalote-name'
+// Cachalote: About and Hide name the app through the translation catalog.
+import '../../cachalote/i18n/app-name-menu'
 let windowMenuRegistryWired = false
 const focusListenersByWebContentsId = new Map<number, () => void>()
 
