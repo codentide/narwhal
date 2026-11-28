@@ -12,6 +12,7 @@ import { resolveComposerSeedRepoId } from '@/lib/workspace/creation/new-workspac
 import { findProjectWindowRepo } from '@/lib/workspace/creation/project-window-create-target'
 import { useCurrentWindowProjectClaim } from '@/lib/workspace/ownership/window-ownership-client'
 import { getHeaderCreateWorkspaceTarget } from '@/lib/workspace/creation/header-create-workspace-target'
+import { preferSeedInActiveSpace } from '@/narwhal/spaces/narwhal-space-composer-seed' // Narwhal: spaces
 import {
   buildComposerHosts,
   resolveComposerHostScope
@@ -192,8 +193,12 @@ export function useComposerTargetStore(options: ComposerStateInput) {
 
   const seedActiveRepoId = useMemo(
     () =>
-      resolveComposerSeedRepoId(repos, eligibleRepos, effectiveActiveRepoId, runtimeEnvironments),
-    [repos, eligibleRepos, effectiveActiveRepoId, runtimeEnvironments]
+      // Narwhal: spaces; a project window keeps its own project.
+      preferSeedInActiveSpace(
+        resolveComposerSeedRepoId(repos, eligibleRepos, effectiveActiveRepoId, runtimeEnvironments),
+        projectWindowClaim ? [] : eligibleRepos
+      ),
+    [repos, eligibleRepos, effectiveActiveRepoId, runtimeEnvironments, projectWindowClaim]
   )
 
   const projectPicker = useComposerProjectOptions({

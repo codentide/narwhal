@@ -5,6 +5,7 @@ import { getSettingsPageDefinition } from '../navigation/settings-pages'
 import { PROJECT_SETTINGS_SECTION_ID } from '../navigation/settings-navigation-types'
 import { isBotsSettingsSection } from '../bots/bot-settings-section-ids'
 import type { SettingsRenderContext } from './settings-render-context'
+import { renderNarwhalSpacesSettingsSection } from '@/narwhal/spaces/NarwhalSpacesSettingsSection' // Narwhal: spaces
 
 type SectionGroupProps = {
   context: SettingsRenderContext
@@ -61,6 +62,7 @@ const INTERFACE_SECONDARY_SECTIONS = new Set([
   'chat',
   'input',
   'notifications',
+  'narwhal-spaces', // Narwhal: spaces
   'shortcuts',
   'stats'
 ])
@@ -144,6 +146,7 @@ const LazyInterfaceSecondaryGroup = lazyWithPreload(() =>
           {m.renderChatSettingsSection(context)}
           {m.renderInputSettingsSection(context, t)}
           {m.renderNotificationsSettingsSection(context, t)}
+          {renderNarwhalSpacesSettingsSection(context)} {/* Narwhal: spaces */}
           {m.renderShortcutsSettingsSection(context, t)}
           {m.renderStatsSettingsSection(context, t)}
         </>

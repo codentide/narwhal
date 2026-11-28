@@ -36,6 +36,15 @@ export const KEYBINDING_DEFINITION_CORE_4: readonly KeybindingDefinition[] = [
     searchKeywords: ['shortcut', 'terminal', 'pane', 'set title', 'title', 'rename'],
     defaultBindings: platformBindings([])
   },
+  // Narwhal: spaces
+  {
+    id: 'narwhal.spaces.cycle',
+    title: 'Cycle spaces',
+    group: 'Global',
+    scope: 'global',
+    searchKeywords: ['shortcut', 'space', 'spaces', 'project', 'projects', 'filter', 'cycle'],
+    defaultBindings: platformBindings(['Mod+Alt+S'])
+  },
   {
     id: 'sidebar.projects.toggleCollapse',
     title: 'Collapse / Expand All Projects',
