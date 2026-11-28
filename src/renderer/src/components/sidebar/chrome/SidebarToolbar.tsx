@@ -10,6 +10,7 @@ import { useTranslate } from '@/i18n/use-translate'
 import { useAppStore } from '@/store'
 import { WorkspaceBoardMovedHint } from './WorkspaceBoardMovedHint'
 import { useWorkspaceBoardMovedHint } from './use-workspace-board-moved-hint'
+import { NarwhalSpaceSwitcher } from '@/narwhal/spaces/NarwhalSpaceSwitcher' // Narwhal: spaces
 
 type SidebarToolbarProps = {
   workspaceBoardOpen: boolean
@@ -62,6 +63,7 @@ const SidebarToolbar = React.memo(function SidebarToolbar({
 
   return (
     <div className="mt-auto shrink-0">
+      <NarwhalSpaceSwitcher /> {/* Narwhal: spaces */}
       <div className="flex items-center justify-between border-t border-worktree-sidebar-border px-2 py-1.5">
         <div className="flex min-w-0 items-center gap-1">
           {appRailVisible ? null : <SidebarSettingsHelpMenu />}

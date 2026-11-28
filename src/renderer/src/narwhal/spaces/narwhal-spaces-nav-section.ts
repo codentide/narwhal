@@ -1,6 +1,7 @@
 import { Layers } from 'lucide-react'
 import type { SettingsNavSection } from '@/components/settings/navigation/settings-navigation-types'
 import { narwhalSpaceLabel } from './narwhal-space-labels'
+import { getNarwhalSpacesSearchEntries } from './narwhal-spaces-search'
 
 export function narwhalSpacesNavSection(): SettingsNavSection {
   return {
@@ -8,7 +9,7 @@ export function narwhalSpacesNavSection(): SettingsNavSection {
     title: narwhalSpaceLabel('spaces'),
     description: narwhalSpaceLabel('settingsDescription'),
     icon: Layers,
-    searchEntries: [],
+    searchEntries: getNarwhalSpacesSearchEntries(),
     group: 'interface'
   }
 }
