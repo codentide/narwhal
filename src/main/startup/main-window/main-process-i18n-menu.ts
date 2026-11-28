@@ -40,10 +40,10 @@ import {
 import { logStartupMilestone } from '../../diagnostics/startup-diagnostics'
 import { getLoadedBrowserHub } from '../../browser/hub/browser-hub-loader'
 
-// Cachalote: the visible app name in the macOS menu bar.
-import { CACHALOTE_APP_NAME } from '../../../shared/cachalote/cachalote-name'
-// Cachalote: About and Hide name the app through the translation catalog.
-import '../../cachalote/i18n/app-name-menu'
+// Narwhal: the visible app name in the macOS menu bar.
+import { NARWHAL_APP_NAME } from '../../../shared/narwhal/narwhal-name'
+// Narwhal: About and Hide name the app through the translation catalog.
+import '../../narwhal/i18n/app-name-menu'
 let windowMenuRegistryWired = false
 const focusListenersByWebContentsId = new Map<number, () => void>()
 
@@ -114,7 +114,7 @@ export async function initializeMainProcessI18nAndMenu(): Promise<void> {
   logStartupMilestone('i18n-ready')
   wireWindowMenuRegistrySync()
   registerAppMenu({
-    appMenuLabel: state.devInstanceIdentity?.name ?? CACHALOTE_APP_NAME,
+    appMenuLabel: state.devInstanceIdentity?.name ?? NARWHAL_APP_NAME,
     ...getAppMenuQuitHandlers(),
     onCheckForUpdates: (options) => {
       runUserInitiatedUpdateCheck(options)

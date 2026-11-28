@@ -1,3 +1,5 @@
+// Narwhal: migrate legacy storage before stores hydrate
+import '../narwhal/legacy-storage-migration'
 import '../assets/renderer.css'
 
 import { Suspense, useState } from 'react'

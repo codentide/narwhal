@@ -44,8 +44,8 @@ import type {
 } from './updater-state'
 import { resolveWindowsUpdateInstallDirectory } from './windows-update-install-directory'
 
-import { CACHALOTE_AUTO_UPDATE_DISABLED } from '../../cachalote/cachalote-flags'
-import { startCachaloteBackgroundChecks } from '../../cachalote/cachalote-self-update'
+import { NARWHAL_AUTO_UPDATE_DISABLED } from '../../narwhal/narwhal-flags'
+import { startNarwhalBackgroundChecks } from '../../narwhal/narwhal-self-update'
 export type UpdaterSetupOptions = UpdateNudgeStore &
   UpdaterSettingsSource & {
     getMainWindow?: () => BrowserWindow | null
@@ -232,9 +232,9 @@ export class UpdaterSetup {
       return
     }
 
-    // Cachalote: same early exit as an unpackaged build; see cachalote-flags.ts.
-    if (CACHALOTE_AUTO_UPDATE_DISABLED) {
-      startCachaloteBackgroundChecks()
+    // Narwhal: same early exit as an unpackaged build; see narwhal-flags.ts.
+    if (NARWHAL_AUTO_UPDATE_DISABLED) {
+      startNarwhalBackgroundChecks()
       return
     }
     const autoUpdater = feed.autoUpdater()

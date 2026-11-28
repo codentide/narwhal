@@ -1,6 +1,6 @@
 import { selectWslHostsServing } from '../../../../runtime/hosts/wsl/use-wsl-hosts-enabled'
-// Cachalote: feature groups.
-import { useWorktreeGroupsStore } from '../../../../cachalote/worktree-groups/worktree-groups-store'
+// Narwhal: feature groups.
+import { useWorktreeGroupsStore } from '../../../../narwhal/worktree-groups/worktree-groups-store'
 import { useMemo } from 'react'
 import { persistedUIValuesEqual } from '../../../../../../shared/collections/persisted-ui-equality'
 import { useShallow } from '@/store/shallow'
@@ -98,7 +98,7 @@ export function useSidebarSectionRows(args: SectionRowsArgs) {
   const { repos, worktrees, repoMap, defaultHostId } = args
   const lineageParentIdentities = useAppStoreWithHostStatuses(selectSidebarLineageParentIdentities)
 
-  // Cachalote: data-only view so actions never rebuild the rows.
+  // Narwhal: data-only view so actions never rebuild the rows.
   const worktreeGroups = useWorktreeGroupsStore(
     useShallow((s) => ({ groups: s.groups, membership: s.membership, collapsed: s.collapsed }))
   )
@@ -172,7 +172,7 @@ export function useSidebarSectionRows(args: SectionRowsArgs) {
         hostLabelById,
         defaultHostId,
         pinnedDisplayPolicy: args.pinnedDisplayPolicy,
-        // Cachalote: worktree groups
+        // Narwhal: worktree groups
         worktreeGroups,
         filterRepoIds: args.filterRepoIds,
         hiddenProjects: args.ignoreHiddenProjects
@@ -206,7 +206,7 @@ export function useSidebarSectionRows(args: SectionRowsArgs) {
       pendingCreations,
       hostLabelById,
       args.pinnedDisplayPolicy,
-      // Cachalote: worktree groups
+      // Narwhal: worktree groups
       worktreeGroups,
       args.filterRepoIds,
       args.ignoreHiddenProjects,

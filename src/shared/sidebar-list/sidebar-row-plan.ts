@@ -14,8 +14,8 @@ import {
 } from '../project/catalog/hidden-projects'
 import { ALL_GROUP_KEY, PINNED_GROUP_KEY } from './sections/group-keys'
 import { appendOrderedGroups, type SectionAppendContext } from './sections/group-sections'
-// Cachalote: worktree groups
-import type { WorktreeGroupsRowView } from '../cachalote/worktree-groups/worktree-group-rows'
+// Narwhal: worktree groups
+import type { WorktreeGroupsRowView } from '../narwhal/worktree-groups/worktree-group-rows'
 
 import {
   getLaneHostWorktreeScope,
@@ -100,7 +100,7 @@ export type SidebarRowPlanInputs = {
   hostLabelById?: ReadonlyMap<string, string>
   defaultHostId: ExecutionHostId
   pinnedDisplayPolicy: PinnedWorktreeDisplayPolicy
-  // Cachalote: worktree groups
+  // Narwhal: worktree groups
   worktreeGroups?: WorktreeGroupsRowView
   filterRepoIds: readonly string[]
   /** A hidden project's rows reach the plan only under a folder workspace; they never make its section. */
@@ -277,7 +277,7 @@ export function planSidebarRows(inputs: SidebarRowPlanInputs) {
         })
         if (!collapsedGroups.has(ALL_GROUP_KEY)) {
           appendWorktreeRows(result, repoOf, occurrencePlan, {
-            // Cachalote: worktree groups
+            // Narwhal: worktree groups
             worktreeGroups: inputs.worktreeGroups,
             collapsedGroups,
             groupDepth: 0,
@@ -291,7 +291,7 @@ export function planSidebarRows(inputs: SidebarRowPlanInputs) {
     }
 
     const sectionContext: SectionAppendContext = {
-      // Cachalote: worktree groups
+      // Narwhal: worktree groups
       worktreeGroups: inputs.worktreeGroups,
       result,
       groupBy,

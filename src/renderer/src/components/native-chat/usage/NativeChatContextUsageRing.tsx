@@ -2,11 +2,11 @@ import { useCallback, useEffect, useRef, useState, type RefObject } from 'react'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { useTranslate, type Translate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
-// Cachalote: context ring tone by absolute tokens.
+// Narwhal: context ring tone by absolute tokens.
 import {
-  cachaloteContextRingBlinkClass,
-  cachaloteContextRingStyle
-} from '../../../cachalote/native-chat/context-ring-tone'
+  narwhalContextRingBlinkClass,
+  narwhalContextRingStyle
+} from '../../../narwhal/native-chat/context-ring-tone'
 import {
   contextUsageRingReadout,
   contextUsageRowGroup,
@@ -362,12 +362,12 @@ export function NativeChatContextUsageRing({
             data-native-chat-context-usage-estimated={usage.estimated ? 'true' : undefined}
             className={cn(
               'flex size-7 items-center justify-center rounded-md text-muted-foreground outline-none hover:bg-accent hover:text-accent-foreground focus-visible:ring-2 focus-visible:ring-ring pointer-coarse:size-11',
-              // Cachalote: warn by absolute tokens, like the terminal status line.
-              cachaloteContextRingBlinkClass(usage.usedTokens),
+              // Narwhal: warn by absolute tokens, like the terminal status line.
+              narwhalContextRingBlinkClass(usage.usedTokens),
               critical && 'text-destructive'
             )}
-            // Cachalote: warn by absolute tokens, like the terminal status line.
-            style={cachaloteContextRingStyle(usage.usedTokens)}
+            // Narwhal: warn by absolute tokens, like the terminal status line.
+            style={narwhalContextRingStyle(usage.usedTokens)}
             // A read-only readout: clicking it must not pull focus out of the composer.
             onMouseDown={(event) => event.preventDefault()}
             onClick={(event) => {

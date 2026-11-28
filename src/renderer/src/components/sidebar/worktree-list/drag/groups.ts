@@ -61,8 +61,8 @@ export function getWorktreeDragGroups(rows: HostSectionRow[]): WorktreeDragGroup
       row.type === 'pending-creation' ||
       row.type === 'folder-workspace' ||
       row.type === 'project-window-marker' ||
-      // Cachalote: its members follow as ordinary rows of this section.
-      row.type === 'cachalote-worktree-group'
+      // Narwhal: its members follow as ordinary rows of this section.
+      row.type === 'narwhal-worktree-group'
     ) {
       continue
     }
