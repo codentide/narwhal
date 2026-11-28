@@ -13,10 +13,11 @@ import {
 import { openNamingSettings } from '@/components/agent-command-failure/naming-settings-link'
 import { useNarwhalSpacesStore } from './narwhal-spaces-store'
 import { resolveSpaceSelection } from './narwhal-space-filter'
-import { narwhalSpaceLabel } from './narwhal-space-labels'
+import { useNarwhalSpaceLabel } from './narwhal-space-labels'
 import { useNarwhalSpaceShortcut } from './use-narwhal-space-shortcut'
 
 export function NarwhalSpaceSelector(): React.JSX.Element | null {
+  const label = useNarwhalSpaceLabel()
   const spaces = useNarwhalSpacesStore((state) => state.spaces)
   const order = useNarwhalSpacesStore((state) => state.order)
   const activeSpaceId = useNarwhalSpacesStore((state) => state.activeSpaceId)
@@ -36,8 +37,8 @@ export function NarwhalSpaceSelector(): React.JSX.Element | null {
     selection.kind === 'space'
       ? spaces[selection.id].name
       : selection.kind === 'all'
-        ? narwhalSpaceLabel('allProjects')
-        : narwhalSpaceLabel('custom')
+        ? label('allProjects')
+        : label('custom')
   // The header's actions cannot shrink, so only a chosen space spends width on its name.
   const visibleName = selection.kind === 'space' ? selectionLabel : null
 
@@ -49,8 +50,8 @@ export function NarwhalSpaceSelector(): React.JSX.Element | null {
           variant="ghost-muted-disclosure"
           size="xs"
           className="max-w-24"
-          aria-label={`${narwhalSpaceLabel('switchSpace')}: ${selectionLabel}`}
-          title={`${narwhalSpaceLabel('switchSpace')}: ${selectionLabel}`}
+          aria-label={`${label('switchSpace')}: ${selectionLabel}`}
+          title={`${label('switchSpace')}: ${selectionLabel}`}
         >
           <Layers className="shrink-0" />
           {visibleName ? <span className="truncate">{visibleName}</span> : null}
@@ -62,7 +63,7 @@ export function NarwhalSpaceSelector(): React.JSX.Element | null {
           checked={selection.kind === 'all'}
           onSelect={() => activateSpace(null)}
         >
-          {narwhalSpaceLabel('allProjects')}
+          {label('allProjects')}
         </DropdownMenuCheckboxItem>
         {order.map((id) => (
           <DropdownMenuCheckboxItem
@@ -79,7 +80,7 @@ export function NarwhalSpaceSelector(): React.JSX.Element | null {
             openNamingSettings({ pane: 'narwhal-spaces', repoId: null, focusFirstControl: true })
           }
         >
-          {narwhalSpaceLabel('manageSpaces')}
+          {label('manageSpaces')}
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
