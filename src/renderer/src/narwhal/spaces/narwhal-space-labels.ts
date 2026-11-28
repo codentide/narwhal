@@ -1,3 +1,4 @@
+import { useIntlLocale } from '@/i18n/use-translate'
 import { uiLanguage } from '../i18n/ui-language'
 
 // Fork-only strings: upstream's catalogs are generated, so these switch on the UI language here.
@@ -22,6 +23,17 @@ const LABELS = {
 
 export type NarwhalSpaceLabelKey = keyof typeof LABELS
 
+function labelIn(language: string, key: NarwhalSpaceLabelKey): string {
+  return language.startsWith('es') ? LABELS[key].es : LABELS[key].en
+}
+
+/** For non-React callers; components use the hook so a language change re-renders them. */
 export function narwhalSpaceLabel(key: NarwhalSpaceLabelKey): string {
-  return uiLanguage().startsWith('es') ? LABELS[key].es : LABELS[key].en
+  return labelIn(uiLanguage(), key)
+}
+
+// The React Compiler memoizes a call with constant arguments, so components must take the locale as a dependency.
+export function useNarwhalSpaceLabel(): (key: NarwhalSpaceLabelKey) => string {
+  const locale = useIntlLocale()
+  return (key) => labelIn(locale, key)
 }
