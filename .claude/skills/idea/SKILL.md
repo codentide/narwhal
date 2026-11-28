@@ -1,11 +1,11 @@
 ---
 name: idea
-description: Captura y prioriza ideas de features, mejoras y bugs de Narwhal como issues de GitHub en codentide/cachalote, pesando impacto contra esfuerzo antes de anotarlas. Usar cuando el usuario diga /idea, "se me ocurrió algo", "anotá esta idea", "qué hay en el backlog", "qué hago ahora en Narwhal", o pida repriorizar las ideas.
+description: Captura y prioriza ideas de features, mejoras y bugs de Narwhal como issues de GitHub en codentide/narwhal, pesando impacto contra esfuerzo antes de anotarlas. Usar cuando el usuario diga /idea, "se me ocurrió algo", "anotá esta idea", "qué hay en el backlog", "qué hago ahora en Narwhal", o pida repriorizar las ideas.
 ---
 
 # /idea — backlog priorizado de Narwhal
 
-El backlog vive en los issues de `codentide/cachalote`. Orca ya los lista en la app y
+El backlog vive en los issues de `codentide/narwhal`. Orca ya los lista en la app y
 arranca un worktree desde uno, así que no hay que construir nada para verlos.
 
 El objetivo no es juntar ideas: es que lo de arriba de la lista sea siempre lo que más
@@ -36,7 +36,7 @@ hacé UNA pregunta que cubra lo que falta. No más.
 
 En este orden, y cortá en el primero que la resuelva:
 
-1. **Duplicado:** `gh issue list -R codentide/cachalote --state all --search "<palabras>"`.
+1. **Duplicado:** `gh issue list -R codentide/narwhal --state all --search "<palabras>"`.
    Si existe, sumá el caso nuevo como comentario y, si cambia la frecuencia o el dolor,
    repuntuá ese issue en vez de crear otro.
 2. **Orca ya lo trae:** buscá en el código (`rg` en `src/`) y en los releases nuevos
@@ -93,7 +93,7 @@ Título: el resultado en español, no la solución técnica ("Ver el modo plan e
 no "Agregar slot a NativeChatHeader").
 
 ```bash
-gh issue create -R codentide/cachalote --title "<resultado>" \
+gh issue create -R codentide/narwhal --title "<resultado>" \
   --label "<P1|P2|P3|aparcada>,impacto:<alto|medio|bajo>,esfuerzo:<S|M|L>,<enhancement|bug>" \
   --body-file <archivo>
 ```
@@ -131,7 +131,7 @@ Cerrá con el link del issue y su posición en el backlog ("queda 2.º de los P1
 ## Backlog
 
 ```bash
-gh issue list -R codentide/cachalote --state open --limit 100 \
+gh issue list -R codentide/narwhal --state open --limit 100 \
   --json number,title,labels,createdAt
 ```
 
@@ -155,7 +155,7 @@ Los commits van a `mine`, no a la rama por defecto, así que `Closes #N` no cier
 Al commitear el feature:
 
 ```bash
-gh issue close <N> -R codentide/cachalote --comment "En <sha corto>: <qué quedó, en una línea>"
+gh issue close <N> -R codentide/narwhal --comment "En <sha corto>: <qué quedó, en una línea>"
 ```
 
 Si se entregó solo el corte, abrí un issue nuevo con lo de "Después" y puntualo de cero:
