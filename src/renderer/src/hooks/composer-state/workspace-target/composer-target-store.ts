@@ -4,6 +4,7 @@ import { useAppStore } from '@/store/index'
 import { useShallow } from 'zustand/react/shallow'
 import { getNewWorkspaceDialogEligibleRepos } from '../../../../../shared/new-workspace/new-workspace-dialog-repo'
 import { resolveComposerSeedRepoId } from '@/lib/workspace/creation/new-workspace-composer-repo'
+import { preferSeedInActiveSpace } from '@/narwhal/spaces/narwhal-space-composer-seed' // Narwhal: spaces
 import { buildExecutionHostRegistry } from '../../../../../shared/execution-host/execution-host-registry'
 import { getHostDisplayLabelOverrides } from '../../../../../shared/execution-host/host-setting-overrides'
 import type { GitHubWorkItem } from '../../../../../shared/github/work-items/work-item-types'
@@ -158,7 +159,12 @@ export function useComposerTargetStore(options: ComposerStateInput, decisions: C
   )
 
   const seedActiveRepoId = useMemo(
-    () => resolveComposerSeedRepoId(repos, eligibleRepos, activeRepoId, runtimeEnvironments),
+    () =>
+      // Narwhal: spaces
+      preferSeedInActiveSpace(
+        resolveComposerSeedRepoId(repos, eligibleRepos, activeRepoId, runtimeEnvironments),
+        eligibleRepos
+      ),
     [repos, eligibleRepos, activeRepoId, runtimeEnvironments]
   )
 

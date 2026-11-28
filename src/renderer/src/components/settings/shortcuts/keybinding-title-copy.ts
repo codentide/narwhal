@@ -10,6 +10,7 @@ import {
   TUI_AGENT_DISPLAY_NAMES
 } from '../../../../../shared/agent-launch/catalog/tui-agent-display-names'
 import { translate } from '@/i18n/i18n'
+import { narwhalSpaceLabel } from '@/narwhal/spaces/narwhal-space-labels' // Narwhal: spaces
 import { translateSearchKeyword, uniqueKeywords } from '../search/settings-search-keywords'
 
 type StaticKeybindingActionId = Exclude<
@@ -50,6 +51,7 @@ const STATIC_TITLE_COPY = {
   'sidebar.ports.toggle': () => translate('keybindings.title.cb816639bd', 'Show ports'),
   'sidebar.sleepingWorkspaces.toggle': () =>
     translate('keybindings.title.437260810f', 'Toggle sleeping workspaces'),
+  'narwhal.spaces.cycle': () => narwhalSpaceLabel('cycleShortcut'), // Narwhal: spaces
   'sidebar.focusWorktreeList': () =>
     translate('keybindings.title.sidebarFocusWorktreeList', 'Focus worktree list'),
   'floatingTerminal.toggle': () =>

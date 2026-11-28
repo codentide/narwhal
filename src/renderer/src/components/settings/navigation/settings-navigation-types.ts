@@ -40,6 +40,7 @@ const SETTINGS_NAV_TARGETS = [
   'voice',
   'shortcuts',
   'stats',
+  'narwhal-spaces', // Narwhal: spaces
   'ssh',
   'experimental',
   'plugins',
