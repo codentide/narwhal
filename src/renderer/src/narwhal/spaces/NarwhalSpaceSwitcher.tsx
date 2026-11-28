@@ -3,6 +3,13 @@ import { Settings2 } from 'lucide-react'
 import { useAppStore } from '@/store/index'
 import { Button } from '@/components/ui/button'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue
+} from '@/components/ui/select'
 import { openNamingSettings } from '@/components/agent-command-failure/naming-settings-link'
 import { useNarwhalSpacesStore } from './narwhal-spaces-store'
 import { resolveSpaceSelection } from './narwhal-space-filter'
@@ -10,6 +17,8 @@ import { useNarwhalSpaceLabel } from './narwhal-space-labels'
 import { useNarwhalSpaceShortcut } from './use-narwhal-space-shortcut'
 
 const ALL_VALUE = '__all__'
+// Past this many spaces the tabs get too narrow to read, so the same slot becomes a select.
+const MAX_TAB_SPACES = 4
 
 // Same segmented look as the Session History scope toggle (AiVaultPanelControls), including its selected-edge fix.
 const SELECTED_EDGE_CLASS =
@@ -39,27 +48,46 @@ export function NarwhalSpaceSwitcher(): React.JSX.Element | null {
 
   return (
     <div className="flex items-center gap-1 border-t border-worktree-sidebar-border px-2 py-1.5">
-      <ToggleGroup
-        type="single"
-        value={value}
-        onValueChange={(next) => {
-          if (next) {
-            activateSpace(next === ALL_VALUE ? null : next)
-          }
-        }}
-        variant="outline"
-        className="h-7 min-w-0 flex-1 rounded-md border border-sidebar-border bg-sidebar-accent/35 shadow-xs"
-        aria-label={label('switchSpace')}
-      >
-        <ToggleGroupItem value={ALL_VALUE} className={ITEM_CLASS} title={label('allProjects')}>
-          <span className="min-w-0 truncate">{label('all')}</span>
-        </ToggleGroupItem>
-        {order.map((id) => (
-          <ToggleGroupItem key={id} value={id} className={ITEM_CLASS} title={spaces[id].name}>
-            <span className="min-w-0 truncate">{spaces[id].name}</span>
+      {order.length > MAX_TAB_SPACES ? (
+        <Select
+          value={value}
+          onValueChange={(next) => activateSpace(next === ALL_VALUE ? null : next)}
+        >
+          <SelectTrigger size="sm" className="min-w-0 flex-1" aria-label={label('switchSpace')}>
+            <SelectValue placeholder={label('custom')} />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value={ALL_VALUE}>{label('allProjects')}</SelectItem>
+            {order.map((id) => (
+              <SelectItem key={id} value={id}>
+                {spaces[id].name}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+      ) : (
+        <ToggleGroup
+          type="single"
+          value={value}
+          onValueChange={(next) => {
+            if (next) {
+              activateSpace(next === ALL_VALUE ? null : next)
+            }
+          }}
+          variant="outline"
+          className="h-7 min-w-0 flex-1 rounded-md border border-sidebar-border bg-sidebar-accent/35 shadow-xs"
+          aria-label={label('switchSpace')}
+        >
+          <ToggleGroupItem value={ALL_VALUE} className={ITEM_CLASS} title={label('allProjects')}>
+            <span className="min-w-0 truncate">{label('all')}</span>
           </ToggleGroupItem>
-        ))}
-      </ToggleGroup>
+          {order.map((id) => (
+            <ToggleGroupItem key={id} value={id} className={ITEM_CLASS} title={spaces[id].name}>
+              <span className="min-w-0 truncate">{spaces[id].name}</span>
+            </ToggleGroupItem>
+          ))}
+        </ToggleGroup>
+      )}
       <Button
         type="button"
         variant="ghost-muted"
