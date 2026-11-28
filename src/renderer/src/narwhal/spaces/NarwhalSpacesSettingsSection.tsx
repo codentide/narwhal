@@ -14,7 +14,7 @@ import {
   SelectValue
 } from '@/components/ui/select'
 import { useNarwhalSpacesStore } from './narwhal-spaces-store'
-import { narwhalSpaceLabel } from './narwhal-space-labels'
+import { narwhalSpaceLabel, useNarwhalSpaceLabel } from './narwhal-space-labels'
 import type { NarwhalSpace } from './narwhal-space-filter'
 
 // Radix Select cannot use an empty string as an item value.
@@ -37,6 +37,7 @@ export function renderNarwhalSpacesSettingsSection(
 }
 
 function NarwhalSpacesPane(): React.JSX.Element {
+  const label = useNarwhalSpaceLabel()
   const spaces = useNarwhalSpacesStore((state) => state.spaces)
   const order = useNarwhalSpacesStore((state) => state.order)
   const createSpace = useNarwhalSpacesStore((state) => state.createSpace)
@@ -58,16 +59,16 @@ function NarwhalSpacesPane(): React.JSX.Element {
     <>
       <SettingsGroup
         id="narwhal-spaces-list"
-        title={narwhalSpaceLabel('spaces')}
+        title={label('spaces')}
         action={
           <Button
             type="button"
             variant="outline"
             size="sm"
-            onClick={() => setFocusSpaceId(createSpace(narwhalSpaceLabel('newSpace')))}
+            onClick={() => setFocusSpaceId(createSpace(label('newSpace')))}
           >
             <Plus />
-            {narwhalSpaceLabel('newSpace')}
+            {label('newSpace')}
           </Button>
         }
         bodyClassName="py-2"
@@ -76,11 +77,7 @@ function NarwhalSpacesPane(): React.JSX.Element {
           <SpaceRow key={id} space={spaces[id]} focusOnMount={id === focusSpaceId} />
         ))}
       </SettingsGroup>
-      <SettingsGroup
-        id="narwhal-spaces-projects"
-        title={narwhalSpaceLabel('projects')}
-        bodyClassName="py-2"
-      >
+      <SettingsGroup id="narwhal-spaces-projects" title={label('projects')} bodyClassName="py-2">
         {repos.map((repo) => (
           <div key={repo.id} className="flex items-center justify-between gap-4 px-4 py-2">
             <div className="min-w-0">
@@ -97,7 +94,7 @@ function NarwhalSpacesPane(): React.JSX.Element {
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value={NO_SPACE_VALUE}>{narwhalSpaceLabel('noSpace')}</SelectItem>
+                <SelectItem value={NO_SPACE_VALUE}>{label('noSpace')}</SelectItem>
                 {order.map((id) => (
                   <SelectItem key={id} value={id}>
                     {spaces[id].name}
@@ -118,6 +115,7 @@ type SpaceRowProps = {
 }
 
 function SpaceRow({ space, focusOnMount }: SpaceRowProps): React.JSX.Element {
+  const label = useNarwhalSpaceLabel()
   const renameSpace = useNarwhalSpacesStore((state) => state.renameSpace)
   const deleteSpace = useNarwhalSpacesStore((state) => state.deleteSpace)
   const inputRef = useRef<HTMLInputElement>(null)
@@ -135,8 +133,8 @@ function SpaceRow({ space, focusOnMount }: SpaceRowProps): React.JSX.Element {
         // Why: remounting on a name change keeps the field in sync with the store after a rename.
         key={space.name}
         defaultValue={space.name}
-        aria-label={narwhalSpaceLabel('spaceName')}
-        title={narwhalSpaceLabel('rename')}
+        aria-label={label('spaceName')}
+        title={label('rename')}
         onBlur={(event) => {
           const value = event.currentTarget.value.trim()
           if (value) {
@@ -156,8 +154,8 @@ function SpaceRow({ space, focusOnMount }: SpaceRowProps): React.JSX.Element {
         type="button"
         variant="ghost"
         size="icon-xs"
-        aria-label={narwhalSpaceLabel('deleteSpace')}
-        title={narwhalSpaceLabel('deleteSpace')}
+        aria-label={label('deleteSpace')}
+        title={label('deleteSpace')}
         onClick={() => deleteSpace(space.id)}
       >
         <Trash2 />
