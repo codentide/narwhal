@@ -52,6 +52,7 @@ Estos valores siguen siendo `Orca` a propósito. Cambiarlos rompe la app o el pe
 El nombre visible "Narwhal" va solo en `CFBundleDisplayName`, en
 `resources/build/narwhal/InfoPlist.strings` y en `NARWHAL_APP_NAME`.
 Visible brand: Narwhal. Code name: narwhal (was cachalote; old commits in the series still say cachalote).
+The local folder stays `~/code/personal/cachalote` on purpose: Orca keys worktrees by path, so moving it orphans the app state of this repo. The GitHub repo is `codentide/narwhal`.
 
 ## Desarrollo y prueba
 

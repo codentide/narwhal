@@ -21,7 +21,7 @@ import {
 } from './narwhal-update-status'
 
 // Same paths narwhal-sync (~/dotfiles/bin) hardcodes.
-// The repo folder is renamed later; accept both until then.
+// The local folder kept its pre-rename name (moving it orphans app state); accept both.
 async function resolveRepo(): Promise<string> {
   const candidates = [
     path.join(homedir(), 'code/personal/narwhal'),
