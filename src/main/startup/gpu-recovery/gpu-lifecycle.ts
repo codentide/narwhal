@@ -26,7 +26,7 @@ import {
 import { mainProcessState as state, gpuFallbackEnvironment } from '../main-process-state'
 import { noteGpuInfoUpdate } from '../../diagnostics/gpu-process-activity'
 import { createGpuAccelerationAboutPanelOptions } from '../../menu/gpu-acceleration-about-panel'
-import { CACHALOTE_APP_NAME } from '../../../shared/cachalote/cachalote-name'
+import { NARWHAL_APP_NAME } from '../../../shared/narwhal/narwhal-name'
 
 export type LazyGpuCrashDiagnosticsRecorder = Pick<GpuCrashDiagnosticsRecorder, 'warm' | 'record'>
 
@@ -82,8 +82,8 @@ export function createGpuCrashDiagnosticsRecorder(): LazyGpuCrashDiagnosticsReco
 export function updateGpuAccelerationAboutPanel(): void {
   app.setAboutPanelOptions(
     createGpuAccelerationAboutPanelOptions({
-      // Cachalote: visible name in the About panel.
-      appName: CACHALOTE_APP_NAME,
+      // Narwhal: visible name in the About panel.
+      appName: NARWHAL_APP_NAME,
       appVersion: app.getVersion(),
       platform: process.platform,
       gpuFallbackActive: state.gpuFallbackActiveThisLaunch,

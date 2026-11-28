@@ -11,11 +11,11 @@ import {
 } from '../lineage/worktree-occurrence-plan'
 import type { NoticeHostContext } from '../hosts/host-labels'
 import type { RenderableFolderWorkspace } from '../folders/folder-workspace-lanes'
-// Cachalote: worktree groups
+// Narwhal: worktree groups
 import {
   spliceWorktreeGroupRows,
   type WorktreeGroupsRowView
-} from '../../cachalote/worktree-groups/worktree-group-rows'
+} from '../../narwhal/worktree-groups/worktree-group-rows'
 import type {
   FolderWorkspaceRow,
   ImportedWorktreesCardCandidate,
@@ -87,7 +87,7 @@ export function appendWorktreeRows(
     hostContextLabelByWorktreeIdentity?: ReadonlyMap<string, string>
     /** Occurrences that are folder workspaces render as folder rows. */
     folderPairByIdentity?: ReadonlyMap<string, RenderableFolderWorkspace>
-    // Cachalote: worktree groups
+    // Narwhal: worktree groups
     worktreeGroups?: WorktreeGroupsRowView
   }
 ): void {
@@ -124,7 +124,7 @@ export function appendWorktreeRows(
   const needsHostIdentity = hasFolderPairs || hasWorktreeHostLabels
   const groupDepth = options.groupDepth
   const collapsedGroups = options.collapsedGroups
-  // Cachalote: grouped worktrees render first, under their group; the loop below sees the rest.
+  // Narwhal: grouped worktrees render first, under their group; the loop below sees the rest.
   spliceWorktreeGroupRows(result, occurrences, repoOf, options)
   for (let i = 0; i < occurrences.length; i += 1) {
     const occurrence = occurrences[i]
