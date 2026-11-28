@@ -7,6 +7,7 @@ import type { DetectedWorktreeListResult, Worktree } from '../../../../../../sha
 import { relativePathInsideRoot } from '../../../../../../shared/file-access/cross-platform-path'
 import { markOnboardingProjectAdded } from '@/components/onboarding/onboarding-project-checklist'
 import { finalizeImportedRepoAfterSkip } from './add-repo-skip-finalization'
+import { assignAddedRepoToActiveSpace } from '@/narwhal/spaces/narwhal-spaces-store' // Narwhal: spaces
 import {
   parseExecutionHostId,
   type ExecutionHostId
@@ -194,6 +195,7 @@ export async function finishProjectAddWithDefaultCheckout({
 }): Promise<void> {
   await markOnboardingProjectAdded('addedRepo')
   closeModal()
+  assignAddedRepoToActiveSpace(repoId) // Narwhal: spaces
   await openProjectDefaultCheckout({
     repoId,
     source,

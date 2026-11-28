@@ -12,6 +12,7 @@ import { Bell } from 'lucide-react'
 import { cn } from '@/lib/class-names'
 import { lazyWithRetry } from '@/app-shell/startup/lazy-with-retry'
 import { useLatchedOpen } from '@/app-shell/root-surfaces/use-latched-open'
+import { NarwhalSpaceSelector } from '@/narwhal/spaces/NarwhalSpaceSelector' // Narwhal: spaces
 
 const LazyAgentsSidebarIntroPopoverContent = lazyWithRetry(
   () =>
@@ -108,6 +109,7 @@ const SidebarHeader = React.memo(function SidebarHeader({
 
       actions={
         <>
+          <NarwhalSpaceSelector /> {/* Narwhal: spaces */}
           {activityInbox ? null : (
             <Popover
               open={introOpen}

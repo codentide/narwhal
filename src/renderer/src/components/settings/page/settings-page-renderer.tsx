@@ -63,6 +63,7 @@ import {
 import { renderProjectSettingsSections } from './settings-project-section-renderer'
 import { renderBotsSettingsSections } from '../bots/settings-bots-section-renderer'
 import { botIdFromSettingsSectionId, isBotsSettingsSection } from '../bots/bot-settings-section-ids'
+import { renderNarwhalSpacesSettingsSection } from '@/narwhal/spaces/NarwhalSpacesSettingsSection' // Narwhal: spaces
 import {
   SettingsHostScopePicker,
   shouldShowSettingsHostScopePicker
@@ -204,6 +205,7 @@ export function renderSettingsPage(
                   {renderChatSettingsSection(context)}
                   {renderInputSettingsSection(context, t)}
                   {renderNotificationsSettingsSection(context, t)}
+                  {renderNarwhalSpacesSettingsSection(context)} {/* Narwhal: spaces */}
                   {renderShortcutsSettingsSection(context, t)}
                   {renderStatsSettingsSection(context, t)}
                   {renderServersSettingsSection(context, t)}

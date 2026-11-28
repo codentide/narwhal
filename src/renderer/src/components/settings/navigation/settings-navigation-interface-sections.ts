@@ -15,6 +15,7 @@ import type { Translate } from '@/i18n/use-translate'
 import type { SettingsNavSection } from '@/components/settings/navigation/settings-navigation-types'
 import { BarChart3, Bell, Keyboard, MessageSquare, Palette, TextCursorInput } from 'lucide-react'
 import type { SettingsNavigationBuildOptions } from './settings-navigation-build-options'
+import { narwhalSpacesNavSection } from '@/narwhal/spaces/narwhal-spaces-nav-section' // Narwhal: spaces
 
 export function buildInterfaceSettingsSections(
   {
@@ -94,6 +95,7 @@ export function buildInterfaceSettingsSections(
           }
         ]
       : []),
+    narwhalSpacesNavSection(), // Narwhal: spaces
     {
       id: 'shortcuts',
       title: t('auto.hooks.useSettingsNavigationMetadata.94295ebfb3', 'Shortcuts'),
