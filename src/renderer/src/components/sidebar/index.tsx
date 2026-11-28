@@ -19,6 +19,7 @@ import WorktreeList from './worktree-list/listing/WorktreeList'
 import WslMovedProjectsSection from '../wsl-move/WslMovedProjectsSection'
 import HiddenProjectsSection from './hidden-projects/HiddenProjectsSection'
 import SidebarToolbar from './chrome/SidebarToolbar'
+import { NarwhalSpaceSwitcher } from '@/narwhal/spaces/NarwhalSpaceSwitcher' // Narwhal: spaces
 import WorkspaceKanbanDrawer from './workspace-board/surface/WorkspaceKanbanDrawer'
 import type { VirtualizedScrollAnchor } from '@/lib/list-interaction/virtualized-scrolling/useVirtualizedScrollAnchor'
 import { cn } from '@/lib/class-names'
@@ -345,6 +346,7 @@ function Sidebar({
               <div className="relative mt-auto shrink-0">
                 <SetupScriptPromptCard />
 
+                <NarwhalSpaceSwitcher /> {/* Narwhal: spaces */}
                 <SidebarToolbar
                   workspaceBoardAvailable={workspaceBoardAvailable}
                   workspaceBoardOpen={workspaceBoardOpen}
