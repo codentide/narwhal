@@ -19,6 +19,7 @@ import { SidebarUpdatePillGate } from './updates/SidebarUpdatePillGate'
 import { WorktreeListGate } from './worktree-list/listing/WorktreeListGate'
 import WslMovedProjectsSection from '../wsl-move/WslMovedProjectsSection'
 import SidebarToolbar from './chrome/SidebarToolbar'
+import { NarwhalSpaceSwitcher } from '@/narwhal/spaces/NarwhalSpaceSwitcher' // Narwhal: spaces
 import WorkspaceKanbanDrawer from './workspace-board/surface/WorkspaceKanbanDrawer'
 import type { VirtualizedScrollAnchor } from '@/lib/list-interaction/virtualized-scrolling/useVirtualizedScrollAnchor'
 import { useSidebarProjectDrop } from './project-admission/drop/useSidebarProjectDrop'
@@ -357,6 +358,7 @@ function Sidebar({
               {!rowsMounted || setScoped ? null : (
                 <div className="relative mt-auto shrink-0">
                   <LazySetupScriptPromptCard />
+                <NarwhalSpaceSwitcher /> {/* Narwhal: spaces */}
                   <SidebarUpdatePillGate />
 
                   <SidebarToolbar
