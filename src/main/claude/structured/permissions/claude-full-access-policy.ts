@@ -4,12 +4,16 @@ import {
   readClaudeFrameString,
   readClaudeReportedPermissionMode
 } from '../startup/claude-structured-init-proof'
+// Narwhal: Full access in plan approves Bash, like the terminal's skip-permissions.
+import { createClaudePlanBashStamps } from '../../../narwhal/claude-plan-bash/claude-plan-bash-approval'
 
 export type ClaudeFullAccessPolicy = {
   /** Each raw stdout chunk, no later than the SDK reads it. */
   observe: (chunk: Buffer | string) => void
   /** Whether Claude still ran in Full access where this request appeared on the wire. */
   allows: (requestId: string) => boolean
+  // Narwhal: whether this request arrived in plan after Claude accepted Full access; forgets it.
+  planAllows: (requestId: string) => boolean
   /** Claude's latest reported mode in wire order, decoded; undefined before its first report. */
   mode: () => string | null | undefined
   /** An agent kept from before this app: its mode since its launch is unknown until it reports. */
@@ -44,6 +48,8 @@ export function createClaudeFullAccessPolicy(
   let reattached = live
   let closed = false
   let partial = ''
+  // Narwhal: plan positions, stamped beside Full access ones.
+  const planStamps = createClaudePlanBashStamps()
 
   const remember = (request: unknown): void => {
     if (
@@ -61,6 +67,8 @@ export function createClaudeFullAccessPolicy(
         requestId,
         picked && (mode === undefined ? !reattached : mode === 'full-access')
       )
+      // Narwhal: the same request's plan position.
+      planStamps.stamp(requestId, picked)
     }
   }
 
@@ -101,6 +109,8 @@ export function createClaudeFullAccessPolicy(
     if (reported !== undefined) {
       // In wire order, ahead of any request Claude sends in that mode.
       mode = reported
+      // Narwhal: plan approval follows the same reports.
+      planStamps.reported(reported)
     }
   }
 
@@ -125,6 +135,8 @@ export function createClaudeFullAccessPolicy(
       // A request Orca never saw on the wire has no position, so it never inherits a later mode.
       return picked && (atRequest ?? false)
     },
+    // Narwhal: plan approval needs the same live Full access pick.
+    planAllows: (requestId) => planStamps.take(requestId) && picked,
     mode: () => mode,
     reattached: () => {
       reattached = true
@@ -136,12 +148,16 @@ export function createClaudeFullAccessPolicy(
         for (const requestId of modeAtRequest.keys()) {
           modeAtRequest.set(requestId, false)
         }
+        // Narwhal: waiting requests lose plan approval with the pick.
+        planStamps.clear()
       }
     },
     close: () => {
       closed = true
       partial = ''
       modeAtRequest.clear()
+      // Narwhal: plan positions end with the process.
+      planStamps.clear()
     },
     retained: () => ({ partialChars: partial.length, requests: modeAtRequest.size })
   }

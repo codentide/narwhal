@@ -8,6 +8,8 @@ import {
   createClaudeFullAccessPolicy,
   type ClaudeFullAccessPolicy
 } from './claude-full-access-policy'
+// Narwhal: Full access in plan approves Bash, like the terminal's skip-permissions.
+import { claudePlanApprovesTool } from '../../../narwhal/claude-plan-bash/claude-plan-bash-approval'
 
 export type ClaudeLiveFullAccess = {
   /** The chat's latest pick (from its pick sequencer); Full access watches stdout from here on. */
@@ -24,6 +26,8 @@ export type ClaudePermissionCallbackDeps = {
   emit: (event: ClaudeStructuredSessionEvent) => void
   /** Read once per request: whether this process's Full access applied where the request arrived. */
   fullAccessAt: (requestId: string) => boolean
+  // Narwhal: read once per request, whether it arrived in plan under an accepted Full access.
+  planAt?: (requestId: string) => boolean
 }
 
 /** Questions and plan approval need the user's answer, not a permission; Full access never answers them. */
@@ -52,6 +56,16 @@ export function buildClaudePermissionCallbacks(deps: ClaudePermissionCallbackDep
 } {
   const canUseTool: CanUseTool = (toolName, input, options) => {
     const fullAccess = deps.fullAccessAt(options.requestId)
+    // Narwhal: read for every request, so no plan stamp outlives its request.
+    const inPlan = deps.planAt?.(options.requestId) ?? false
+    // Narwhal: Full access in plan approves Bash; edits, questions and the plan still ask.
+    if (claudePlanApprovesTool(toolName, inPlan) && !needsUserAnswer(toolName, options)) {
+      return Promise.resolve({
+        behavior: 'allow',
+        updatedInput: input,
+        ...(options.toolUseID ? { toolUseID: options.toolUseID } : {})
+      })
+    }
     // Full access approves Claude's own asks too (ask rules, ask-answering hooks, built-in safety checks).
     if (fullAccess && toolName && !needsUserAnswer(toolName, options)) {
       return Promise.resolve({
@@ -134,7 +148,9 @@ export function claudeLaunchPermissions(
   let live: ClaudeFullAccessPolicy | null = null
   const callbacks = buildClaudePermissionCallbacks({
     ...deps,
-    fullAccessAt: (requestId) => (policy ?? live)?.allows(requestId) ?? false
+    fullAccessAt: (requestId) => (policy ?? live)?.allows(requestId) ?? false,
+    // Narwhal: plan positions from the same Full access policy.
+    planAt: (requestId) => (policy ?? live)?.planAllows(requestId) ?? false
   })
   return {
     handlers: {
