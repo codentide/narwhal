@@ -8,6 +8,8 @@ import {
   createClaudeFullAccessPolicy,
   type ClaudeFullAccessPolicy
 } from './claude-full-access-policy'
+// Narwhal: Full access in plan approves Bash, like the terminal's skip-permissions.
+import { claudePlanApprovesTool } from '../../../narwhal/claude-plan-bash/claude-plan-bash-approval'
 import type { ReadOnlySessionMode } from '../../../bots/bot-look-around-policy'
 import { claudeReadOnlyAskRefusal } from '../../claude-structured-read-only-options'
 
@@ -26,6 +28,8 @@ export type ClaudePermissionCallbackDeps = {
   emit: (event: ClaudeStructuredSessionEvent) => void
   /** Read once per request: whether this process's Full access applied where the request arrived. */
   fullAccessAt: (requestId: string) => boolean
+  // Narwhal: read once per request, whether it arrived in plan under an accepted Full access.
+  planAt?: (requestId: string) => boolean
   /** A read-only session has no chat to answer a prompt, so every request is refused at once. */
   readOnly?: ReadOnlySessionMode | null
 }
@@ -56,6 +60,16 @@ export function buildClaudePermissionCallbacks(deps: ClaudePermissionCallbackDep
 } {
   const canUseTool: CanUseTool = (toolName, input, options) => {
     const fullAccess = deps.fullAccessAt(options.requestId)
+    // Narwhal: read for every request, so no plan stamp outlives its request.
+    const inPlan = deps.planAt?.(options.requestId) ?? false
+    // Narwhal: Full access in plan approves Bash; edits, questions and the plan still ask.
+    if (claudePlanApprovesTool(toolName, inPlan) && !needsUserAnswer(toolName, options)) {
+      return Promise.resolve({
+        behavior: 'allow',
+        updatedInput: input,
+        ...(options.toolUseID ? { toolUseID: options.toolUseID } : {})
+      })
+    }
     const echoed = options.toolUseID ? { toolUseID: options.toolUseID } : {}
     if (deps.readOnly) {
       return Promise.resolve({
@@ -143,7 +157,9 @@ export function claudeLaunchPermissions(
   const callbacks = buildClaudePermissionCallbacks({
     ...deps,
     readOnly: launch.readOnly,
-    fullAccessAt: (requestId) => (policy ?? live)?.allows(requestId) ?? false
+    fullAccessAt: (requestId) => (policy ?? live)?.allows(requestId) ?? false,
+    // Narwhal: plan positions from the same Full access policy.
+    planAt: (requestId) => (policy ?? live)?.planAllows(requestId) ?? false
   })
   return {
     handlers: {
