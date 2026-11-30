@@ -98,7 +98,9 @@ const REPOS: Record<string, Repo> = {
     path: '/r5',
     displayName: 'ax-backend',
     badgeColor: '#eab308',
-    addedAt: 0
+    addedAt: 0,
+    // Remote, so mixed hosts label every card and only this one shows the server mark.
+    executionHostId: 'runtime:turinng3'
   }
 }
 
@@ -116,7 +118,8 @@ export const cards = defineFixture({
     useNarwhalCardStyleStore.setState({ narwhalCards: true })
     // 'unknown' must stay hidden, as upstream's label does; 'rebase' shows its tag.
     useAppStore.setState({
-      gitConflictOperationByWorktree: { 'wt-mongo': 'unknown', 'wt-failed': 'rebase' }
+      gitConflictOperationByWorktree: { 'wt-mongo': 'unknown', 'wt-failed': 'rebase' },
+      worktreeCardProperties: ['status', 'inline-agents', 'host']
     })
   },
   render: () => (
@@ -126,6 +129,7 @@ export const cards = defineFixture({
           key={worktree.id}
           worktree={worktree}
           repo={REPOS[worktree.id]}
+          hostContextLabel={REPOS[worktree.id].executionHostId ? 'turinng3' : 'Mac local'}
           isActive={worktree.id === 'wt-working'}
           contentIndent={20}
           flushSurface
