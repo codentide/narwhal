@@ -2,6 +2,10 @@ import React from 'react'
 import { GitBranch, GitFork, GitMerge, GitPullRequest, House, Moon, Server } from 'lucide-react'
 
 import { cn } from '@/lib/class-names'
+import {
+  getRepoExecutionHostId,
+  LOCAL_EXECUTION_HOST_ID
+} from '../../../../shared/execution-host/execution-host'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useNow } from '@/lib/window-activity/use-now'
 import { formatShortTimeAgo } from '@/lib/time-format/short-time-ago'
@@ -142,13 +146,26 @@ export function NarwhalCardContent({ card }: { card: WorktreeCardController }): 
   const lead = pickCardLeadAgent(card.inlineAgentRows)
   const title = card.visibleCardTitle
   const showBranch = branch.length > 0 && branch !== title
-  const hostLabel = card.hostContextLabel
+  // The card editor's Host property toggles it. Local is the default, so only a remote worktree
+  // gets a mark; its host name lives in the tooltip.
+  const remoteHostLabel =
+    card.cardDetails.host &&
+    card.hostContextLabel &&
+    repo &&
+    getRepoExecutionHostId(repo) !== LOCAL_EXECUTION_HOST_ID
+      ? card.hostContextLabel
+      : null
   const quiet = (asleep || lead === null || lead.state === 'idle') && !card.isActiveSurface
   // Room for the folder's tree guide to branch into the card.
   const inFolder = useWorktreeGroupFolderMembers((s) => s.positions.has(worktree.id))
   const boxClassName = cn(CARD_BOX_CLASS_NAME, inFolder && 'ml-2.5')
   const projectBadge = repo ? (
     <ProjectBadge name={repo.displayName} badgeColor={repo.badgeColor} />
+  ) : null
+  const remoteHostBadge = remoteHostLabel ? (
+    <IconBadge label={remoteHostLabel}>
+      <Server className="size-[11px]" />
+    </IconBadge>
   ) : null
   const unreadDot = unread ? (
     <span className="size-[7px] shrink-0 rounded-full bg-unread" title={cardStyleLabel('unread')} />
@@ -165,6 +182,7 @@ export function NarwhalCardContent({ card }: { card: WorktreeCardController }): 
         <WorktreeGroupTreeGuide worktreeId={worktree.id} />
         <div className="flex min-w-0 items-center gap-1.5">
           {projectBadge}
+          {remoteHostBadge}
           <WorktreeGroupBadge worktreeId={worktree.id} />
           <span className="min-w-0 flex-1 truncate text-xs font-semibold" title={title}>
             {title}
@@ -188,6 +206,7 @@ export function NarwhalCardContent({ card }: { card: WorktreeCardController }): 
       <WorktreeGroupTreeGuide worktreeId={worktree.id} />
       <div className="flex min-w-0 items-center gap-1.5">
         {projectBadge}
+        {remoteHostBadge}
         <WorktreeGroupBadge worktreeId={worktree.id} />
         {worktree.isMainWorktree ? (
           <IconBadge label={cardStyleLabel('primary')}>
@@ -206,12 +225,6 @@ export function NarwhalCardContent({ card }: { card: WorktreeCardController }): 
               <span className="font-mono">{branch}</span>
             </TooltipContent>
           </Tooltip>
-        ) : null}
-        {hostLabel ? (
-          <span className={TAG_CLASS_NAME}>
-            <Server />
-            {hostLabel}
-          </span>
         ) : null}
         <span className="min-w-1 flex-1" />
         {unreadDot}
