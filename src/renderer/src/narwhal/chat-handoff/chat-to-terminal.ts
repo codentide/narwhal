@@ -10,7 +10,7 @@ import {
   type NativeChatCliForkSubject
 } from '@/lib/agent-session/resume/cli-fork/native-chat-cli-fork-preparation'
 import { parseExecutionHostId } from '../../../../shared/execution-host/execution-host'
-import { structuredAgentSessionPaneKey } from '../../../../shared/agent-session/view/structured-agent-session-projection'
+import { chatPaneKey } from '../../../../shared/agent-session/view/chat-pane-address'
 import { chatHandoffText } from './chat-handoff-text'
 
 const pending = new Set<string>()
@@ -30,10 +30,9 @@ export function useNarwhalChatToTerminalPending(sessionId: string | null): boole
 }
 
 // A reply or question in flight: ceding now would cut the agent off mid-turn.
-function chatIsBusy(tabId: string, sessionId: string): boolean {
-  const status =
-    useAppStore.getState().agentStatusByPaneKey[structuredAgentSessionPaneKey(tabId, sessionId)]
-      ?.state
+function chatIsBusy(sessionId: string): boolean {
+  // A chat's status lives under its conversation's pane key, whichever tab shows it.
+  const status = useAppStore.getState().agentStatusByPaneKey.get(chatPaneKey(sessionId))?.state
   return status !== undefined && status !== 'done'
 }
 
@@ -55,7 +54,7 @@ export async function runNarwhalChatToTerminal(args: {
     toast.error(chatHandoffText('onlyLocalClaude'))
     return
   }
-  if (chatIsBusy(tab.id, subject.sessionId)) {
+  if (chatIsBusy(subject.sessionId)) {
     toast.error(chatHandoffText('chatBusy'))
     return
   }
