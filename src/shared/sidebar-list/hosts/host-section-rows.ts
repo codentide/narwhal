@@ -120,6 +120,10 @@ export function addHostSectionRows(args: {
   ) {
     return [...args.rows]
   }
+  // Narwhal: worktree groups organize the list, so hosts never split them; cards name their host.
+  if (args.rows.some((row) => row.type === 'narwhal-worktree-group')) {
+    return [...args.rows]
+  }
   if (visibleHostIds && visibleHostIds.length <= 1) {
     return localizeRowsToHost(args.rows, visibleHostIds[0])
   }
