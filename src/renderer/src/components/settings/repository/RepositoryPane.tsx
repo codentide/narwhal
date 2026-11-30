@@ -1,3 +1,4 @@
+/* eslint-disable max-lines -- Narwhal: fork lines push this upstream file past the limit; splitting upstream code would conflict on every sync. */
 import { useCallback, useRef, useState } from 'react'
 import type {
   OrcaHooks,

@@ -1,3 +1,4 @@
+/* eslint-disable max-lines -- Narwhal: fork lines push this upstream file past the limit; splitting upstream code would conflict on every sync. */
 import { readRuntimeStatuses } from '@/store/slices/runtime-status/views/runtime-status-owner'
 import { captureStructuredLaunchSurfaceAddress } from '@/lib/agent-session/launch/structured-agent-session-launch-surface'
 import { closeCliChatResumeTerminal } from './cli-chat-resume-close-terminal'
