@@ -39,6 +39,8 @@ import {
   rememberAuthoritativelyRemovedWorktrees
 } from './authoritative-worktree-removal-memory'
 import type { FencedWorktreeMergeArgs } from './worktree-slice-types'
+// Narwhal: worktree groups forget members of removed worktrees.
+import { forgetGoneWorktreeGroupMembers } from '@/narwhal/worktree-groups/worktree-group-gone-members'
 
 function indexHostWorktreesById(
   worktrees: readonly Worktree[],
@@ -304,6 +306,8 @@ export function mergeFetchedWorktrees(
     // Why: applied outside the updater so a repeated updater call cannot double-apply the removal memory.
     forgetAuthoritativelyRemovedWorktrees(args.hostId, authoritativelySeenIds)
     rememberAuthoritativelyRemovedWorktrees(args.hostId, authoritativelyRemovedIds)
+    // Narwhal: scan-proven removals leave their worktree group.
+    forgetGoneWorktreeGroupMembers(get(), authoritativelyRemovedIds)
     // Retire metadata only on real scans; legacy session-fallback claims authority but truncates/filter rows, so omissions prove no deletion.
     forgetPersistedWorktreeMetaForRemovals(
       args.repoId,
