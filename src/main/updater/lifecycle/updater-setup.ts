@@ -1,3 +1,4 @@
+/* eslint-disable max-lines -- Narwhal: fork lines push this upstream file past the limit; splitting upstream code would conflict on every sync. */
 import { app } from 'electron'
 import type { BrowserWindow } from 'electron'
 import type { ReleaseBuild, ReleaseChannel } from '../../../shared/updater/release-channel'
