@@ -16,6 +16,7 @@ import { cardStyleLabel } from './card-style-labels'
 import { CardStateIcon } from './CardStateIcon'
 import { WorktreeGroupTreeGuide } from '../worktree-groups/worktree-group-tree-guide'
 import { useWorktreeGroupFolderMembers } from '../worktree-groups/worktree-group-folder-members'
+import { WorktreeGroupBadge } from '../worktree-groups/WorktreeGroupBadge'
 import './narwhal-card.css'
 
 const TAG_CLASS_NAME =
@@ -160,6 +161,7 @@ export function NarwhalCardContent({ card }: { card: WorktreeCardController }): 
         <WorktreeGroupTreeGuide worktreeId={worktree.id} />
         <div className="flex min-w-0 items-center gap-1.5">
           {projectBadge}
+          <WorktreeGroupBadge worktreeId={worktree.id} />
           <span className="min-w-0 flex-1 truncate text-xs font-semibold" title={title}>
             {title}
           </span>
@@ -182,6 +184,7 @@ export function NarwhalCardContent({ card }: { card: WorktreeCardController }): 
       <WorktreeGroupTreeGuide worktreeId={worktree.id} />
       <div className="flex min-w-0 items-center gap-1.5">
         {projectBadge}
+        <WorktreeGroupBadge worktreeId={worktree.id} />
         {worktree.isMainWorktree ? (
           <IconBadge label={cardStyleLabel('primary')}>
             <House className="size-[11px]" />

@@ -21,6 +21,8 @@ import {
   replaceRecordEntries,
   replaceTabBuckets
 } from '../../../record-transitions/keyed-record-transitions'
+// Narwhal: worktree groups forget members of removed worktrees.
+import { forgetGoneWorktreeGroupMembers } from '@/narwhal/worktree-groups/worktree-group-gone-members'
 import type { AppStoreGet, AppStoreSet } from '../../../types'
 
 export function createSetRenamingWorktreeId(
@@ -166,5 +168,10 @@ export function createPurgeWorktreeTerminalState(
       )
     )
     retireNotices(get())
+    // Narwhal: purged ids the catalog no longer lists leave their worktree group.
+    forgetGoneWorktreeGroupMembers(
+      get(),
+      purgeableWorktreeTargets.map((target) => (typeof target === 'string' ? target : target.id))
+    )
   }
 }

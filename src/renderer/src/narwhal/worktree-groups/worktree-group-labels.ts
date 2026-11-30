@@ -18,7 +18,7 @@ const LABELS = {
   noGroup: { es: 'Sin grupo', en: 'No group' },
   newGroupOption: { es: 'Nuevo grupo…', en: 'New group…' },
   groupName: { es: 'Nombre del grupo', en: 'Group name' },
-  deleteOrphan: { es: 'Eliminar grupo sin worktrees', en: 'Delete Group Without Worktrees' }
+  actions: { es: 'Acciones del grupo', en: 'Group actions' }
 } as const
 
 function uiLanguage(): string {

@@ -30,6 +30,8 @@ import { worktreeCatalogVersionKey } from './worktree-catalog-version-state'
 import type { WorktreeRefreshResult } from './worktree-refresh-result'
 import { strandMissingWorkspaceTexts } from '../teardown/missing-workspace-unsaved-texts'
 import { flushPurgedWorkspaceEdits } from '../teardown/removed-workspace-unsaved-files'
+// Narwhal: worktree groups forget members of removed worktrees.
+import { forgetGoneWorktreeGroupMembers } from '@/narwhal/worktree-groups/worktree-group-gone-members'
 import {
   getPerWorktreeRecords,
   HOST_QUALIFIED_PER_WORKTREE_RECORD_KEYS
@@ -256,6 +258,8 @@ export function purgeHydratedWorktrees(
     runAsAutomaticDeselection(() => get().purgeWorktreeTerminalState(stale))
   }
   if (!state.hasHydratedWorktreePurge) {
+  // Narwhal: every repo answered authoritatively here, so unlisted members are gone.
+  forgetGoneWorktreeGroupMembers(get())
     set({ hasHydratedWorktreePurge: true })
   }
 }
