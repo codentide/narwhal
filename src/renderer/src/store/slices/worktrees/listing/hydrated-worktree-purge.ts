@@ -23,6 +23,8 @@ import { worktreeListingRefusal } from './detected-worktree-refresh-admission'
 import { worktreeCatalogVersionKey } from './worktree-catalog-version-state'
 import type { WorktreeRefreshResult } from './worktree-refresh-result'
 import type { WorktreeSliceGet, WorktreeSliceSet } from './worktree-slice-types'
+// Narwhal: worktree groups forget members of removed worktrees.
+import { forgetGoneWorktreeGroupMembers } from '@/narwhal/worktree-groups/worktree-group-gone-members'
 import { ownWorkspaceKeys } from '@/lib/workspace/ownership/own-workspace-entries'
 
 // Why skip, not abort like the runtime-owner guard: every repo is listed by now, so no listing will ever cover this owner; keep only its rows.
@@ -180,5 +182,7 @@ export function purgeHydratedWorktrees(
     )
     runAsAutomaticDeselection(() => get().purgeWorktreeTerminalState(stale))
   }
+  // Narwhal: every repo answered authoritatively here, so unlisted members are gone.
+  forgetGoneWorktreeGroupMembers(get())
   set({ hasHydratedWorktreePurge: true })
 }

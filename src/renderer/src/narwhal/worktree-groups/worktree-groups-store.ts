@@ -28,8 +28,6 @@ type WorktreeGroupsState = WorktreeGroupsView & {
   createGroup: (name: string, worktreeIds: readonly string[]) => string
   addToGroup: (groupId: string, worktreeIds: readonly string[]) => void
   removeFromGroup: (worktreeIds: readonly string[]) => void
-  /** Drops the group and every membership pointing at it, including ids of deleted worktrees. */
-  deleteGroup: (groupId: string) => void
   renameGroup: (groupId: string, name: string) => void
   setGroupColor: (groupId: string, color: string) => void
   setGroupIcon: (groupId: string, icon: string) => void
@@ -98,15 +96,6 @@ export const useWorktreeGroupsStore = create<WorktreeGroupsState>()(
           for (const worktreeId of worktreeIds) {
             delete membership[worktreeId]
           }
-          return { membership, ...pruneEmptyGroups({ ...state, membership }) }
-        }),
-      deleteGroup: (groupId) =>
-        set((state) => {
-          const membership = Object.fromEntries(
-            Object.entries(state.membership).filter(
-              ([, memberGroupId]) => memberGroupId !== groupId
-            )
-          )
           return { membership, ...pruneEmptyGroups({ ...state, membership }) }
         }),
       renameGroup: (groupId, name) =>

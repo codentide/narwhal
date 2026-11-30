@@ -23,14 +23,20 @@ export function WorktreeGroupBadge({
   return (
     <Tooltip>
       <TooltipTrigger asChild>
-        <span className="inline-flex shrink-0 items-center" aria-label={group.name}>
+        {/* Same box as the card's primary and asleep badges, tinted with the group's color. */}
+        <span
+          className="inline-grid h-[17px] w-[19px] shrink-0 place-items-center rounded-[4px] bg-worktree-sidebar-accent"
+          aria-label={group.name}
+        >
           <WorktreeGroupIcon
             icon={group.icon}
-            className={cn('size-3 text-muted-foreground', tone)}
+            className={cn('size-[11px] text-muted-foreground', tone)}
           />
         </span>
       </TooltipTrigger>
-      <TooltipContent side="right">{group.name}</TooltipContent>
+      <TooltipContent side="bottom" sideOffset={4}>
+        {group.name}
+      </TooltipContent>
     </Tooltip>
   )
 }
