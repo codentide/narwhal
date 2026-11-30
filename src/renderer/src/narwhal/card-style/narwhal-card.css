@@ -12,10 +12,16 @@
   /* Lets the tree guide reach across that gap to the next member. */
   overflow: visible !important;
   box-shadow: none !important;
+  /* Upstream outlines the frame while its menu is open; drawn around the frame, it doubled the
+     card's own edge. The open menu shows on the card box below instead. */
+  outline: none !important;
 }
 
+/* Hover, and the card a context menu acts on, share one wash. */
 [data-worktree-card-surface]:hover > [data-narwhal-card],
-[data-worktree-card-surface]:hover > div > [data-narwhal-card] {
+[data-worktree-card-surface]:hover > div > [data-narwhal-card],
+[data-worktree-card-surface][data-worktree-card-menu-open] > [data-narwhal-card],
+[data-worktree-card-surface][data-worktree-card-menu-open] > div > [data-narwhal-card] {
   background-color: color-mix(in srgb, var(--color-worktree-sidebar-accent) 60%, transparent);
 }
 
@@ -24,13 +30,19 @@
   border-color: color-mix(in oklab, var(--color-worktree-sidebar-ring) 45%, transparent);
 }
 
-/* The open workspace: the same brighter edge and wash as upstream's active card. */
+/* The open workspace: a softer edge and wash than upstream's, since unfocused cards have no box. */
 [data-worktree-card-surface][data-worktree-card-active] > [data-narwhal-card],
 [data-worktree-card-surface][data-worktree-card-active] > div > [data-narwhal-card] {
   border-color: color-mix(
     in srgb,
-    var(--color-worktree-sidebar-foreground) 22%,
+    var(--color-worktree-sidebar-foreground) 14%,
     var(--color-worktree-sidebar-border)
   );
-  background-color: color-mix(in srgb, var(--color-worktree-sidebar-foreground) 10%, transparent);
+  background-color: color-mix(in srgb, var(--color-worktree-sidebar-foreground) 6%, transparent);
+}
+
+/* A quiet card (asleep, or idle and not open) dims its content, not its piece of the group's tree
+   guide, so the guide keeps one tone from the header down to the last branch. */
+[data-narwhal-card][data-narwhal-card-quiet] > :not([data-narwhal-tree-guide]) {
+  opacity: 0.55;
 }

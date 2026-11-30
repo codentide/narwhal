@@ -146,7 +146,7 @@ export function NarwhalCardContent({ card }: { card: WorktreeCardController }): 
   const quiet = (asleep || lead === null || lead.state === 'idle') && !card.isActiveSurface
   // Room for the folder's tree guide to branch into the card.
   const inFolder = useWorktreeGroupFolderMembers((s) => s.positions.has(worktree.id))
-  const boxClassName = cn(CARD_BOX_CLASS_NAME, quiet && 'opacity-55', inFolder && 'ml-2.5')
+  const boxClassName = cn(CARD_BOX_CLASS_NAME, inFolder && 'ml-2.5')
   const projectBadge = repo ? (
     <ProjectBadge name={repo.displayName} badgeColor={repo.badgeColor} />
   ) : null
@@ -157,7 +157,11 @@ export function NarwhalCardContent({ card }: { card: WorktreeCardController }): 
   // Asleep: one line, so idle worktrees take little room until they wake.
   if (asleep && !card.isActiveSurface) {
     return (
-      <div data-narwhal-card="" className={cn(boxClassName, 'py-1.5')}>
+      <div
+        data-narwhal-card=""
+        data-narwhal-card-quiet={quiet || undefined}
+        className={cn(boxClassName, 'py-1.5')}
+      >
         <WorktreeGroupTreeGuide worktreeId={worktree.id} />
         <div className="flex min-w-0 items-center gap-1.5">
           {projectBadge}
@@ -180,7 +184,7 @@ export function NarwhalCardContent({ card }: { card: WorktreeCardController }): 
   const showLead = lead !== null && lead.state !== 'idle'
 
   return (
-    <div data-narwhal-card="" className={boxClassName}>
+    <div data-narwhal-card="" data-narwhal-card-quiet={quiet || undefined} className={boxClassName}>
       <WorktreeGroupTreeGuide worktreeId={worktree.id} />
       <div className="flex min-w-0 items-center gap-1.5">
         {projectBadge}
