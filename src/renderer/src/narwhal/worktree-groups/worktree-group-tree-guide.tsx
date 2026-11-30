@@ -5,7 +5,7 @@ import { useWorktreeGroupFolderMembers } from './worktree-group-folder-members'
 import { useWorktreeGroupGuideAnchors } from './worktree-group-guide-anchor'
 
 // Same tone as an idle card's edge, so the tree reads as part of the cards.
-const GUIDE_TONE = 'border-worktree-sidebar-border/55'
+const GUIDE_TONE = 'border-worktree-sidebar-border'
 // The last branch curves into its card (└); the rest leave the trunk straight (├).
 const BRANCH_RADIUS = 6
 // Space the sidebar row leaves under each card frame; the trunk crosses it to stay unbroken.
@@ -52,7 +52,7 @@ export function WorktreeGroupTreeGuide({
   }
   return (
     // display: contents keeps it out of the card's flex gap; its lines position on the frame.
-    <span ref={ref} aria-hidden="true" className="contents">
+    <span ref={ref} aria-hidden="true" data-narwhal-tree-guide="" className="contents">
       {geometry ? (
         <>
           <span
