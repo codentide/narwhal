@@ -3,6 +3,7 @@ import { createJSONStorage, persist } from 'zustand/middleware'
 import { createNonSecureContextUuid as createBrowserUuid } from '../../../../shared/identifiers/non-secure-context-uuid'
 import { useAppStore } from '@/store/index'
 import { presetFilterFor, resolveSpaceSelection, type NarwhalSpace } from './narwhal-space-filter'
+import { normalizeMemberIds, spaceMemberKey } from './narwhal-space-members'
 
 /** What selectors read; kept separate from actions so consumers rerender only on data changes. */
 export type NarwhalSpacesView = {
@@ -13,24 +14,47 @@ export type NarwhalSpacesView = {
 }
 
 type NarwhalSpacesState = NarwhalSpacesView & {
-  createSpace: (name: string, repoIds?: readonly string[]) => string
+  createSpace: (name: string, projectIds?: readonly string[]) => string
   renameSpace: (id: string, name: string) => void
   /** Deleting the active space falls back to "All" and clears the project filter. */
   deleteSpace: (id: string) => void
-  setSpaceRepos: (id: string, repoIds: readonly string[]) => void
-  /** A repo belongs to at most one space: assigning removes it from the others; null only unassigns. */
-  assignRepoToSpace: (repoId: string, spaceId: string | null) => void
+  /** A project belongs to at most one space: assigning removes it from the others; null only unassigns. */
+  assignProjectToSpace: (projectId: string, spaceId: string | null) => void
   /** The only writer of the project filter: replaces it with the space's preset. */
   activateSpace: (id: string | null) => void
   /** All -> each space in order -> All. */
   cycleSpace: () => void
 }
 
-function currentValidRepoIds(): Set<string> {
-  return new Set(useAppStore.getState().repos.map((repo) => repo.id))
+type SpacesSnapshot = Pick<NarwhalSpacesView, 'spaces' | 'activeSpaceId'>
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null
 }
 
-type SpacesSnapshot = Pick<NarwhalSpacesView, 'spaces' | 'activeSpaceId'>
+function stringList(value: unknown): string[] {
+  return Array.isArray(value)
+    ? value.filter((item): item is string => typeof item === 'string')
+    : []
+}
+
+/** v1 stored repo ids; they stay as members (still matching their repo) until the repo loads and normalizes them. */
+export function migratePersistedSpaces(persisted: unknown, version: number): NarwhalSpacesView {
+  const state = isRecord(persisted) ? persisted : {}
+  const spaces: Record<string, NarwhalSpace> = {}
+  for (const [id, raw] of Object.entries(isRecord(state.spaces) ? state.spaces : {})) {
+    if (isRecord(raw) && typeof raw.name === 'string') {
+      const members = version < 2 ? raw.repoIds : raw.projectIds
+      spaces[id] = { id, name: raw.name, projectIds: stringList(members) }
+    }
+  }
+  const activeSpaceId = typeof state.activeSpaceId === 'string' ? state.activeSpaceId : null
+  return {
+    spaces,
+    order: stringList(state.order).filter((id) => id in spaces),
+    activeSpaceId: activeSpaceId && activeSpaceId in spaces ? activeSpaceId : null
+  }
+}
 
 /** Membership edits follow through to the filter only while it still shows the active space untouched. */
 function syncFilterAfterMembershipEdit(before: SpacesSnapshot, after: SpacesSnapshot): void {
@@ -38,15 +62,14 @@ function syncFilterAfterMembershipEdit(before: SpacesSnapshot, after: SpacesSnap
     return
   }
   const app = useAppStore.getState()
-  const valid = currentValidRepoIds()
   const selection = resolveSpaceSelection(
     before.activeSpaceId,
     before.spaces,
     app.filterRepoIds,
-    valid
+    app.repos
   )
   if (selection.kind === 'space') {
-    app.setFilterRepoIds(presetFilterFor(after.spaces[before.activeSpaceId] ?? null, valid))
+    app.setFilterRepoIds(presetFilterFor(after.spaces[before.activeSpaceId] ?? null, app.repos))
   }
 }
 
@@ -56,12 +79,16 @@ export const useNarwhalSpacesStore = create<NarwhalSpacesState>()(
       spaces: {},
       order: [],
       activeSpaceId: null,
-      createSpace: (name, repoIds = []) => {
+      createSpace: (name, projectIds = []) => {
         const id = createBrowserUuid()
         set((state) => ({
           spaces: {
             ...state.spaces,
-            [id]: { id, name: name.trim() || 'Untitled space', repoIds: [...new Set(repoIds)] }
+            [id]: {
+              id,
+              name: name.trim() || 'Untitled space',
+              projectIds: [...new Set(projectIds)]
+            }
           },
           order: [...state.order, id]
         }))
@@ -90,23 +117,24 @@ export const useNarwhalSpacesStore = create<NarwhalSpacesState>()(
           useAppStore.getState().setFilterRepoIds([])
         }
       },
-      setSpaceRepos: (id, repoIds) => {
+      assignProjectToSpace: (projectId, spaceId) => {
         const before = get()
-        set((state) => {
-          const space = state.spaces[id]
-          return space
-            ? { spaces: { ...state.spaces, [id]: { ...space, repoIds: [...new Set(repoIds)] } } }
-            : state
-        })
-        syncFilterAfterMembershipEdit(before, get())
-      },
-      assignRepoToSpace: (repoId, spaceId) => {
-        const before = get()
+        // Legacy repo ids of this project go too, or the project would stay in its old space.
+        const legacyIds = new Set(
+          useAppStore
+            .getState()
+            .repos.filter((repo) => spaceMemberKey(repo) === projectId)
+            .map((repo) => repo.id)
+        )
+        legacyIds.add(projectId)
         set((state) => {
           const spaces: Record<string, NarwhalSpace> = {}
           for (const [id, space] of Object.entries(state.spaces)) {
-            const without = space.repoIds.filter((existing) => existing !== repoId)
-            spaces[id] = { ...space, repoIds: id === spaceId ? [...without, repoId] : without }
+            const without = space.projectIds.filter((existing) => !legacyIds.has(existing))
+            spaces[id] = {
+              ...space,
+              projectIds: id === spaceId ? [...without, projectId] : without
+            }
           }
           return { spaces }
         })
@@ -118,7 +146,9 @@ export const useNarwhalSpacesStore = create<NarwhalSpacesState>()(
           return
         }
         set({ activeSpaceId: id })
-        useAppStore.getState().setFilterRepoIds(presetFilterFor(space, currentValidRepoIds()))
+        useAppStore
+          .getState()
+          .setFilterRepoIds(presetFilterFor(space, useAppStore.getState().repos))
       },
       cycleSpace: () => {
         const { order, activeSpaceId, activateSpace } = get()
@@ -128,8 +158,9 @@ export const useNarwhalSpacesStore = create<NarwhalSpacesState>()(
     }),
     {
       name: 'narwhal:spaces',
-      version: 1,
+      version: 2,
       storage: createJSONStorage(() => localStorage),
+      migrate: migratePersistedSpaces,
       partialize: (state) => ({
         spaces: state.spaces,
         order: state.order,
@@ -141,8 +172,51 @@ export const useNarwhalSpacesStore = create<NarwhalSpacesState>()(
 
 /** A project the user just added joins the active space, if any; runs before upstream reveals it in the filter. */
 export function assignAddedRepoToActiveSpace(repoId: string): void {
-  const { activeSpaceId, assignRepoToSpace } = useNarwhalSpacesStore.getState()
-  if (activeSpaceId) {
-    assignRepoToSpace(repoId, activeSpaceId)
+  const { activeSpaceId, assignProjectToSpace } = useNarwhalSpacesStore.getState()
+  const repo = useAppStore.getState().repos.find((entry) => entry.id === repoId)
+  if (activeSpaceId && repo) {
+    assignProjectToSpace(spaceMemberKey(repo), activeSpaceId)
   }
 }
+
+/**
+ * Repos arrive per host after startup. A filter that showed the active space untouched keeps
+ * showing it (a host that connects late adds its locations), and legacy repo ids become project keys.
+ */
+useAppStore.subscribe((state, previous) => {
+  if (state.repos === previous.repos) {
+    return
+  }
+  const spacesState = useNarwhalSpacesStore.getState()
+  const normalized: Record<string, NarwhalSpace> = {}
+  let changed = false
+  for (const [id, space] of Object.entries(spacesState.spaces)) {
+    const projectIds = normalizeMemberIds(space.projectIds, state.repos)
+    const spaceChanged =
+      projectIds.length !== space.projectIds.length ||
+      projectIds.some((memberId, index) => memberId !== space.projectIds[index])
+    normalized[id] = spaceChanged ? { ...space, projectIds } : space
+    changed ||= spaceChanged
+  }
+  if (changed) {
+    useNarwhalSpacesStore.setState({ spaces: normalized })
+  }
+  const { activeSpaceId } = spacesState
+  if (!activeSpaceId) {
+    return
+  }
+  const selection = resolveSpaceSelection(
+    activeSpaceId,
+    spacesState.spaces,
+    previous.filterRepoIds,
+    previous.repos
+  )
+  if (selection.kind !== 'space') {
+    return
+  }
+  const preset = presetFilterFor(normalized[activeSpaceId] ?? null, state.repos)
+  const current = state.filterRepoIds
+  if (preset.length !== current.length || preset.some((id, index) => id !== current[index])) {
+    state.setFilterRepoIds(preset)
+  }
+})

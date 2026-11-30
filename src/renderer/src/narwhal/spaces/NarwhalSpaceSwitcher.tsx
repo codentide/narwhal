@@ -1,4 +1,3 @@
-import { useMemo } from 'react'
 import { Settings2 } from 'lucide-react'
 import { useAppStore } from '@/store/index'
 import { Button } from '@/components/ui/button'
@@ -34,14 +33,13 @@ export function NarwhalSpaceSwitcher(): React.JSX.Element | null {
   const activateSpace = useNarwhalSpacesStore((state) => state.activateSpace)
   const filterRepoIds = useAppStore((state) => state.filterRepoIds)
   const repos = useAppStore((state) => state.repos)
-  const validRepoIds = useMemo(() => new Set(repos.map((repo) => repo.id)), [repos])
   useNarwhalSpaceShortcut()
 
   if (order.length === 0) {
     return null
   }
 
-  const selection = resolveSpaceSelection(activeSpaceId, spaces, filterRepoIds, validRepoIds)
+  const selection = resolveSpaceSelection(activeSpaceId, spaces, filterRepoIds, repos)
   // A hand-edited project filter selects no tab, so the switcher never claims a space it is not showing.
   const value =
     selection.kind === 'space' ? selection.id : selection.kind === 'all' ? ALL_VALUE : ''

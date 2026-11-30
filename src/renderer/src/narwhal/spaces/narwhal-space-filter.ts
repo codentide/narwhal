@@ -1,20 +1,27 @@
-export type NarwhalSpace = { id: string; name: string; repoIds: string[] }
+import { matchedMemberId, type SpaceRepo } from './narwhal-space-members'
+
+export type NarwhalSpace = { id: string; name: string; projectIds: string[] }
 
 export type NarwhalSpaceSelection =
   | { kind: 'all' }
   | { kind: 'space'; id: string }
   | { kind: 'custom' }
 
-/** Filter ids a space maps to: its repos that still exist, in space order. `[]` (all projects) for no space. */
-export function presetFilterFor(
-  space: NarwhalSpace | null,
-  validRepoIds: ReadonlySet<string>
-): string[] {
+/** Filter ids a space maps to: every loaded repo of its projects, in space order. `[]` (all projects) for no space. */
+export function presetFilterFor(space: NarwhalSpace | null, repos: readonly SpaceRepo[]): string[] {
   if (!space) {
     return []
   }
-  // Unknown ids are skipped here, never deleted from the space, so a reconnecting host restores them.
-  return space.repoIds.filter((id) => validRepoIds.has(id))
+  const order = new Map(space.projectIds.map((id, index) => [id, index]))
+  const ranked: { repoId: string; rank: number }[] = []
+  for (const repo of repos) {
+    // Projects with no loaded repo are skipped here, never deleted from the space, so a reconnecting host restores them.
+    const member = matchedMemberId(space.projectIds, repo)
+    if (member !== undefined) {
+      ranked.push({ repoId: repo.id, rank: order.get(member)! })
+    }
+  }
+  return ranked.sort((a, b) => a.rank - b.rank).map((entry) => entry.repoId)
 }
 
 function sameIdSet(a: readonly string[], b: readonly string[]): boolean {
@@ -28,10 +35,10 @@ export function resolveSpaceSelection(
   activeSpaceId: string | null,
   spaces: Readonly<Record<string, NarwhalSpace>>,
   filterRepoIds: readonly string[],
-  validRepoIds: ReadonlySet<string>
+  repos: readonly SpaceRepo[]
 ): NarwhalSpaceSelection {
   const active = activeSpaceId ? (spaces[activeSpaceId] ?? null) : null
-  if (!sameIdSet(filterRepoIds, presetFilterFor(active, validRepoIds))) {
+  if (!sameIdSet(filterRepoIds, presetFilterFor(active, repos))) {
     return { kind: 'custom' }
   }
   return active ? { kind: 'space', id: active.id } : { kind: 'all' }

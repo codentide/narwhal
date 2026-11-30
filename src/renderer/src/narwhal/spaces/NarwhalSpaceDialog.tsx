@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { useAppStore } from '@/store/index'
 import RepoBadgeLabel from '@/components/repo/RepoBadgeLabel'
 import { Button } from '@/components/ui/button'
@@ -16,6 +16,7 @@ import { Label } from '@/components/ui/label'
 import { useNarwhalSpacesStore } from './narwhal-spaces-store'
 import { inSpaceLabel, useNarwhalSpaceLabel } from './narwhal-space-labels'
 import type { NarwhalSpace } from './narwhal-space-filter'
+import { oneRepoPerProject, spaceHasRepo, spaceMemberKey } from './narwhal-space-members'
 
 type NarwhalSpaceDialogProps = {
   /** null creates a space; a space is edited in place. */
@@ -33,31 +34,40 @@ export function NarwhalSpaceDialog({
   const order = useNarwhalSpacesStore((state) => state.order)
   const createSpace = useNarwhalSpacesStore((state) => state.createSpace)
   const renameSpace = useNarwhalSpacesStore((state) => state.renameSpace)
-  const assignRepoToSpace = useNarwhalSpacesStore((state) => state.assignRepoToSpace)
+  const assignProjectToSpace = useNarwhalSpacesStore((state) => state.assignProjectToSpace)
+  // A project on several hosts lists once; its key covers every host's repo.
+  const projects = useMemo(() => oneRepoPerProject(repos), [repos])
 
   const [name, setName] = useState(space?.name ?? '')
-  // Snapshot of the repos that were in this space when the dialog opened; save diffs against it.
-  const [initialRepoIds] = useState(() => new Set(space?.repoIds ?? []))
-  const [checkedRepoIds, setCheckedRepoIds] = useState(() => new Set(initialRepoIds))
+  // Snapshot of the projects that were in this space when the dialog opened; save diffs against it.
+  const [initialKeys] = useState(
+    () =>
+      new Set(
+        projects.filter((repo) => space && spaceHasRepo(space.projectIds, repo)).map(spaceMemberKey)
+      )
+  )
+  const [checkedKeys, setCheckedKeys] = useState(() => new Set(initialKeys))
 
-  // A repo lives in one space only, so the owner shown is the one that would lose it on save.
-  const ownerByRepoId = new Map<string, string>()
+  // A project lives in one space only, so the owner shown is the one that would lose it on save.
+  const ownerByKey = new Map<string, string>()
   for (const id of order) {
-    for (const repoId of spaces[id].repoIds) {
-      ownerByRepoId.set(repoId, id)
+    for (const repo of projects) {
+      if (spaceHasRepo(spaces[id].projectIds, repo)) {
+        ownerByKey.set(spaceMemberKey(repo), id)
+      }
     }
   }
 
   const trimmedName = name.trim()
   const canSave = trimmedName.length > 0
 
-  const setRepoChecked = (repoId: string, checked: boolean): void => {
-    setCheckedRepoIds((current) => {
+  const setProjectChecked = (key: string, checked: boolean): void => {
+    setCheckedKeys((current) => {
       const next = new Set(current)
       if (checked) {
-        next.add(repoId)
+        next.add(key)
       } else {
-        next.delete(repoId)
+        next.delete(key)
       }
       return next
     })
@@ -69,19 +79,16 @@ export function NarwhalSpaceDialog({
     }
     if (space) {
       renameSpace(space.id, trimmedName)
-      for (const repo of repos) {
-        const wasChecked = initialRepoIds.has(repo.id)
-        const isChecked = checkedRepoIds.has(repo.id)
-        if (wasChecked !== isChecked) {
-          assignRepoToSpace(repo.id, isChecked ? space.id : null)
+      for (const key of new Set([...initialKeys, ...checkedKeys])) {
+        const isChecked = checkedKeys.has(key)
+        if (initialKeys.has(key) !== isChecked) {
+          assignProjectToSpace(key, isChecked ? space.id : null)
         }
       }
     } else {
       const id = createSpace(trimmedName)
-      for (const repo of repos) {
-        if (checkedRepoIds.has(repo.id)) {
-          assignRepoToSpace(repo.id, id)
-        }
+      for (const key of checkedKeys) {
+        assignProjectToSpace(key, id)
       }
     }
     onOpenChange(false)
@@ -121,8 +128,9 @@ export function NarwhalSpaceDialog({
             <div className="space-y-2">
               <Label>{label('projects')}</Label>
               <div className="scrollbar-sleek max-h-64 overflow-y-auto rounded-md border border-border">
-                {repos.map((repo) => {
-                  const ownerId = ownerByRepoId.get(repo.id)
+                {projects.map((repo) => {
+                  const key = spaceMemberKey(repo)
+                  const ownerId = ownerByKey.get(key)
                   const otherSpace = ownerId && ownerId !== space?.id ? spaces[ownerId] : undefined
                   const checkboxId = `narwhal-space-repo-${repo.id}`
                   return (
@@ -132,8 +140,8 @@ export function NarwhalSpaceDialog({
                     >
                       <Checkbox
                         id={checkboxId}
-                        checked={checkedRepoIds.has(repo.id)}
-                        onCheckedChange={(value) => setRepoChecked(repo.id, value === true)}
+                        checked={checkedKeys.has(key)}
+                        onCheckedChange={(value) => setProjectChecked(key, value === true)}
                       />
                       <Label
                         htmlFor={checkboxId}

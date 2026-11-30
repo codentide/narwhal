@@ -1,16 +1,25 @@
-import type { Repo } from '../../../../shared/repository/repo-types'
 import { useNarwhalSpacesStore } from './narwhal-spaces-store'
+import { spaceHasRepo, type SpaceRepo } from './narwhal-space-members'
 
 /** Keeps the upstream seed when it is inside the active space; otherwise the first eligible repo of that space. */
 export function preferSeedInActiveSpace(
   seedRepoId: string | null,
-  eligibleRepos: readonly Pick<Repo, 'id'>[]
+  eligibleRepos: readonly SpaceRepo[]
 ): string | null {
   const { spaces, activeSpaceId } = useNarwhalSpacesStore.getState()
   const space = activeSpaceId ? spaces[activeSpaceId] : undefined
-  if (!space || (seedRepoId && space.repoIds.includes(seedRepoId))) {
+  if (!space) {
     return seedRepoId
   }
-  const eligible = new Set(eligibleRepos.map((repo) => repo.id))
-  return space.repoIds.find((id) => eligible.has(id)) ?? seedRepoId
+  const inSpace = eligibleRepos.filter((repo) => spaceHasRepo(space.projectIds, repo))
+  if (seedRepoId && inSpace.some((repo) => repo.id === seedRepoId)) {
+    return seedRepoId
+  }
+  for (const memberId of space.projectIds) {
+    const match = inSpace.find((repo) => spaceHasRepo([memberId], repo))
+    if (match) {
+      return match.id
+    }
+  }
+  return seedRepoId
 }

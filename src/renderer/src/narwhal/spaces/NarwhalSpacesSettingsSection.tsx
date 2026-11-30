@@ -21,6 +21,7 @@ import {
 } from './narwhal-space-labels'
 import { NARWHAL_SPACES_LIST_TARGET_ID } from './narwhal-spaces-search'
 import type { NarwhalSpace } from './narwhal-space-filter'
+import { oneRepoPerProject, spaceHasRepo } from './narwhal-space-members'
 
 const MAX_SHOWN_PROJECTS = 4
 
@@ -46,12 +47,9 @@ export function renderNarwhalSpacesSettingsSection(
   )
 }
 
-// Only projects still in the app's repo list count; stale ids stay in the space for a reconnecting host.
-function spaceProjects(space: NarwhalSpace, repoById: Map<string, Repo>): Repo[] {
-  return space.repoIds.flatMap((id) => {
-    const repo = repoById.get(id)
-    return repo ? [repo] : []
-  })
+// Only projects with a loaded repo count, once each; stale ids stay in the space for a reconnecting host.
+function spaceProjects(space: NarwhalSpace, projects: readonly Repo[]): Repo[] {
+  return projects.filter((repo) => spaceHasRepo(space.projectIds, repo))
 }
 
 function NarwhalSpacesPane(): React.JSX.Element {
@@ -65,7 +63,7 @@ function NarwhalSpacesPane(): React.JSX.Element {
   const [query, setQuery] = useState('')
   const [dialog, setDialog] = useState<DialogState>(null)
 
-  const repoById = useMemo(() => new Map(repos.map((repo) => [repo.id, repo])), [repos])
+  const projects = useMemo(() => oneRepoPerProject(repos), [repos])
   const needle = query.trim().toLowerCase()
   const visibleSpaces = order
     .map((id) => spaces[id])
@@ -75,7 +73,7 @@ function NarwhalSpacesPane(): React.JSX.Element {
       }
       return (
         space.name.toLowerCase().includes(needle) ||
-        spaceProjects(space, repoById).some((repo) =>
+        spaceProjects(space, projects).some((repo) =>
           repo.displayName.toLowerCase().includes(needle)
         )
       )
@@ -126,7 +124,7 @@ function NarwhalSpacesPane(): React.JSX.Element {
             <SpaceRow
               key={space.id}
               space={space}
-              projects={spaceProjects(space, repoById)}
+              projects={spaceProjects(space, projects)}
               active={space.id === activeSpaceId}
               onEdit={() => setDialog({ mode: 'edit', space })}
               onDelete={() => void removeSpace(space)}
