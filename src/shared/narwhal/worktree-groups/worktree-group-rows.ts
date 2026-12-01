@@ -59,19 +59,19 @@ function groupIdOf(
 }
 
 /**
- * Takes the section's grouped worktrees out of `occurrences` (in place) and emits each group first:
- * a header, then its members one step in, flat. Groups keep the order of their first member and
- * members keep the section's order. Pinned occurrences are never grouped.
+ * Emits the section's groups first: a header, then its members one step in, flat. Returns the
+ * occurrences a group took so the caller skips them. Groups keep the order of their first member
+ * and members keep the section's order. Pinned occurrences are never grouped.
  */
 export function spliceWorktreeGroupRows(
   result: Row[],
   occurrences: readonly WorktreeOccurrence<Worktree>[],
   repoOf: RepoOfWorktree,
   options: GroupRowOptions
-): readonly WorktreeOccurrence<Worktree>[] {
+): ReadonlySet<WorktreeOccurrence<Worktree>> | undefined {
   const view = options.worktreeGroups
   if (!view || Object.keys(view.membership).length === 0) {
-    return occurrences
+    return undefined
   }
   const groupOf = new Map<WorktreeOccurrence<Worktree>, string>()
   const directMembers = new Map<string, number>()
@@ -84,22 +84,22 @@ export function spliceWorktreeGroupRows(
       }
     }
   }
-  const kept: WorktreeOccurrence<Worktree>[] = []
+  const taken = new Set<WorktreeOccurrence<Worktree>>()
   const membersByGroupId = new Map<string, WorktreeOccurrence<Worktree>[]>()
   for (const occurrence of occurrences) {
     const groupId = groupOf.get(occurrence)
     // A folder only where two or more of the group's worktrees share the section; a lone one stays
     // in place and shows the group's icon instead.
     if (!groupId || (directMembers.get(groupId) ?? 0) < 2) {
-      kept.push(occurrence)
       continue
     }
+    taken.add(occurrence)
     const members = membersByGroupId.get(groupId) ?? []
     members.push(occurrence)
     membersByGroupId.set(groupId, members)
   }
   if (membersByGroupId.size === 0) {
-    return occurrences
+    return undefined
   }
 
   for (const [groupId, members] of membersByGroupId) {
@@ -141,5 +141,5 @@ export function spliceWorktreeGroupRows(
       })
     }
   }
-  return kept
+  return taken
 }

@@ -124,11 +124,14 @@ export function appendWorktreeRows(
   const needsHostIdentity = hasFolderPairs || hasWorktreeHostLabels
   const groupDepth = options.groupDepth
   const collapsedGroups = options.collapsedGroups
-  // Narwhal: grouped worktrees render first, under their group; the loop below sees the rest.
-  const ungroupedOccurrences = spliceWorktreeGroupRows(result, occurrences, repoOf, options)
-  // Narwhal: loop only the worktrees no group took.
-  for (let i = 0; i < ungroupedOccurrences.length; i += 1) {
-    const occurrence = ungroupedOccurrences[i]
+  // Narwhal: grouped worktrees render first, under their group; the loop below skips them.
+  const groupedOccurrences = spliceWorktreeGroupRows(result, occurrences, repoOf, options)
+  for (let i = 0; i < occurrences.length; i += 1) {
+    const occurrence = occurrences[i]
+    // Narwhal: a group already rendered this worktree.
+    if (groupedOccurrences?.has(occurrence)) {
+      continue
+    }
     const worktree = occurrence.row
     const hostIdentity = needsHostIdentity ? getWorktreeHostIdentity(worktree) : undefined
     const folderPair = hasFolderPairs ? folderPairByIdentity!.get(hostIdentity!) : undefined
