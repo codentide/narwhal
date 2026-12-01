@@ -151,3 +151,18 @@ async function openChatForExitedTerminal(source: CliChatResumeSource): Promise<b
     return false
   }
 }
+
+/** runCliChatResume's hook: the handoff shows as pending under upstream's key while it runs. */
+export function trackNarwhalTerminalToChat(
+  source: CliChatResumeSource,
+  pending: Map<string, { controller: AbortController; source: CliChatResumeSource }>,
+  key: string,
+  changed: () => void
+): Promise<void> {
+  pending.set(key, { controller: new AbortController(), source })
+  changed()
+  return runNarwhalTerminalToChat(source).finally(() => {
+    pending.delete(key)
+    changed()
+  })
+}

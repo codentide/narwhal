@@ -1,4 +1,3 @@
-/* eslint-disable max-lines -- Narwhal: fork lines push this upstream file past the limit; splitting upstream code would conflict on every sync. */
 import { captureStructuredLaunchSurfaceAddress } from '@/lib/agent-session/launch/structured-agent-session-launch-surface'
 import { closeCliChatResumeTerminal } from './cli-chat-resume-close-terminal'
 import {
@@ -39,7 +38,7 @@ import { createListenerSet } from '../../../../../shared/collections/listener-se
 // Narwhal: the same conversation between terminal and chat.
 import {
   isNarwhalTerminalToChat,
-  runNarwhalTerminalToChat
+  trackNarwhalTerminalToChat
 } from '@/narwhal/chat-handoff/terminal-to-chat'
 const pending = new Map<string, { controller: AbortController; source: CliChatResumeSource }>()
 const listeners = createListenerSet()
@@ -76,12 +75,7 @@ export async function runCliChatResume(
   key = keyFor(source)
   // Narwhal: local Claude is asked to exit first, then the chat opens on Narwhal's own launch.
   if (isNarwhalTerminalToChat(source)) {
-    pending.set(key, { controller: new AbortController(), source })
-    changed()
-    return runNarwhalTerminalToChat(source).finally(() => {
-      pending.delete(key)
-      changed()
-    })
+    return trackNarwhalTerminalToChat(source, pending, key, changed)
   }
   const target = structuredAgentSessionTargetForHost(source.executionHostId)
   if (pending.has(key) || source.hostUpdateRequired || !target) {

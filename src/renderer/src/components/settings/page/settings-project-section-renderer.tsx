@@ -9,6 +9,8 @@ import { showsProjectRuntimeSetting } from '../repository/runtime/project-runtim
 import { getRepoHostIdentity } from '../../../../../shared/repository/repo-host-identity'
 import { getProjectSubPageTitle } from '../repository/project/ProjectSettingsHub'
 import { RepositoryPane } from '../repository/RepositoryPane'
+// Narwhal: per-project branch name format.
+import { BranchFormatProjectSection } from '@/narwhal/branch-format/BranchFormatProjectSection'
 import {
   formatProjectHeaderSummary,
   ProjectSettingsOverviewPane
@@ -143,6 +145,10 @@ export function renderProjectSettingsSections(
             description={formatProjectHeaderSummary(project, repo, t)}
             searchEntries={navigation.getSectionSearchEntries(repoSectionId)}
           >
+            {/* Narwhal: branch format sits above the pane so RepositoryPane stays upstream's. */}
+            {view.isSectionMounted(repoSectionId) ? (
+              <BranchFormatProjectSection repo={repo} />
+            ) : null}
             {view.isSectionMounted(repoSectionId) ? (
               // Re-key by host so same-ID hosts cannot inherit drafts/effects.
               <RepositoryPane

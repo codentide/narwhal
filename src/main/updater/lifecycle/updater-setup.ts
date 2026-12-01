@@ -1,4 +1,3 @@
-/* eslint-disable max-lines -- Narwhal: fork lines push this upstream file past the limit; splitting upstream code would conflict on every sync. */
 import { app } from 'electron'
 import type { BrowserWindow } from 'electron'
 import type { ReleaseBuild, ReleaseChannel } from '../../../shared/updater/release-channel'
@@ -45,8 +44,6 @@ import type {
 } from './updater-state'
 import { resolveWindowsUpdateInstallDirectory } from './windows-update-install-directory'
 
-import { NARWHAL_AUTO_UPDATE_DISABLED } from '../../narwhal/narwhal-flags'
-import { startNarwhalBackgroundChecks } from '../../narwhal/narwhal-self-update'
 export type UpdaterSetupOptions = UpdateNudgeStore &
   UpdaterSettingsSource & {
     getMainWindow?: () => BrowserWindow | null
@@ -229,15 +226,11 @@ export class UpdaterSetup {
       })
     }
 
-    if (!app.isPackaged) {
+    // Narwhal: narwhal-sync updates the app, so it exits here too outside vitest (narwhal-flags.ts).
+    if (!app.isPackaged || process.env.VITEST !== 'true') {
       return
     }
 
-    // Narwhal: same early exit as an unpackaged build; see narwhal-flags.ts.
-    if (NARWHAL_AUTO_UPDATE_DISABLED) {
-      startNarwhalBackgroundChecks()
-      return
-    }
     const autoUpdater = feed.autoUpdater()
     configureMacShipItScheduling()
     // Start automatic downloads after Orca publishes the offer and finishes release checks.
