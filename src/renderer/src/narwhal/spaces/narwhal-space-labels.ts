@@ -44,7 +44,13 @@ const LABELS = {
   settingsDescription: {
     es: 'Agrupar proyectos en espacios y cambiar entre ellos desde la barra lateral.',
     en: 'Group projects into spaces and switch between them from the sidebar.'
-  }
+  },
+  // Search keywords: each concept carries both words so it is findable in either language.
+  keywordSpace: { es: 'espacio', en: 'space' },
+  keywordSpaces: { es: 'espacios', en: 'spaces' },
+  keywordProjects: { es: 'proyectos', en: 'projects' },
+  keywordFilter: { es: 'filtro', en: 'filter' },
+  keywordSidebar: { es: 'sidebar', en: 'sidebar' }
 } as const
 
 export type NarwhalSpaceLabelKey = keyof typeof LABELS
@@ -52,6 +58,11 @@ export type NarwhalSpaceLabelFn = (key: NarwhalSpaceLabelKey) => string
 
 function labelIn(language: string, key: NarwhalSpaceLabelKey): string {
   return language.startsWith('es') ? LABELS[key].es : LABELS[key].en
+}
+
+/** Both language values of a key, deduplicated: for search keywords that must match in either language. */
+export function narwhalSpaceLabelAllLanguages(key: NarwhalSpaceLabelKey): string[] {
+  return [...new Set([LABELS[key].es, LABELS[key].en])]
 }
 
 /** For non-React callers; components use the hook so a language change re-renders them. */

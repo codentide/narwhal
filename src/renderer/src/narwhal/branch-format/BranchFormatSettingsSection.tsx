@@ -141,7 +141,7 @@ export function BranchFormatSettingsSection({ repo }: { repo: Repo }): React.JSX
                   value={row.name}
                   onChange={(event) => updateRow(row.id, { name: event.target.value })}
                   aria-label={branchFormatLabel('variableName')}
-                  placeholder="country"
+                  placeholder={branchFormatLabel('variableNamePlaceholder')}
                   spellCheck={false}
                 />
                 <Select
@@ -166,7 +166,7 @@ export function BranchFormatSettingsSection({ repo }: { repo: Repo }): React.JSX
                     value={row.options}
                     onChange={(event) => updateRow(row.id, { options: event.target.value })}
                     aria-label={branchFormatLabel('variableOptions')}
-                    placeholder="co, mx, us"
+                    placeholder={branchFormatLabel('variableOptionsPlaceholder')}
                     spellCheck={false}
                   />
                 ) : (
