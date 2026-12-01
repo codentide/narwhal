@@ -96,27 +96,24 @@ export function NarwhalSpaceDialog({
 
   return (
     <Dialog open onOpenChange={onOpenChange}>
-      <DialogContent
-        className="flex max-h-[min(90vh,52rem)] flex-col gap-0 overflow-hidden p-0"
-        showCloseButton={false}
-      >
+      <DialogContent size="list" scrollable showCloseButton={false}>
         <form
-          className="flex min-h-0 flex-col"
+          className="flex min-w-0 flex-col gap-3"
           onSubmit={(event) => {
             event.preventDefault()
             save()
           }}
         >
-          <DialogHeader className="px-6 pt-6 pb-0">
-            <DialogTitle className="text-sm">
-              {space ? label('editSpaceTitle') : label('newSpace')}
-            </DialogTitle>
-            <DialogDescription className="text-xs">{label('dialogDescription')}</DialogDescription>
+          <DialogHeader>
+            <DialogTitle>{space ? label('editSpaceTitle') : label('newSpace')}</DialogTitle>
+            <DialogDescription>{label('dialogDescription')}</DialogDescription>
           </DialogHeader>
 
-          <div className="flex min-w-0 flex-col gap-4 px-6 py-5">
+          <div className="flex min-w-0 flex-col gap-4">
             <div className="space-y-2">
-              <Label htmlFor="narwhal-space-name">{label('nameField')}</Label>
+              <Label variant="dialog-field" htmlFor="narwhal-space-name">
+                {label('nameField')}
+              </Label>
               <Input
                 id="narwhal-space-name"
                 autoFocus
@@ -126,7 +123,7 @@ export function NarwhalSpaceDialog({
             </div>
 
             <div className="space-y-2">
-              <Label>{label('projects')}</Label>
+              <Label variant="dialog-field">{label('projects')}</Label>
               <div className="scrollbar-sleek max-h-64 overflow-y-auto rounded-md border border-border">
                 {projects.map((repo) => {
                   const key = spaceMemberKey(repo)
@@ -144,8 +141,9 @@ export function NarwhalSpaceDialog({
                         onCheckedChange={(value) => setProjectChecked(key, value === true)}
                       />
                       <Label
+                        variant="dialog"
                         htmlFor={checkboxId}
-                        className="flex min-w-0 flex-1 cursor-pointer items-center gap-2 font-normal"
+                        className="min-w-0 flex-1 cursor-pointer"
                       >
                         <RepoBadgeLabel
                           name={repo.displayName}
@@ -166,7 +164,7 @@ export function NarwhalSpaceDialog({
             </div>
           </div>
 
-          <DialogFooter className="border-t border-border px-6 py-4 sm:justify-end">
+          <DialogFooter>
             <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>
               {label('cancel')}
             </Button>

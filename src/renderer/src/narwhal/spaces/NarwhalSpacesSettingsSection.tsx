@@ -52,7 +52,7 @@ function spaceProjects(space: NarwhalSpace, projects: readonly Repo[]): Repo[] {
   return projects.filter((repo) => spaceHasRepo(space.projectIds, repo))
 }
 
-function NarwhalSpacesPane(): React.JSX.Element {
+export function NarwhalSpacesPane(): React.JSX.Element {
   const label = useNarwhalSpaceLabel()
   const spaces = useNarwhalSpacesStore((state) => state.spaces)
   const order = useNarwhalSpacesStore((state) => state.order)
@@ -101,7 +101,7 @@ function NarwhalSpacesPane(): React.JSX.Element {
             onChange={(event) => setQuery(event.target.value)}
             placeholder={label('searchSpaces')}
             aria-label={label('searchSpaces')}
-            className="h-8 pl-8 text-xs"
+            inset="leadingIcon"
           />
         </div>
         <Button
@@ -196,14 +196,8 @@ function SpaceRow({
       >
         <span className="flex min-w-0 items-center gap-2">
           <span className="truncate text-sm font-medium">{space.name}</span>
-          <Badge variant="outline" className="shrink-0 text-2xs font-normal">
-            {projectCountLabel(label, projects.length)}
-          </Badge>
-          {active ? (
-            <Badge variant="outline" className="shrink-0 text-2xs font-normal">
-              {label('active')}
-            </Badge>
-          ) : null}
+          <Badge variant="referenceLabel">{projectCountLabel(label, projects.length)}</Badge>
+          {active ? <Badge variant="referenceLabel">{label('active')}</Badge> : null}
         </span>
         <span className="mt-0.5 flex min-w-0 items-center gap-1.5 text-xs text-muted-foreground">
           {projects.length === 0 ? (
@@ -238,12 +232,11 @@ function SpaceRow({
         </Button>
         <Button
           type="button"
-          variant="ghost"
+          variant="ghost-muted-destructive"
           size="icon-sm"
           aria-label={deleteSpaceAriaLabel(label, space.name)}
           title={deleteSpaceAriaLabel(label, space.name)}
           onClick={onDelete}
-          className="text-muted-foreground hover:text-destructive"
         >
           <Trash2 />
         </Button>
