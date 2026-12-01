@@ -23,7 +23,6 @@ import { SidebarHostScopeMenuSection } from './SidebarHostScopeMenuSection'
 import { PROJECT_ORDER_OPTIONS, SORT_OPTIONS } from './sidebar-workspace-option-items'
 import {
   WorktreeCardDisplayMenuItem,
-  WorktreeCardLayoutMenuItem,
   WorktreeCardPropertiesMenuItem
 } from '../../workspace-card/surface/worktree-card-option-items'
 import {
@@ -33,6 +32,8 @@ import {
 } from '../../../../../../shared/workspace-view/workspace-view-options'
 import { useTranslate } from '@/i18n/use-translate'
 import { SidebarGroupByToggle } from './SidebarGroupByToggle'
+// Narwhal: the card layout menu also offers the Narwhal design
+import { NarwhalCardLayoutMenuItem as WorktreeCardLayoutMenuItem } from '@/narwhal/card-style/NarwhalCardLayoutMenuItem'
 import { HideBotCreatedFilterRow } from '@/components/bots/HideBotCreatedFilterRow'
 import { selectDrawsNewWorktreeCards } from '@/store/appearance/worktree-card-style'
 import { trackWorktreeCardStyleChanged } from '../../workspace-card/template/worktree-card-style-telemetry'
