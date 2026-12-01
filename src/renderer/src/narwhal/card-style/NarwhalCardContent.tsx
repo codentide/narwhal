@@ -8,7 +8,7 @@ import {
 } from '../../../../shared/execution-host/execution-host'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useNow } from '@/lib/window-activity/use-now'
-import { formatShortTimeAgo } from '@/lib/time-format/short-time-ago'
+import { formatShortTimeAgo } from '../../../../shared/time-format/short-time-ago'
 import type { WorktreeCardController } from '@/components/sidebar/workspace-card/controller/use-worktree-card-controller'
 import { getCompactAgentSecondary } from '@/components/sidebar/workspace-card/activity/worktree-card-compact-agent-row'
 import { useWorktreeCardRolledUpUnread } from '@/components/sidebar/workspace-card/surface/worktree-card-title-status'

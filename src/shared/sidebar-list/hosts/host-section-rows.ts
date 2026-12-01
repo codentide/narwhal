@@ -67,13 +67,12 @@ export function getRowHostId(row: Row, defaultHostId: ExecutionHostId): Executio
       return getRepoExecutionHostIdOrDefault(row.repo, defaultHostId)
     case 'folder-workspace':
       return getFolderWorkspaceHostId(row.folderWorkspace, row.projectGroup, defaultHostId)
+    // Narwhal: a feature group spans hosts (no repo, so null); members carry their own.
+    case 'narwhal-worktree-group':
     case 'project-window-marker':
       return row.hostId
     case 'header':
       return row.repo ? getRepoExecutionHostIdOrDefault(row.repo, defaultHostId) : null
-    // Narwhal: a feature group can span hosts; its members carry their own.
-    case 'narwhal-worktree-group':
-      return null
   }
 }
 
@@ -129,8 +128,8 @@ export function addHostSectionRows(args: {
       return iconRepo && iconRepo !== row.repo ? { ...row, iconRepo } : row
     })
   }
-  // Narwhal: worktree groups organize the list, so hosts never split them; cards name their host.
   if (args.rows.some((row) => row.type === 'narwhal-worktree-group')) {
+    // Narwhal: worktree groups organize the list, so hosts never split them; cards name their host.
     return [...args.rows]
   }
   if (visibleHostIds && visibleHostIds.length <= 1) {
