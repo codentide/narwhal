@@ -6,6 +6,8 @@ import {
 } from '../../../../../shared/execution-host/execution-host'
 import { getRepoHostIdentity } from '../../../../../shared/repository/repo-host-identity'
 import { RepositoryPane } from '../repository/RepositoryPane'
+// Narwhal: per-project branch name format.
+import { BranchFormatProjectSection } from '@/narwhal/branch-format/BranchFormatProjectSection'
 import { SettingsSection } from '../section-layout/SettingsSection'
 import {
   getSettingsEntryHostSelection,
@@ -80,6 +82,10 @@ export function renderProjectSettingsSections(
             description={repo.path}
             searchEntries={navigation.getSectionSearchEntries(repoSectionId)}
           >
+            {/* Narwhal: branch format sits above the pane so RepositoryPane stays upstream's. */}
+            {view.isSectionMounted(repoSectionId) ? (
+              <BranchFormatProjectSection repo={repo} />
+            ) : null}
             {view.isSectionMounted(repoSectionId) ? (
               // Re-key by host so same-ID hosts cannot inherit drafts/effects.
               <RepositoryPane

@@ -1,9 +1,10 @@
-import { BrowserWindow, ipcMain } from 'electron'
+import { app, BrowserWindow, ipcMain, powerMonitor } from 'electron'
 import fs from 'node:fs'
 import { open, readFile, rename } from 'node:fs/promises'
 import { homedir } from 'node:os'
 import path from 'node:path'
 import { runProcess } from '@orca/process-host'
+import { NARWHAL_AUTO_UPDATE_DISABLED } from './narwhal-flags'
 import {
   NARWHAL_UPDATE_START_CHANNEL,
   NARWHAL_UPDATE_STATE_CHANNEL,
@@ -43,10 +44,12 @@ const JOB = 'com.marcodelboccio.narwhal-self-update'
 const LOG = path.join(homedir(), 'Library/Logs/narwhal-self-update.log')
 // Written by narwhal-sync after a build; read once by the reopened app.
 const UPDATE_REPORT = path.join(homedir(), '.local/state/narwhal-sync/last-update-report')
-// Leaves startup alone, then follows roughly the cadence of upstream's own update checks.
+// Leaves startup alone; later checks run on focus/resume, at most once per interval.
 const BACKGROUND_FIRST_CHECK_MS = 60_000
 const BACKGROUND_INTERVAL_MS = 6 * 60 * 60_000
-const JOB_POLL_MS = 15_000
+// Backs off while a job runs so a long build is polled rarely.
+const JOB_POLL_FIRST_MS = 15_000
+const JOB_POLL_MAX_MS = 2 * 60_000
 // The last run's lines; a failed build log runs to a few thousand lines.
 const LOG_TAIL_BYTES = 256 * 1024
 
@@ -159,21 +162,30 @@ function watchUpdateJob(): void {
   if (jobWatch) {
     return
   }
-  jobWatch = setInterval(() => {
-    void isUpdateRunning()
-      .then((running) => {
-        if (running || !jobWatch) {
-          return
+  // Failed polls keep retrying: a stopped watch would block every later one via the guard above.
+  const poll = (delayMs: number): void => {
+    const nextDelayMs = Math.min(delayMs * 2, JOB_POLL_MAX_MS)
+    jobWatch = setTimeout(() => {
+      isUpdateRunning().then(
+        (running) => {
+          if (running) {
+            poll(nextDelayMs)
+            return
+          }
+          jobWatch = null
+          reportFinishedJob().catch((error: unknown) => {
+            console.warn('[narwhal] update job watch failed', error)
+          })
+        },
+        (error: unknown) => {
+          console.warn('[narwhal] update job watch failed', error)
+          poll(nextDelayMs)
         }
-        clearInterval(jobWatch)
-        jobWatch = null
-        return reportFinishedJob()
-      })
-      .catch((error: unknown) => {
-        console.warn('[narwhal] update job watch failed', error)
-      })
-  }, JOB_POLL_MS)
-  jobWatch.unref()
+      )
+    }, delayMs)
+    jobWatch.unref()
+  }
+  poll(JOB_POLL_FIRST_MS)
 }
 
 async function checkForUpdate(): Promise<void> {
@@ -204,6 +216,7 @@ export function runNarwhalUpdateCheck(): void {
 let backgroundChecksStarted = false
 // The last update surfaced unprompted: a dismissed card stays dismissed until something changes.
 let lastBackgroundKey: string | null = null
+let lastBackgroundCheckAt = 0
 
 /** After an update the sync had to resolve, tells what it did once; true when it showed something. */
 async function surfaceUpdateReport(): Promise<boolean> {
@@ -241,21 +254,34 @@ async function backgroundCheck(): Promise<void> {
 
 /** Silent periodic checks in the installed app; the card appears only for a new upstream release. */
 export function startNarwhalBackgroundChecks(): void {
-  if (backgroundChecksStarted || process.platform !== 'darwin') {
+  if (
+    backgroundChecksStarted ||
+    process.platform !== 'darwin' ||
+    !app.isPackaged ||
+    !NARWHAL_AUTO_UPDATE_DISABLED
+  ) {
     return
   }
   backgroundChecksStarted = true
+  // Focus and resume are the moments a new release is likely to matter; the throttle caps the rate.
   const run = (): void => {
+    if (Date.now() - lastBackgroundCheckAt < BACKGROUND_INTERVAL_MS) {
+      return
+    }
+    lastBackgroundCheckAt = Date.now()
     backgroundCheck().catch((error: unknown) => {
       console.warn('[narwhal] background update check failed', error)
     })
   }
   setTimeout(run, BACKGROUND_FIRST_CHECK_MS).unref()
-  setInterval(run, BACKGROUND_INTERVAL_MS).unref()
+  app.on('browser-window-focus', run)
+  powerMonitor.on('resume', run)
 }
 
 /** The card's Update button; re-registered with the rest of the updater IPC. */
 export function registerNarwhalUpdateHandlers(): void {
+  // Registered with the updater IPC at startup, so the background checks start from here too.
+  void app.whenReady().then(startNarwhalBackgroundChecks)
   ipcMain.removeHandler(NARWHAL_UPDATE_START_CHANNEL)
   ipcMain.handle(NARWHAL_UPDATE_START_CHANNEL, async () => {
     try {
