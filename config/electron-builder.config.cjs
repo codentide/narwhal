@@ -1220,3 +1220,16 @@ if (process.env.NARWHAL_MAC_ARCHS) {
     target.arch = narwhalMacArchs
   }
 }
+
+// Narwhal: narwhal-sync builds (NARWHAL_MAC_ARCHS set) pack the official release's orcad-template;
+// re-hash its mobile-web references to this build's bundle before upstream's afterPack verifies.
+if (process.env.NARWHAL_MAC_ARCHS) {
+  const {
+    rehashReleaseOrcadTemplate
+  } = require('./scripts/narwhal/release-orcad-template-rehash.cjs')
+  const upstreamAfterPack = module.exports.afterPack
+  module.exports.afterPack = async (context) => {
+    rehashReleaseOrcadTemplate(context)
+    return upstreamAfterPack(context)
+  }
+}
