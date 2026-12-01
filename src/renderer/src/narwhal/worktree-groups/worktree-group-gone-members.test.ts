@@ -26,4 +26,13 @@ describe('worktree group members of removed worktrees', () => {
     expect(state.membership).toEqual({ live: shared })
     expect(Object.keys(state.groups)).toEqual([shared])
   })
+
+  it('keeps unlisted members whose owner did not answer the sweep', () => {
+    const store = useWorktreeGroupsStore.getState()
+    const group = store.createGroup('Hosts', ['local::gone', 'remote::unloaded'])
+
+    forgetGoneWorktreeGroupMembers(catalog(), undefined, (id) => id.startsWith('local::'))
+    const state = useWorktreeGroupsStore.getState()
+    expect(state.membership).toEqual({ 'remote::unloaded': group })
+  })
 })

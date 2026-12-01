@@ -8,11 +8,13 @@ type WorktreeCatalog = {
 /**
  * Drops group memberships of worktrees the catalog no longer lists; a group left without members
  * goes with them. Callers pass only ids upstream just purged as removed, or no ids from the one
- * point where every repo's catalog is authoritative, so an unloaded host never reads as deleted.
+ * point where every repo's catalog is authoritative. `isOwnerListed` limits that full sweep to
+ * members whose owner answered, so an unloaded host or remote runtime never reads as deleted.
  */
 export function forgetGoneWorktreeGroupMembers(
   catalog: WorktreeCatalog,
-  candidateIds?: Iterable<string>
+  candidateIds?: Iterable<string>,
+  isOwnerListed?: (worktreeId: string) => boolean
 ): void {
   const worktreesByRepo = selectWorktreesByRepo(catalog)
   // No catalog proves nothing removed; reading it as empty would drop every membership.
@@ -25,7 +27,7 @@ export function forgetGoneWorktreeGroupMembers(
     worktrees?.forEach((worktree) => live.add(worktree.id))
   }
   const gone = [...(candidateIds ?? Object.keys(membership))].filter(
-    (id) => membership[id] !== undefined && !live.has(id)
+    (id) => membership[id] !== undefined && !live.has(id) && (isOwnerListed?.(id) ?? true)
   )
   if (gone.length > 0) {
     removeFromGroup(gone)

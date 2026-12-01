@@ -182,7 +182,14 @@ export function purgeHydratedWorktrees(
     )
     runAsAutomaticDeselection(() => get().purgeWorktreeTerminalState(stale))
   }
-  // Narwhal: every repo answered authoritatively here, so unlisted members are gone.
-  forgetGoneWorktreeGroupMembers(get())
+  // Narwhal: unlisted members are gone only where a listed repo and runtime owner answered.
+  const narwhalListedRepoIds = new Set(state.repos.map((repo) => repo.id))
+  forgetGoneWorktreeGroupMembers(
+    get(),
+    undefined,
+    (id) =>
+      narwhalListedRepoIds.has(getRepoIdFromWorktreeId(id)) &&
+      !hasUncoveredContestedOwner(state.contestedPrimaryHostBySessionKey, id, coveredOwners)
+  )
   set({ hasHydratedWorktreePurge: true })
 }
