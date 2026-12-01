@@ -1,5 +1,6 @@
 import type { SettingsSearchEntry } from '../../components/settings/search/settings-search'
 import { TASK_ID_VARIABLE, templateVariables } from './branch-format'
+import { branchFormatLabel, branchFormatLabelAllLanguages } from './branch-format-labels'
 
 /** A select offers fixed options in the composer; a text variable is typed per worktree. */
 export type VariableSpec = { kind: 'select'; options: readonly string[] } | { kind: 'text' }
@@ -140,8 +141,21 @@ export function migrateStoredProjects(persisted: unknown): Record<string, Projec
   return projects
 }
 
+// Getters read the UI language at use time, so search matches the current language.
 export const BRANCH_FORMAT_SEARCH_ENTRY: SettingsSearchEntry = {
-  title: 'Branch format',
-  description: 'Branch name template and variables for new worktrees.',
-  keywords: ['branch', 'rama', 'formato de rama', 'template', 'plantilla', 'prefix', 'task']
+  get title() {
+    return branchFormatLabel('settingsTitle')
+  },
+  get description() {
+    return branchFormatLabel('searchDescription')
+  },
+  get keywords() {
+    return [
+      ...branchFormatLabelAllLanguages('searchBranch'),
+      ...branchFormatLabelAllLanguages('searchBranchFormat'),
+      ...branchFormatLabelAllLanguages('searchTemplate'),
+      ...branchFormatLabelAllLanguages('searchPrefix'),
+      ...branchFormatLabelAllLanguages('searchTask')
+    ]
+  }
 }
