@@ -29,6 +29,8 @@ export type NarwhalWorktreeGroupRow = {
   worktreeIds: readonly string[]
   /** Host-qualified keys of the same members, in the same order: what sidebar drag units use. */
   memberHostKeys: readonly string[]
+  /** Never set: lets host code read `repo` across header and group rows alike. */
+  repo?: undefined
 }
 
 type GroupRowOptions = {
