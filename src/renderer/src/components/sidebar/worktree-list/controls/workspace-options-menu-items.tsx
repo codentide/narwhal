@@ -40,7 +40,6 @@ import { useSidebarHostScopeOptions } from './use-sidebar-host-scope-options'
 import { SidebarHostScopeMenuSection } from './SidebarHostScopeMenuSection'
 import { PROJECT_ORDER_OPTIONS, SORT_OPTIONS } from './sidebar-workspace-option-items'
 import {
-  WorktreeCardLayoutMenuItem,
   WorktreeCardPropertiesMenuItem
 } from '../../workspace-card/surface/worktree-card-option-items'
 import { WorktreeCardDisplayMenuItem } from '../../workspace-card/surface/worktree-card-display-menu'
@@ -53,6 +52,8 @@ import { useTranslate } from '@/i18n/use-translate'
 import { unifiedSidebarView } from '#shared/settings/unified-sidebar-view'
 import { UnifiedSidebarOptionItems } from '../../threads/unified/UnifiedSidebarOptionItems'
 import { SidebarGroupByToggle } from './SidebarGroupByToggle'
+// Narwhal: the card layout menu also offers the Narwhal design
+import { NarwhalCardLayoutMenuItem as WorktreeCardLayoutMenuItem } from '@/narwhal/card-style/NarwhalCardLayoutMenuItem'
 import { HideBotCreatedFilterRow } from '@/components/bots/sidebar/HideBotCreatedFilterRow'
 import {
   WORKTREE_CARD_STYLES,
