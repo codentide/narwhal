@@ -19,11 +19,6 @@ const ALL_VALUE = '__all__'
 // Past this many spaces the tabs get too narrow to read, so the same slot becomes a select.
 const MAX_TAB_SPACES = 4
 
-// Same segmented look as the Session History scope toggle (AiVaultPanelControls), including its selected-edge fix.
-const SELECTED_EDGE_CLASS =
-  'data-[spacing=0]:data-[variant=outline]:aria-[checked=true]:border-l data-[spacing=0]:data-[variant=outline]:data-[state=on]:border-l'
-const ITEM_CLASS = `h-7 min-h-7 min-w-0 flex-1 basis-0 shrink border border-transparent bg-transparent px-2.5 text-[11px] font-medium leading-none text-foreground shadow-none hover:bg-sidebar-accent hover:text-sidebar-accent-foreground aria-[checked=true]:border-foreground/20 aria-[checked=true]:bg-foreground/10 aria-[checked=true]:text-foreground aria-[checked=true]:shadow-xs aria-[checked=true]:hover:bg-foreground/15 aria-[checked=true]:hover:text-foreground data-[state=on]:border-foreground/20 data-[state=on]:bg-foreground/10 data-[state=on]:text-foreground data-[state=on]:shadow-xs data-[state=on]:hover:bg-foreground/15 data-[state=on]:hover:text-foreground ${SELECTED_EDGE_CLASS}`
-
 /** Space tabs above the sidebar footer; renders nothing until a space exists. */
 export function NarwhalSpaceSwitcher(): React.JSX.Element | null {
   const label = useNarwhalSpaceLabel()
@@ -64,27 +59,38 @@ export function NarwhalSpaceSwitcher(): React.JSX.Element | null {
           </SelectContent>
         </Select>
       ) : (
-        <ToggleGroup
-          type="single"
-          value={value}
-          onValueChange={(next) => {
-            if (next) {
-              activateSpace(next === ALL_VALUE ? null : next)
-            }
-          }}
-          variant="outline"
-          className="h-7 min-w-0 flex-1 rounded-md border border-sidebar-border bg-sidebar-accent/35 shadow-xs"
-          aria-label={label('switchSpace')}
-        >
-          <ToggleGroupItem value={ALL_VALUE} className={ITEM_CLASS} title={label('allProjects')}>
-            <span className="min-w-0 truncate">{label('all')}</span>
-          </ToggleGroupItem>
-          {order.map((id) => (
-            <ToggleGroupItem key={id} value={id} className={ITEM_CLASS} title={spaces[id].name}>
-              <span className="min-w-0 truncate">{spaces[id].name}</span>
+        <div className="min-w-0 flex-1">
+          <ToggleGroup
+            type="single"
+            value={value}
+            onValueChange={(next) => {
+              if (next) {
+                activateSpace(next === ALL_VALUE ? null : next)
+              }
+            }}
+            variant="segmented-pill"
+            className="w-full"
+            aria-label={label('switchSpace')}
+          >
+            <ToggleGroupItem
+              value={ALL_VALUE}
+              className="flex-1 basis-0"
+              title={label('allProjects')}
+            >
+              <span className="min-w-0 truncate">{label('all')}</span>
             </ToggleGroupItem>
-          ))}
-        </ToggleGroup>
+            {order.map((id) => (
+              <ToggleGroupItem
+                key={id}
+                value={id}
+                className="flex-1 basis-0"
+                title={spaces[id].name}
+              >
+                <span className="min-w-0 truncate">{spaces[id].name}</span>
+              </ToggleGroupItem>
+            ))}
+          </ToggleGroup>
+        </div>
       )}
       <Button
         type="button"
