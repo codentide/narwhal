@@ -41,12 +41,13 @@ const view: WorktreeGroupsRowView = {
 
 function run(occurrences: WorktreeOccurrence<Worktree>[], groupsView?: WorktreeGroupsRowView) {
   const result: Row[] = []
-  const kept = spliceWorktreeGroupRows(result, occurrences, () => undefined, {
+  const taken = spliceWorktreeGroupRows(result, occurrences, () => undefined, {
     groupDepth: 0,
     sectionKey: SECTION,
     worktreeGroups: groupsView
   })
-  return { result, kept: kept.map((item) => item.row.id) }
+  const kept = occurrences.filter((item) => !taken?.has(item)).map((item) => item.row.id)
+  return { result, kept }
 }
 
 describe('spliceWorktreeGroupRows', () => {
