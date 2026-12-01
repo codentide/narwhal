@@ -167,6 +167,11 @@ export function NarwhalCardContent({ card }: { card: WorktreeCardController }): 
       <Server className="size-[11px]" />
     </IconBadge>
   ) : null
+  const primaryBadge = worktree.isMainWorktree ? (
+    <IconBadge label={cardStyleLabel('primary')}>
+      <House className="size-[11px]" />
+    </IconBadge>
+  ) : null
   const unreadDot = unread ? (
     <span className="size-[7px] shrink-0 rounded-full bg-unread" title={cardStyleLabel('unread')} />
   ) : null
@@ -184,6 +189,7 @@ export function NarwhalCardContent({ card }: { card: WorktreeCardController }): 
           {projectBadge}
           {remoteHostBadge}
           <WorktreeGroupBadge worktreeId={worktree.id} />
+          {primaryBadge}
           <span className="min-w-0 flex-1 truncate text-xs font-semibold" title={title}>
             {title}
           </span>
@@ -208,11 +214,7 @@ export function NarwhalCardContent({ card }: { card: WorktreeCardController }): 
         {projectBadge}
         {remoteHostBadge}
         <WorktreeGroupBadge worktreeId={worktree.id} />
-        {worktree.isMainWorktree ? (
-          <IconBadge label={cardStyleLabel('primary')}>
-            <House className="size-[11px]" />
-          </IconBadge>
-        ) : null}
+        {primaryBadge}
         {showBranch ? (
           <Tooltip>
             <TooltipTrigger asChild>

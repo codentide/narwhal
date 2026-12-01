@@ -211,3 +211,63 @@ export const groupTree = defineFixture({
     </div>
   )
 })
+
+// Asleep cards keep their marks: primary (house), remote host (server), and both at once.
+const ASLEEP_MARKS: { worktree: Worktree; repo: Repo }[] = [
+  {
+    worktree: {
+      ...makeWorktree(
+        { id: 'wt-asleep-main', name: 'main', agents: [], lastActivityMinutesAgo: 2880 },
+        now
+      ),
+      isMainWorktree: true,
+      branch: 'main'
+    },
+    repo: REPOS['wt-idle']
+  },
+  {
+    worktree: {
+      ...makeWorktree(
+        { id: 'wt-asleep-remote', name: 'AX-3802', agents: [], lastActivityMinutesAgo: 1020 },
+        now
+      ),
+      branch: 'AX-3802'
+    },
+    repo: REPOS['wt-mongo']
+  },
+  {
+    worktree: {
+      ...makeWorktree(
+        { id: 'wt-asleep-remote-main', name: 'master', agents: [], lastActivityMinutesAgo: 4320 },
+        now
+      ),
+      isMainWorktree: true,
+      branch: 'master'
+    },
+    repo: REPOS['wt-mongo']
+  }
+]
+
+export const asleepMarks = defineFixture({
+  width: 320,
+  setup: () => {
+    useNarwhalCardStyleStore.setState({ narwhalCards: true })
+    useAppStore.setState({ worktreeCardProperties: ['status', 'inline-agents', 'host'] })
+  },
+  render: () => (
+    <div className="flex flex-col gap-1 bg-worktree-sidebar py-1.5 text-worktree-sidebar-foreground">
+      {ASLEEP_MARKS.map(({ worktree, repo }) => (
+        <WorktreeCard
+          key={worktree.id}
+          worktree={worktree}
+          repo={repo}
+          hostContextLabel={repo.executionHostId ? 'turinng3' : 'Mac local'}
+          isActive={false}
+          contentIndent={20}
+          flushSurface
+          nativeDragEnabled={false}
+        />
+      ))}
+    </div>
+  )
+})
