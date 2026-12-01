@@ -1,7 +1,7 @@
 import { mkdtemp, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { afterEach, beforeEach, describe, expect, it } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { agentSessionConversationView } from '../../../shared/agent-session/lifecycle/leases/agent-session-conversation-view'
 import { agentSessionRecordFixture } from '../../../shared/agent-session/lifecycle/records/agent-session-record.test-fixture'
 import { listStructuredProviderSessionOwnership } from '../../native-chat/agent-session-wire/host/structured-provider-session-ownership'
@@ -9,6 +9,7 @@ import {
   configureNarwhalCededChats,
   isNarwhalCededChat,
   markNarwhalCededChat,
+  narwhalCededChatsSettled,
   unmarkNarwhalCededChat
 } from './ceded-chats'
 
@@ -19,9 +20,11 @@ beforeEach(async () => {
   directory = await mkdtemp(join(tmpdir(), 'narwhal-ceded-chats-'))
   file = join(directory, 'nested', 'ceded.json')
   configureNarwhalCededChats(file)
+  await narwhalCededChatsSettled()
 })
 
 afterEach(async () => {
+  await narwhalCededChatsSettled()
   await rm(directory, { recursive: true, force: true })
 })
 
@@ -35,13 +38,17 @@ describe('ceded chats set', () => {
     expect(isNarwhalCededChat('chat-a')).toBe(false)
   })
 
-  it('survives a reload from the same file', () => {
+  it('survives an app restart', async () => {
     markNarwhalCededChat('chat-a')
     markNarwhalCededChat('chat-b')
     unmarkNarwhalCededChat('chat-b')
-    configureNarwhalCededChats(file)
-    expect(isNarwhalCededChat('chat-a')).toBe(true)
-    expect(isNarwhalCededChat('chat-b')).toBe(false)
+    await narwhalCededChatsSettled()
+    vi.resetModules()
+    const restarted = await import('./ceded-chats')
+    restarted.configureNarwhalCededChats(file)
+    await restarted.narwhalCededChatsSettled()
+    expect(restarted.isNarwhalCededChat('chat-a')).toBe(true)
+    expect(restarted.isNarwhalCededChat('chat-b')).toBe(false)
   })
 
   it('starts empty when the file is missing', () => {

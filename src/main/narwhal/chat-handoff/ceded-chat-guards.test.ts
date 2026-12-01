@@ -98,6 +98,12 @@ it('never starts the agent of a chat that ceded its conversation', async () => {
   expect(await rig.host.create(CALLER, await adoptedParams())).toMatchObject({ ok: true })
   markNarwhalCededChat(SESSION)
   await rig.host.send(CALLER, restTestSend('after the handoff'))
-  await new Promise((resolve) => setTimeout(resolve, 300))
+  // The refused start settles as a failed turn; waiting on it proves the start was attempted.
+  await vi.waitFor(() =>
+    expect(rig.sink.publish).toHaveBeenCalledWith(
+      expect.objectContaining({ turnOutcome: 'failure' }),
+      expect.anything()
+    )
+  )
   expect(rig.adapter.acquire).not.toHaveBeenCalled()
 })
