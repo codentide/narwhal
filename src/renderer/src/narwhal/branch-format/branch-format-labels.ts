@@ -48,7 +48,20 @@ const LABELS = {
   'invalid-option': {
     es: 'Cada opción va sin espacios ni barras (letras, números, . _ -).',
     en: 'Each option takes no spaces or slashes (letters, digits, . _ -).'
-  }
+  },
+  variableNamePlaceholder: { es: 'country', en: 'country' },
+  variableOptionsPlaceholder: { es: 'co, mx, us', en: 'co, mx, us' },
+  // Settings search entry: the title is the field label, the description is a short summary.
+  searchDescription: {
+    es: 'Plantilla y variables del nombre de rama para worktrees nuevos.',
+    en: 'Branch name template and variables for new worktrees.'
+  },
+  // Search keywords: each concept carries both words so it is findable in either language.
+  searchBranch: { es: 'rama', en: 'branch' },
+  searchBranchFormat: { es: 'formato de rama', en: 'branch format' },
+  searchTemplate: { es: 'plantilla', en: 'template' },
+  searchPrefix: { es: 'prefix', en: 'prefix' },
+  searchTask: { es: 'task', en: 'task' }
 } as const
 
 export type BranchFormatLabelKey = keyof typeof LABELS
@@ -64,4 +77,9 @@ function uiLanguage(): string {
 
 export function branchFormatLabel(key: BranchFormatLabelKey): string {
   return uiLanguage().startsWith('es') ? LABELS[key].es : LABELS[key].en
+}
+
+/** Both language values of a key, deduplicated: for search keywords that must match in either language. */
+export function branchFormatLabelAllLanguages(key: BranchFormatLabelKey): string[] {
+  return [...new Set([LABELS[key].es, LABELS[key].en])]
 }
