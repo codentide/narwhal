@@ -2,6 +2,7 @@ import { defineFixture } from '../../component-fixtures/component-fixture'
 import { useAppStore } from '@/store'
 import type { Repo } from '../../../../shared/repository/repo-types'
 import type { Worktree } from '../../../../shared/worktree/types'
+import type { WorktreeCardProperty } from '../../../../shared/ui-chrome/ui-chrome-types'
 import WorktreeCard from '@/components/sidebar/workspace-card/surface/WorktreeCard'
 import {
   makeWorktree,
@@ -119,7 +120,7 @@ export const cards = defineFixture({
     // 'unknown' must stay hidden, as upstream's label does; 'rebase' shows its tag.
     useAppStore.setState({
       gitConflictOperationByWorktree: { 'wt-mongo': 'unknown', 'wt-failed': 'rebase' },
-      worktreeCardProperties: ['status', 'inline-agents', 'host']
+      worktreeCardProperties: ['status', 'inline-agents', 'host', 'branch']
     })
   },
   render: () => (
@@ -271,3 +272,68 @@ export const asleepMarks = defineFixture({
     </div>
   )
 })
+
+// Card display toggles: indicators (issue, note, CLI), the agent's model, branch on or off.
+const DISPLAY_SEEDS: WorkspaceSeed[] = [
+  {
+    id: 'wt-display',
+    name: 'AX-3901',
+    agents: [{ agentType: 'claude', state: 'working', minutesAgo: 4, toolName: 'Edit' }],
+    lastActivityMinutesAgo: 4
+  }
+]
+const DISPLAY_WORKTREE: Worktree = {
+  ...makeWorktree(DISPLAY_SEEDS[0], now),
+  branch: 'feat/AX-3901-checkout',
+  comment: 'Esperando el OK de pagos',
+  cliProvenance: { kind: 'created-by-cli', createdAt: now },
+  linkedItems: [
+    { provider: 'github', type: 'issue', number: 412, url: 'https://github.com/o/r/issues/412' }
+  ]
+}
+
+function cardDisplayFixture(detailsRow: boolean, properties: WorktreeCardProperty[]) {
+  return defineFixture({
+    width: 320,
+    setup: () => {
+      seedWorkspaces(DISPLAY_SEEDS, now)
+      useNarwhalCardStyleStore.setState({ narwhalCards: true })
+      useAppStore.setState((state) => ({
+        settings: state.settings ? { ...state.settings, worktreeCardDetailsRow: detailsRow } : null,
+        worktreeCardProperties: properties,
+        showAgentModels: true,
+        agentStatusByPaneKey: state.agentStatusByPaneKey.replace(
+          [...state.agentStatusByPaneKey.entries()].map(
+            ([key, entry]) => [key, { ...entry, model: 'opus-5.5' }] as const
+          )
+        )
+      }))
+    },
+    render: () => (
+      <div className="flex flex-col gap-1 bg-worktree-sidebar py-1.5 text-worktree-sidebar-foreground">
+        <WorktreeCard
+          worktree={DISPLAY_WORKTREE}
+          repo={REPOS['wt-failed']}
+          isActive={false}
+          contentIndent={20}
+          flushSurface
+          nativeDragEnabled={false}
+        />
+      </div>
+    )
+  })
+}
+
+const ALL_SHOWN: WorktreeCardProperty[] = [
+  'status',
+  'inline-agents',
+  'host',
+  'branch',
+  'issue',
+  'comment',
+  'cli',
+  'ports'
+]
+export const displayAll = cardDisplayFixture(true, ALL_SHOWN)
+export const displayNoDetailsRow = cardDisplayFixture(false, ALL_SHOWN)
+export const displayBare = cardDisplayFixture(true, ['status'])

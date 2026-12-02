@@ -15,6 +15,11 @@ import { useWorktreeCardRolledUpUnread } from '@/components/sidebar/workspace-ca
 import { resolveRepoHeaderColor } from '@/components/sidebar/worktree-list/rows/project-header-color'
 import { conflictOperationLabel } from '@/components/sidebar/workspace-card/metadata/worktree-conflict-label'
 import { useIsSleepingWorktree } from '@/components/sidebar/workspace-actions/sleep/use-worktree-sleep-state'
+import {
+  renderWorktreeCardIndicators,
+  WorktreeCardMetaDetailsHover
+} from '@/components/sidebar/workspace-card/details/worktree-card-details-items'
+import { useAppStore } from '@/store'
 import { pickCardLeadAgent } from './card-lead-agent'
 import { cardStyleLabel } from './card-style-labels'
 import { CardStateIcon } from './CardStateIcon'
@@ -113,6 +118,14 @@ function ReviewTags({ card }: { card: WorktreeCardController }): React.JSX.Eleme
   )
 }
 
+/** Upstream's indicators (issues, notes, ports, CLI, automation), filtered by Card display. */
+function CardIndicators({ card }: { card: WorktreeCardController }): React.JSX.Element | null {
+  const content = renderWorktreeCardIndicators(card)
+  return content ? (
+    <WorktreeCardMetaDetailsHover card={card}>{content}</WorktreeCardMetaDetailsHover>
+  ) : null
+}
+
 function ActivityTime({
   at,
   now,
@@ -145,7 +158,10 @@ export function NarwhalCardContent({ card }: { card: WorktreeCardController }): 
   const asleep = useIsSleepingWorktree(worktree.id)
   const lead = pickCardLeadAgent(card.inlineAgentRows)
   const title = card.visibleCardTitle
-  const showBranch = branch.length > 0 && branch !== title
+  // Card display drives what the card draws: branch, agent statuses, model, indicators.
+  const showBranch = card.cardDetails.identity && branch.length > 0 && branch !== title
+  const detailsRow = useAppStore((s) => s.settings?.worktreeCardDetailsRow !== false)
+  const showModel = useAppStore((s) => s.showAgentModels !== false)
   // The card editor's Host property toggles it. Local is the default, so only a remote worktree
   // gets a mark; its host name lives in the tooltip.
   const remoteHostLabel =
@@ -204,8 +220,15 @@ export function NarwhalCardContent({ card }: { card: WorktreeCardController }): 
   }
 
   const tags = <ReviewTags card={card} />
-  const hasTags = Boolean(card.prDisplay || cardConflictLabel(card) || card.lineageChildCount > 0)
-  const showLead = lead !== null && lead.state !== 'idle'
+  const indicators = <CardIndicators card={card} />
+  const hasIndicators = card.hasDetails || card.hasPorts
+  // Details row off moves the indicators up beside the time, as upstream's title row does.
+  const bottomIndicators = detailsRow && hasIndicators
+  const hasTags =
+    Boolean(card.prDisplay || cardConflictLabel(card) || card.lineageChildCount > 0) ||
+    bottomIndicators
+  const showLead = card.cardDetails.inlineAgents && lead !== null && lead.state !== 'idle'
+  const model = showLead && showModel ? (lead.agent.entry.model?.trim() ?? '') : ''
 
   return (
     <div data-narwhal-card="" data-narwhal-card-quiet={quiet || undefined} className={boxClassName}>
@@ -229,6 +252,7 @@ export function NarwhalCardContent({ card }: { card: WorktreeCardController }): 
           </Tooltip>
         ) : null}
         <span className="min-w-1 flex-1" />
+        {hasIndicators && !detailsRow ? indicators : null}
         {unreadDot}
         <ActivityTime at={worktree.lastActivityAt} now={now} unread={unread} />
       </div>
@@ -245,11 +269,20 @@ export function NarwhalCardContent({ card }: { card: WorktreeCardController }): 
               <span className="min-w-0 flex-1 truncate text-2xs text-muted-foreground">
                 {getCompactAgentSecondary(lead.agent, now)}
               </span>
+              {model ? (
+                <span
+                  className="max-w-24 min-w-0 shrink truncate font-mono text-3xs text-muted-foreground/70"
+                  title={model}
+                >
+                  {model}
+                </span>
+              ) : null}
             </>
           ) : (
             <span className="flex-1" />
           )}
           {tags}
+          {bottomIndicators ? indicators : null}
           {showLead && lead.othersCount > 0 ? (
             <span
               className="shrink-0 rounded-full bg-worktree-sidebar-accent px-1.5 text-3xs text-muted-foreground"

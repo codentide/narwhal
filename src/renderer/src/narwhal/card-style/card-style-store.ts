@@ -1,7 +1,10 @@
 import { create } from 'zustand'
 import { createJSONStorage, persist } from 'zustand/middleware'
 import { useAppStore } from '@/store'
-import { trackWorktreeCardStyleChanged } from '@/components/sidebar/workspace-card/template/worktree-card-style-telemetry'
+import {
+  trackWorktreeCardStyleChanged,
+  type WorktreeCardStyleChangeSource
+} from '@/components/sidebar/workspace-card/template/worktree-card-style-telemetry'
 
 type CardStyleState = {
   /** Draws Narwhal's cards over the experimental card layout; off falls back to upstream's. */
@@ -38,7 +41,10 @@ export function resolveCardStyleChoice(
 }
 
 /** Applies a Card style choice: Narwhal rides on the experimental layout. */
-export function applyCardStyleChoice(style: CardStyleChoice): void {
+export function applyCardStyleChoice(
+  style: CardStyleChoice,
+  source: WorktreeCardStyleChangeSource = 'settings'
+): void {
   useNarwhalCardStyleStore.getState().setNarwhalCards(style === 'narwhal')
   const experimental = style !== 'classic'
   const wasExperimental = useAppStore.getState().settings?.experimentalNewWorktreeCardStyle === true
@@ -51,7 +57,7 @@ export function applyCardStyleChoice(style: CardStyleChoice): void {
     }
     state.setWorktreeCardsIntroChoice(null)
     if (experimental !== wasExperimental) {
-      trackWorktreeCardStyleChanged(experimental, 'settings')
+      trackWorktreeCardStyleChanged(experimental, source)
     }
   })
 }
