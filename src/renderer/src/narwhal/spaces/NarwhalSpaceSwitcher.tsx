@@ -1,7 +1,6 @@
 import { Settings2 } from 'lucide-react'
 import { useAppStore } from '@/store/index'
 import { Button } from '@/components/ui/button'
-import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 import {
   Select,
   SelectContent,
@@ -14,6 +13,7 @@ import { useNarwhalSpacesStore } from './narwhal-spaces-store'
 import { resolveSpaceSelection } from './narwhal-space-filter'
 import { useNarwhalSpaceLabel } from './narwhal-space-labels'
 import { useNarwhalSpaceShortcut } from './use-narwhal-space-shortcut'
+import { NarwhalSpaceTabs } from './NarwhalSpaceTabs'
 
 const ALL_VALUE = '__all__'
 // Past this many spaces the tabs get too narrow to read, so the same slot becomes a select.
@@ -59,38 +59,15 @@ export function NarwhalSpaceSwitcher(): React.JSX.Element | null {
           </SelectContent>
         </Select>
       ) : (
-        <div className="min-w-0 flex-1">
-          <ToggleGroup
-            type="single"
-            value={value}
-            onValueChange={(next) => {
-              if (next) {
-                activateSpace(next === ALL_VALUE ? null : next)
-              }
-            }}
-            variant="segmented-pill"
-            className="w-full"
-            aria-label={label('switchSpace')}
-          >
-            <ToggleGroupItem
-              value={ALL_VALUE}
-              className="flex-1 basis-0"
-              title={label('allProjects')}
-            >
-              <span className="min-w-0 truncate">{label('all')}</span>
-            </ToggleGroupItem>
-            {order.map((id) => (
-              <ToggleGroupItem
-                key={id}
-                value={id}
-                className="flex-1 basis-0"
-                title={spaces[id].name}
-              >
-                <span className="min-w-0 truncate">{spaces[id].name}</span>
-              </ToggleGroupItem>
-            ))}
-          </ToggleGroup>
-        </div>
+        <NarwhalSpaceTabs
+          tabs={[
+            { value: ALL_VALUE, label: label('all'), title: label('allProjects') },
+            ...order.map((id) => ({ value: id, label: spaces[id].name, title: spaces[id].name }))
+          ]}
+          value={value}
+          onValueChange={(next) => activateSpace(next === ALL_VALUE ? null : next)}
+          ariaLabel={label('switchSpace')}
+        />
       )}
       <Button
         type="button"
