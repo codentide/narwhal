@@ -23,6 +23,7 @@ import { SidebarHostScopeMenuSection } from './SidebarHostScopeMenuSection'
 import { PROJECT_ORDER_OPTIONS, SORT_OPTIONS } from './sidebar-workspace-option-items'
 import {
   WorktreeCardDisplayMenuItem,
+  WorktreeCardLayoutMenuItem,
   WorktreeCardPropertiesMenuItem
 } from '../../workspace-card/surface/worktree-card-option-items'
 import {
@@ -32,8 +33,8 @@ import {
 } from '../../../../../../shared/workspace-view/workspace-view-options'
 import { useTranslate } from '@/i18n/use-translate'
 import { SidebarGroupByToggle } from './SidebarGroupByToggle'
-// Narwhal: the card layout menu also offers the Narwhal design
-import { NarwhalCardLayoutMenuItem as WorktreeCardLayoutMenuItem } from '@/narwhal/card-style/NarwhalCardLayoutMenuItem'
+// Narwhal: the Card style menu also offers the Narwhal design
+import { NarwhalCardStyleOption as CardStyleOption } from '@/narwhal/card-style/NarwhalCardStyleOption'
 import { HideBotCreatedFilterRow } from '@/components/bots/HideBotCreatedFilterRow'
 import { selectDrawsNewWorktreeCards } from '@/store/appearance/worktree-card-style'
 import { trackWorktreeCardStyleChanged } from '../../workspace-card/template/worktree-card-style-telemetry'
@@ -46,7 +47,10 @@ type OptionItemProps = {
   hostOptions: SidebarHostOption[]
 }
 
-function CardStyleOption({ preserveWorkspaceBoardOpen }: OptionItemProps): JSX.Element {
+// Narwhal: renamed and unused (NarwhalCardStyleOption replaces it); kept so upstream edits rebase cleanly
+export function UpstreamCardStyleOption({
+  preserveWorkspaceBoardOpen
+}: OptionItemProps): JSX.Element {
   const t = useTranslate()
   const experimental = useAppStore((s) => s.settings?.experimentalNewWorktreeCardStyle === true)
   const { updateSettings } = getAppStoreState()
