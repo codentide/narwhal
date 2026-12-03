@@ -66,10 +66,11 @@
   }
 }
 .native-chat-composer-card [data-composer-control='model'] [aria-haspopup] {
-  background-color: var(--secondary);
+  /* Translucent so the pill takes the composer's tint instead of a flat grey. */
+  background-color: color-mix(in srgb, var(--foreground) 7%, transparent);
 }
 .native-chat-composer-card [data-composer-control='model'] [aria-haspopup]:hover {
-  background-color: color-mix(in srgb, var(--secondary) 80%, transparent);
+  background-color: color-mix(in srgb, var(--foreground) 11%, transparent);
 }
 
 /* Send/stop button as a squircle instead of a circle. */
