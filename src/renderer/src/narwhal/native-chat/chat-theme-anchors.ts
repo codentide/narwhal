@@ -67,6 +67,16 @@ export const CHAT_THEME_ANCHORS = [
     why: 'the send button is a squircle'
   },
   {
+    file: 'components/native-chat/composer/editor/NativeChatPromptEditor.tsx',
+    text: "'data-native-chat-prompt-editor': 'true'",
+    why: 'the command chip finds its editor by this attribute'
+  },
+  {
+    file: 'components/native-chat/composer/editor/NativeChatComposerField.tsx',
+    text: "data-composer-field={launch ? undefined : ''}",
+    why: 'the command chip scopes its editor lookup to its own composer'
+  },
+  {
     file: 'assets/main.css',
     text: '.dark {',
     why: 'app-wide dark tokens follow the root .dark class'
