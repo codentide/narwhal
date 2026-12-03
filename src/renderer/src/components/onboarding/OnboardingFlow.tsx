@@ -21,7 +21,8 @@ import {
   isDialogOpenOverOnboarding,
   shouldRequestOnboardingSkipConfirmation
 } from './onboarding-dismiss-target'
-import logo from '../../../../../resources/logo.svg'
+// Narwhal: narwhal mark instead of Orca's logo
+import logo from '@/narwhal/brand/narwhal-mark.png'
 import { useTranslate } from '@/i18n/use-translate'
 import { addAppKeyListener, removeAppKeyListener } from '@/lib/keyboard/app-keyboard-router'
 import { isImeOwnedKeyboardEvent } from '@/lib/text-input/ime/ime-composition-keyboard-event'
