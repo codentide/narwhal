@@ -33,7 +33,13 @@
   --narwhal-composer-tint: var(--narwhal-chat-mode-bash);
 }
 .native-chat-composer-card[data-narwhal-composer-mode] {
-  border-color: color-mix(in srgb, var(--narwhal-composer-tint) 75%, transparent);
+  /* 28% border, 4% fill: picked by the user on the composer-tint mockup. */
+  border-color: color-mix(in srgb, var(--narwhal-composer-tint) 28%, var(--chat-composer-border));
+  background-color: color-mix(
+    in srgb,
+    var(--narwhal-composer-tint) 4%,
+    var(--chat-composer-surface)
+  );
 }
 .native-chat-composer-card[data-narwhal-composer-mode='plan'] .group\/mode-chip {
   color: var(--narwhal-chat-mode-plan);
