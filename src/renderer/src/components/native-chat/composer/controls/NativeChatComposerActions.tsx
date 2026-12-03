@@ -29,6 +29,8 @@ import { NativeChatComposerPermissionPicker } from '../../session/options/contro
 import { NativeChatComposerGoalChip } from './NativeChatComposerGoalChip'
 import { NativeChatComposerPrimaryButton } from './NativeChatComposerPrimaryButton'
 import { NativeChatComposerSendStopButton } from './NativeChatComposerSendStopButton'
+// Narwhal: command mode chip
+import { NarwhalCommandChip } from '@/narwhal/native-chat/NarwhalCommandChip'
 import { NativeChatAttachButton } from './NativeChatAttachButton'
 import { NativeChatDictationButton } from './NativeChatDictationButton'
 import { NativeChatContextUsageRing } from '../../usage/NativeChatContextUsageRing'
@@ -310,7 +312,9 @@ export const NativeChatComposerActions = memo(function NativeChatComposerActions
             )
           }
         ]
-      : [])
+      : []),
+    // Narwhal: command mode chip
+    { id: 'narwhal-command', priority: 4, content: <NarwhalCommandChip /> }
   ]
   const right: NativeChatComposerControl[] = [
     {

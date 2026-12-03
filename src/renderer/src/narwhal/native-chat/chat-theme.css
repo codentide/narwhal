@@ -44,6 +44,17 @@
 .native-chat-composer-card[data-narwhal-composer-mode='plan'] .group\/mode-chip {
   color: var(--narwhal-chat-mode-plan);
 }
+.native-chat-composer-card[data-narwhal-composer-mode='bash'] .group\/mode-chip {
+  color: var(--narwhal-chat-mode-bash);
+}
+
+/* Command mode (#19): the draft keeps its leading `!` for Claude Code, but the chip says it instead. */
+.narwhal-command-bang {
+  font-size: 0;
+}
+[data-composer-control='narwhal-command']:not(:has([data-narwhal-command-chip])) {
+  display: none;
+}
 
 /* Card: one padding on every side; the draft text lines up with the + icon. */
 .native-chat-composer-card {
