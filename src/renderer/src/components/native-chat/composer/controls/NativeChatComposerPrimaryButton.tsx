@@ -16,6 +16,8 @@ export function NativeChatComposerPrimaryButton({
       type="button"
       variant={variant}
       size={size === 'compact' ? 'icon-round-compact' : 'icon-round'}
+      // Narwhal: squircle send button in chat-theme.css
+      data-narwhal-composer-primary=""
       {...props}
       onMouseDown={(event) => {
         // A press keeps focus where it was; a focused button drops it to <body> when it disables.

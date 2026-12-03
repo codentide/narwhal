@@ -45,6 +45,23 @@
   color: var(--narwhal-chat-mode-plan);
 }
 
+/* Toolbar: mode chip and model pill match the + button's height; the model reads as a pill. */
+.native-chat-composer-card .group\/mode-chip,
+.native-chat-composer-card [data-composer-control='model'] [aria-haspopup] {
+  height: 2rem;
+}
+.native-chat-composer-card [data-composer-control='model'] [aria-haspopup] {
+  background-color: var(--secondary);
+}
+.native-chat-composer-card [data-composer-control='model'] [aria-haspopup]:hover {
+  background-color: color-mix(in srgb, var(--secondary) 80%, transparent);
+}
+
+/* Send/stop button as a squircle instead of a circle. */
+.native-chat-composer-card [data-narwhal-composer-primary] {
+  border-radius: 0.625rem;
+}
+
 /* Permission menu rows: full access in red (upstream paints it warning amber), accept edits' icon purple. */
 [data-narwhal-permission='full-access'] .text-status-warning {
   color: var(--narwhal-chat-mode-danger);

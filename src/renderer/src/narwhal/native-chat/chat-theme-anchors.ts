@@ -52,6 +52,21 @@ export const CHAT_THEME_ANCHORS = [
     why: 'the plan chip takes the plan color'
   },
   {
+    file: 'components/native-chat/composer/controls/NativeChatComposerToolbar.tsx',
+    text: 'data-composer-control={item.id}',
+    why: 'the model pill is found through its toolbar slot'
+  },
+  {
+    file: 'components/native-chat/session/options/controls/NativeChatSessionOptionPickers.tsx',
+    text: '<PopoverTrigger asChild>',
+    why: 'the model pill selector relies on the popover trigger aria-haspopup'
+  },
+  {
+    file: 'components/native-chat/composer/controls/NativeChatComposerPrimaryButton.tsx',
+    text: 'data-narwhal-composer-primary=""',
+    why: 'the send button is a squircle'
+  },
+  {
     file: 'assets/main.css',
     text: '.dark {',
     why: 'app-wide dark tokens follow the root .dark class'
