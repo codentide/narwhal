@@ -45,10 +45,25 @@
   color: var(--narwhal-chat-mode-plan);
 }
 
-/* Toolbar: mode chip and model pill match the + button's height; the model reads as a pill. */
-.native-chat-composer-card .group\/mode-chip,
-.native-chat-composer-card [data-composer-control='model'] [aria-haspopup] {
-  height: 2rem;
+/* Card: one padding on every side; the draft text lines up with the + icon. */
+.native-chat-composer-card {
+  padding: 0.625rem;
+}
+.native-chat-composer-card [data-native-chat-prompt-editor] {
+  padding-inline: 0.375rem;
+}
+
+/* Toolbar: every control is 28px tall, so the model pill and chips stay slim. Touch keeps upstream sizes. */
+@media (pointer: fine) {
+  .native-chat-composer-card [data-composer-control] button.size-8,
+  .native-chat-composer-card [data-narwhal-composer-primary].size-8 {
+    width: 1.75rem;
+    height: 1.75rem;
+  }
+  .native-chat-composer-card .group\/mode-chip,
+  .native-chat-composer-card [data-composer-control='model'] [aria-haspopup] {
+    height: 1.75rem;
+  }
 }
 .native-chat-composer-card [data-composer-control='model'] [aria-haspopup] {
   background-color: var(--secondary);
@@ -59,7 +74,7 @@
 
 /* Send/stop button as a squircle instead of a circle. */
 .native-chat-composer-card [data-narwhal-composer-primary] {
-  border-radius: 0.625rem;
+  border-radius: 0.5rem;
 }
 
 /* Permission menu rows: full access in red (upstream paints it warning amber), accept edits' icon purple. */
