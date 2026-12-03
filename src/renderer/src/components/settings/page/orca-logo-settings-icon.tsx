@@ -1,6 +1,7 @@
 import { createElement } from 'react'
 import type { LucideProps } from 'lucide-react'
-import logo from '../../../../../../resources/logo.svg'
+// Narwhal: narwhal mark instead of Orca's logo
+import logo from '@/narwhal/brand/narwhal-mark.png'
 import { cn } from '@/lib/class-names'
 
 export function OrcaLogoSettingsIcon({ className }: LucideProps): React.JSX.Element {
