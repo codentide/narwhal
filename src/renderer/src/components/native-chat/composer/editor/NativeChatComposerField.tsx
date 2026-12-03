@@ -23,6 +23,8 @@ import {
 } from './native-chat-prompt-suggestion-accept'
 import { NativeChatPromptSuggestionBadge } from './NativeChatPromptSuggestionBadge'
 import { useNativeChatDockJoinedCard } from '../../pane/dock/native-chat-dock-joined-card'
+// Narwhal: composer mode tint
+import { narwhalComposerModeAttrs } from '@/narwhal/native-chat/composer-mode-tint'
 
 function noop(): void {}
 
@@ -262,6 +264,8 @@ export function NativeChatComposerField({
           <div
             ref={card}
             data-native-chat-dock-pinned={launch ? undefined : ''}
+            // Narwhal: composer mode tint
+            {...narwhalComposerModeAttrs(draft, sessionOptionsSnapshot)}
             className={cn(
               // Use a constant container border so focus changes cannot flash it.
               'group/composer border p-1.5 shadow-xs',

@@ -50,6 +50,8 @@ export function PermissionChoiceRadioItem({
       <TooltipTrigger asChild>
         <DropdownMenuRadioItem
           value={value}
+          // Narwhal: mode colors in the permission menu
+          data-narwhal-permission={value}
           // Why not `disabled`: menus keep disabled items focusable so keyboard users can read why.
           aria-disabled={disabled || undefined}
           onSelect={(event) => {
