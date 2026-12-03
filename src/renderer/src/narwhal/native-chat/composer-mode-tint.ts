@@ -1,7 +1,8 @@
 import type { SessionOptionDescriptor } from '../../../../shared/native-chat/input/native-chat-session-options'
 import { AGENT_CHAT_PERMISSION_MODE_OPTION_ID } from '../../../../shared/agent-launch/permissions/agent-chat-permission-mode-option-id'
 
-export type ComposerTint = 'plan' | 'bash' | 'edits' | 'danger'
+// Only plan and bash tint the composer; permission modes show in the menu instead.
+export type ComposerTint = 'plan' | 'bash'
 
 // Why: mirrors Claude Code's composer colors; the typed prefix wins so the tint previews what Enter does.
 export function resolveComposerTint(
@@ -30,12 +31,6 @@ export function resolveComposerTint(
         : permission.kind.currentValue
     if (mode === 'plan') {
       return 'plan'
-    }
-    if (mode === 'full-access') {
-      return 'danger'
-    }
-    if (mode === 'accept-edits') {
-      return 'edits'
     }
   }
   return null
