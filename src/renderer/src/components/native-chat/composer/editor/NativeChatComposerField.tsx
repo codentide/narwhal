@@ -33,6 +33,8 @@ import { noteComposerKey } from '@/lib/text-input/focus/native-chat-prompt-card-
 import { noteNativeChatImeTyping } from '@/store/native-chat/mounted-composers/native-chat-composer-ime-hold'
 import { isImeOwnedKeyboardEvent } from '@/lib/text-input/ime/ime-composition-keyboard-event'
 import { useNativeChatDockJoinedCard } from '../../pane/dock/native-chat-dock-joined-card'
+// Narwhal: composer mode tint
+import { narwhalComposerModeAttrs } from '@/narwhal/native-chat/composer-mode-tint'
 
 function noop(): void {}
 
@@ -298,6 +300,8 @@ export function NativeChatComposerField({
           <div
             ref={card}
             data-native-chat-dock-pinned={launch ? undefined : ''}
+            // Narwhal: composer mode tint
+            {...narwhalComposerModeAttrs(draft, sessionOptionsSnapshot)}
             className={cn(
               // Use a constant container border so focus changes cannot flash it.
               'group/composer p-1.5',
