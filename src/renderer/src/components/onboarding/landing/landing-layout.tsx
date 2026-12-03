@@ -1,7 +1,6 @@
 import { ShortcutKeyCombo } from '../../ui/ShortcutKeyCombo'
 import type { ShortcutKeyComboDetails } from '@/lib/keyboard/useShortcutLabel'
-// Narwhal: whale logo instead of Orca's; the name comes from the translation catalog.
-import logo from '../../../narwhal/brand/narwhal-logo.svg'
+import logo from '../../../../../../resources/logo.svg'
 import { useTranslate } from '@/i18n/use-translate'
 
 export type LandingShortcutItem = {
@@ -13,7 +12,10 @@ export type LandingShortcutItem = {
 export const LANDING_ACTION_BUTTON_CLASS =
   'inline-flex items-center gap-1.5 bg-secondary/70 border border-border/80 text-foreground font-medium text-sm px-4 py-2 rounded-md cursor-pointer hover:bg-accent transition-colors'
 
-export function LandingBrand(): React.JSX.Element {
+// Narwhal: the landing shows the narwhal icon; the name comes from the translation catalog.
+export { NarwhalLandingBrand as LandingBrand } from '@/narwhal/brand/NarwhalLandingBrand'
+
+export function UpstreamLandingBrand(): React.JSX.Element {
   const t = useTranslate()
   return (
     <>
