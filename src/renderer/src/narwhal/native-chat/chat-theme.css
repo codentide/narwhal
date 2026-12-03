@@ -1,9 +1,10 @@
 /* Narwhal's chat theme layer: loads after the chat's own CSS, so it wins at equal specificity.
    Target only the upstream anchors listed in chat-theme-anchors.ts; add one there before relying on it.
-   Mode colors copy Claude Code's palette (planMode, autoAccept, bashBorder, error) on purpose.
+   Mode colors copy Claude Code's palette on purpose: plan uses its success green, bash its bashBorder,
+   edits its autoAccept, danger its error.
    Tokens live on :root because the permission menu is portaled outside the chat root. */
 :root {
-  --narwhal-chat-mode-plan: rgb(0 102 102);
+  --narwhal-chat-mode-plan: rgb(44 122 57);
   --narwhal-chat-mode-edits: rgb(135 0 255);
   --narwhal-chat-mode-bash: rgb(255 0 135);
   --narwhal-chat-mode-danger: rgb(171 43 63);
@@ -11,31 +12,25 @@
 
 .dark,
 [data-native-chat-scheme='dark'] {
-  --narwhal-chat-mode-plan: rgb(72 150 140);
+  --narwhal-chat-mode-plan: rgb(78 186 101);
   --narwhal-chat-mode-edits: rgb(175 135 255);
   --narwhal-chat-mode-bash: rgb(253 93 177);
   --narwhal-chat-mode-danger: rgb(255 107 128);
 }
 
 [data-native-chat-scheme='light'] {
-  --narwhal-chat-mode-plan: rgb(0 102 102);
+  --narwhal-chat-mode-plan: rgb(44 122 57);
   --narwhal-chat-mode-edits: rgb(135 0 255);
   --narwhal-chat-mode-bash: rgb(255 0 135);
   --narwhal-chat-mode-danger: rgb(171 43 63);
 }
 
-/* Composer: border (and plan chip) take the active mode's color. */
+/* Composer: plan and bash drafts tint the border (and the plan chip), at one shared strength. */
 .native-chat-composer-card[data-narwhal-composer-mode='plan'] {
   --narwhal-composer-tint: var(--narwhal-chat-mode-plan);
 }
 .native-chat-composer-card[data-narwhal-composer-mode='bash'] {
   --narwhal-composer-tint: var(--narwhal-chat-mode-bash);
-}
-.native-chat-composer-card[data-narwhal-composer-mode='edits'] {
-  --narwhal-composer-tint: var(--narwhal-chat-mode-edits);
-}
-.native-chat-composer-card[data-narwhal-composer-mode='danger'] {
-  --narwhal-composer-tint: var(--narwhal-chat-mode-danger);
 }
 .native-chat-composer-card[data-narwhal-composer-mode] {
   border-color: color-mix(in srgb, var(--narwhal-composer-tint) 75%, transparent);
