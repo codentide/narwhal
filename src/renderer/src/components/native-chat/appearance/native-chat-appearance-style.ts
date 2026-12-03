@@ -1,4 +1,6 @@
 import './native-chat-appearance.css'
+// Narwhal: chat theme layer
+import '@/narwhal/native-chat/chat-theme.css'
 import { useMemo } from 'react'
 import type { CSSProperties } from 'react'
 import { useShallow } from 'zustand/react/shallow'
