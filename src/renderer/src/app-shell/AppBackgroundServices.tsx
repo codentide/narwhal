@@ -3,6 +3,8 @@ import { lazyWithRetry as lazy } from '@/app-shell/startup/lazy-with-retry'
 import { LazyBackgroundService } from './LazyBackgroundService'
 import { AiVaultTabTitleSyncGate } from '../lib/agent-session/history/title-sync/AiVaultTabTitleSyncGate'
 import { TerminalSessionNameSyncGate } from '../lib/agent-session/history/session-names/TerminalSessionNameSyncGate'
+// Narwhal: toast when a paired server's workspace starts a web server
+import { RemotePortNotices } from '../narwhal/ports/RemotePortNotices'
 import { SavedHostScopeWidenGate } from '../components/sidebar/worktree-list/listing/SavedHostScopeWidenGate'
 import { RemoteHostBrowserControlNoticeHost } from '../components/browser-pane/remote-host-control/RemoteHostBrowserControlNoticeHost'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
@@ -97,6 +99,8 @@ export function AppBackgroundServices(): React.JSX.Element {
           <WorkspacePortScanner />
         </LazyBackgroundService>
       ) : null}
+      {/* Narwhal: remote port notices */}
+      <RemotePortNotices />
       <ActiveWorkspaceSyncGate />
       {desktop && window.api?.platform?.get().platform === 'darwin' ? (
         <LazyBackgroundService boundaryId="app.background.macos-tcc-prompt-notice">
