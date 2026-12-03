@@ -65,10 +65,12 @@
     height: 1.5rem;
   }
 }
+.native-chat-composer-card .group\/mode-chip,
 .native-chat-composer-card [data-composer-control='model'] [aria-haspopup] {
-  /* Translucent so the pill takes the composer's tint instead of a flat grey. */
+  /* Translucent so chips take the composer's tint instead of a flat grey. */
   background-color: color-mix(in srgb, var(--foreground) 7%, transparent);
 }
+.native-chat-composer-card .group\/mode-chip:hover,
 .native-chat-composer-card [data-composer-control='model'] [aria-haspopup]:hover {
   background-color: color-mix(in srgb, var(--foreground) 11%, transparent);
 }
