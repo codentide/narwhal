@@ -29,6 +29,7 @@ import type { NativeChatStructuredComposerTransport } from './native-chat-struct
 import type { NativeChatComposerImageAttachment } from '@/store/native-chat/attachments/native-chat-image-attachment'
 import type { StructuredAgentSessionSendRequest } from '@/lib/agent-session/messaging/structured-delivery/structured-agent-session-send-slot'
 
+import { narwhalCommandModePrompt } from '@/narwhal/native-chat/command-mode-prompt' // Narwhal: command mode
 /** The prompt a structured send carries: image chips become `[Image #N]`, numbered by their
  *  attachment order in this message. */
 export function nativeChatStructuredPrompt(
@@ -97,6 +98,7 @@ export async function dispatchNativeChatStructuredComposerText(
   > & { interactionModeCommand?: string; onLaunchAbandoned?: () => void } = {},
   onPending?: () => void
 ): Promise<Omit<StructuredAgentSessionCommandOutcome, 'handled'> & { revealsTranscript: boolean }> {
+  draftText = narwhalCommandModePrompt(draftText) // Narwhal: command mode runs through the agent's shell
   const prompt = nativeChatStructuredPrompt(draftText, attachments)
   const { interactionModeCommand, ...sendIntent } = intent
   if (!interactionModeCommand) {

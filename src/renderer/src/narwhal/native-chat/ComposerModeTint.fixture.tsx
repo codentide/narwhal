@@ -144,7 +144,7 @@ function scene({
 }
 
 export const none = scene({ permission: 'ask' })
-export const bash = scene({ permission: 'ask', draft: '!pnpm test' })
+export const bash = scene({ permission: 'ask', draft: '! pnpm test' })
 export const planCommand = scene({ permission: 'ask', draft: '/plan migrate the composer' })
 export const planMode = scene({ permission: 'ask', plan: true })
 export const acceptEdits = scene({ permission: 'accept-edits' })

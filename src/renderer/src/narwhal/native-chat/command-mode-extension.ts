@@ -6,51 +6,46 @@ import { Decoration, DecorationSet } from '@tiptap/pm/view'
 /** Set on the editor while command mode is on; the chip and the theme read it. */
 export const COMMAND_MODE_ATTRIBUTE = 'data-narwhal-command-mode'
 
-// The first paragraph's text starts at 1; the bang is the range [1, 2].
-const BANG_FROM = 1
-const BANG_TO = 2
-const commandModeKey = new PluginKey<boolean>('narwhalCommandMode')
+// The first paragraph's text starts at 1; the hidden `! ` is the range [1, 3].
+const MARKER_FROM = 1
+const MARKER_TO = 3
 
-function startsWithBang(doc: ProseMirrorNode): boolean {
-  return doc.firstChild?.textContent.startsWith('!') === true
+/** The draft prefix that means command mode: `!` and a space, as typed. */
+export const COMMAND_MODE_PREFIX = '! '
+
+function inCommandMode(doc: ProseMirrorNode): boolean {
+  return doc.firstChild?.textContent.startsWith(COMMAND_MODE_PREFIX) === true
 }
 
 /**
- * Command mode: `!` + space at the start of the draft hides the `!` and turns the mode on.
- * The draft keeps its `!`, so sending stays what Claude Code expects (`!ls`). Deleting the
- * hidden `!` (Backspace at the start, or the chip) turns it off, as sending does.
+ * Command mode: `! ` at the start of the draft hides itself and turns the mode on. The draft
+ * keeps it, so a plain `!ls` stays text and sending can tell a command apart. Backspace at
+ * the start or the chip removes it, which turns the mode off, as sending does.
  */
 export const NarwhalCommandMode = Extension.create({
   name: 'narwhalCommandMode',
+  addKeyboardShortcuts() {
+    return {
+      Backspace: ({ editor }) => {
+        const { empty, from } = editor.state.selection
+        if (!empty || from > MARKER_TO || !inCommandMode(editor.state.doc)) {
+          return false
+        }
+        return editor.commands.deleteRange({ from: MARKER_FROM, to: MARKER_TO })
+      }
+    }
+  },
   addProseMirrorPlugins() {
     return [
-      new Plugin<boolean>({
-        key: commandModeKey,
-        state: {
-          init: () => false,
-          apply: (tr, armed, _old, state) => {
-            const meta: unknown = tr.getMeta(commandModeKey)
-            const next = typeof meta === 'boolean' ? meta : armed
-            return next && startsWithBang(state.doc)
-          }
-        },
-        // `! ` at the start, typed or pasted: drop the space and arm.
-        appendTransaction: (transactions, _old, state) => {
-          if (!transactions.some((tr) => tr.docChanged) || commandModeKey.getState(state)) {
-            return null
-          }
-          if (state.doc.firstChild?.textContent.startsWith('! ') !== true) {
-            return null
-          }
-          return state.tr.delete(BANG_TO, BANG_TO + 1).setMeta(commandModeKey, true)
-        },
+      new Plugin({
+        key: new PluginKey('narwhalCommandMode'),
         props: {
           attributes: (state): Record<string, string> =>
-            commandModeKey.getState(state) ? { [COMMAND_MODE_ATTRIBUTE]: '' } : {},
+            inCommandMode(state.doc) ? { [COMMAND_MODE_ATTRIBUTE]: '' } : {},
           decorations: (state) =>
-            commandModeKey.getState(state)
+            inCommandMode(state.doc)
               ? DecorationSet.create(state.doc, [
-                  Decoration.inline(BANG_FROM, BANG_TO, { class: 'narwhal-command-bang' })
+                  Decoration.inline(MARKER_FROM, MARKER_TO, { class: 'narwhal-command-bang' })
                 ])
               : null
         }
@@ -63,10 +58,10 @@ function isEditorHost(element: HTMLElement): element is TiptapEditorHTMLElement 
   return 'editor' in element
 }
 
-/** Leaves command mode on the editor `element` belongs to, removing the hidden `!`. */
+/** Leaves command mode on the editor `element` belongs to, removing the hidden `! `. */
 export function exitCommandMode(editorElement: HTMLElement): void {
   if (isEditorHost(editorElement)) {
-    editorElement.editor?.commands.deleteRange({ from: BANG_FROM, to: BANG_TO })
+    editorElement.editor?.commands.deleteRange({ from: MARKER_FROM, to: MARKER_TO })
   }
   editorElement.focus()
 }

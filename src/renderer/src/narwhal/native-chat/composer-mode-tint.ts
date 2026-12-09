@@ -1,5 +1,6 @@
 import type { SessionOptionDescriptor } from '../../../../shared/native-chat/input/native-chat-session-options'
 import { AGENT_CHAT_PERMISSION_MODE_OPTION_ID } from '../../../../shared/agent-launch/permissions/agent-chat-permission-mode-option-id'
+import { COMMAND_MODE_PREFIX } from './command-mode-extension'
 
 // Only plan and bash tint the composer; permission modes show in the menu instead.
 export type ComposerTint = 'plan' | 'bash'
@@ -10,7 +11,7 @@ export function resolveComposerTint(
   snapshot: readonly SessionOptionDescriptor[]
 ): ComposerTint | null {
   const typed = draft.trimStart()
-  if (typed.startsWith('!')) {
+  if (typed.startsWith(COMMAND_MODE_PREFIX)) {
     return 'bash'
   }
   if (/^\/plan(?:\s|$)/.test(typed)) {

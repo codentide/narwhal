@@ -91,6 +91,8 @@ export const leftByChip = commandFixture(async (frame) => {
 })
 export const leftByBackspace = commandFixture(async (frame) => {
   await type(frame, '! ')
-  document.execCommand('delete')
+  frame
+    .querySelector('[data-native-chat-prompt-editor]')
+    ?.dispatchEvent(new KeyboardEvent('keydown', { key: 'Backspace', bubbles: true }))
   await paint()
 })
