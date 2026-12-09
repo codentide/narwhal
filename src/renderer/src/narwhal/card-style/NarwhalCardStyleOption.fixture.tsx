@@ -14,7 +14,11 @@ export const narwhalSelected = defineFixture({
     useNarwhalCardStyleStore.setState({ narwhalCards: true })
     useAppStore.setState((state) => ({
       settings: state.settings
-        ? { ...state.settings, experimentalNewWorktreeCardStyle: true }
+        ? {
+            ...state.settings,
+            experimentalNewWorktreeCardStyle: true,
+            experimentalWorktreeCardV2: false
+          }
         : null
     }))
   },

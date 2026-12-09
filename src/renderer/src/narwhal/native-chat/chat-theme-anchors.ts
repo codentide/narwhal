@@ -57,7 +57,7 @@ export const CHAT_THEME_ANCHORS = [
     why: 'the model pill is found through its toolbar slot'
   },
   {
-    file: 'components/native-chat/session/options/controls/NativeChatSessionOptionPickers.tsx',
+    file: 'components/native-chat/session/options/controls/NativeChatSessionOptionPickerTrigger.tsx',
     text: '<PopoverTrigger asChild>',
     why: 'the model pill selector relies on the popover trigger aria-haspopup'
   },

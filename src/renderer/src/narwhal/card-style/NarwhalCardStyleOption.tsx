@@ -7,17 +7,17 @@ import {
   DropdownMenuSubTrigger
 } from '@/components/ui/dropdown-menu'
 import { useTranslate } from '@/i18n/use-translate'
+import { selectSavedWorktreeCardStyle } from '@/store/appearance/worktree-card-style'
 import {
+  CARD_STYLE_CHOICES,
   applyCardStyleChoice,
+  isCardStyleChoice,
   resolveCardStyleChoice,
-  useNarwhalCardStyleStore,
-  type CardStyleChoice
+  useNarwhalCardStyleStore
 } from './card-style-store'
-import { cardStyleLabel } from './card-style-labels'
+import { useCardStyleChoiceLabels } from './use-card-style-choice-labels'
 
-const CARD_STYLES = ['classic', 'experimental', 'narwhal'] as const
-
-/** Workspace options' "Card style" submenu, with Narwhal next to upstream's Classic/Experimental. */
+/** Workspace options' "Card style" submenu, with Narwhal next to upstream's Classic, PR focused and Minimal. */
 export function NarwhalCardStyleOption({
   preserveWorkspaceBoardOpen
 }: {
@@ -26,17 +26,10 @@ export function NarwhalCardStyleOption({
   hostOptions?: unknown
 }): React.JSX.Element {
   const t = useTranslate()
-  const experimental = useAppStore((s) => s.settings?.experimentalNewWorktreeCardStyle === true)
+  const saved = useAppStore((s) => selectSavedWorktreeCardStyle(s.settings))
   const narwhalCards = useNarwhalCardStyleStore((s) => s.narwhalCards)
-  const value = resolveCardStyleChoice(experimental, narwhalCards)
-  const labels: Record<CardStyleChoice, string> = {
-    classic: t('auto.components.settings.ExperimentalPane.worktreeCardStyle.classic', 'Classic'),
-    experimental: t(
-      'auto.components.settings.ExperimentalPane.worktreeCardStyle.experimental',
-      'Experimental'
-    ),
-    narwhal: cardStyleLabel('option')
-  }
+  const value = resolveCardStyleChoice(saved, narwhalCards)
+  const labels = useCardStyleChoiceLabels()
   return (
     <DropdownMenuSub>
       <DropdownMenuSubTrigger>
@@ -54,13 +47,12 @@ export function NarwhalCardStyleOption({
         <DropdownMenuRadioGroup
           value={value}
           onValueChange={(next) => {
-            const style = CARD_STYLES.find((candidate) => candidate === next)
-            if (style) {
-              applyCardStyleChoice(style, 'options_menu')
+            if (isCardStyleChoice(next)) {
+              applyCardStyleChoice(next, 'options_menu', useAppStore.getState().updateSettings)
             }
           }}
         >
-          {CARD_STYLES.map((style) => (
+          {CARD_STYLE_CHOICES.map((style) => (
             <DropdownMenuRadioItem key={style} value={style}>
               {labels[style]}
             </DropdownMenuRadioItem>

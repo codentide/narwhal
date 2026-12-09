@@ -40,6 +40,8 @@ import { renderWorktreeVirtualRows } from '../rows/virtual-row-dispatch'
 import { useStartPageFocused } from '../../use-start-page-focused'
 import { selectDrawnWorktreeCardStyle } from '@/store/appearance/worktree-card-style'
 import { useWindowOwnershipIndex } from '@/lib/workspace/ownership/window-ownership-index'
+// Narwhal: which worktrees sit inside a group folder.
+import { usePublishWorktreeGroupFolderMembers } from '../../../../narwhal/worktree-groups/worktree-group-folder-members'
 
 const EMPTY_HOST_OPTIONS: NonNullable<VirtualizedWorktreeViewportProps['hostOptions']> = []
 
@@ -92,6 +94,8 @@ export const VirtualizedWorktreeViewport = React.memo(function VirtualizedWorktr
     projectGrouping: props.projectGrouping
   })
   const startPageFocused = useStartPageFocused()
+  // Narwhal: which worktrees sit inside a group folder.
+  usePublishWorktreeGroupFolderMembers(rows)
   const cardStyle = useAppStore(selectDrawnWorktreeCardStyle)
   const newCardStyle = cardStyle !== 'classic'
   const newCardStyleV2 = cardStyle === 'v2'

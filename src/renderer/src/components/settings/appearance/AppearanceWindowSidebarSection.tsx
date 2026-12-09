@@ -14,7 +14,7 @@ import { LeftSidebarAppearanceSetting } from './LeftSidebarAppearanceSetting'
 import { AppearanceFileExplorerSettings } from './AppearanceFileExplorerSettings'
 import { AppearanceSidebarAdvancedSettings } from './AppearanceSidebarAdvancedSettings'
 import { AppearanceStatusBarSetting } from './AppearanceStatusBarSetting'
-import { WorktreeCardStyleSetting } from './WorktreeCardStyleSetting'
+import { NarwhalWorktreeCardStyleSetting as WorktreeCardStyleSetting } from '@/narwhal/card-style/NarwhalWorktreeCardStyleSetting' // Narwhal: card style
 
 import {
   matchesSettingsSearch,

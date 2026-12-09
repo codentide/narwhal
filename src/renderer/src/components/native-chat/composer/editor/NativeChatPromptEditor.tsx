@@ -16,8 +16,6 @@ import { subscribeToNativeChatComposerDraft } from '@/store/native-chat/drafts/n
 import { isHistoryTransaction } from '@tiptap/pm/history'
 import { useIsolatedStatusAnnouncement } from '@/hooks/use-status-announcement'
 import { TextSelection } from '@tiptap/pm/state'
-// Narwhal: command mode
-import { NarwhalCommandMode } from '@/narwhal/native-chat/command-mode-extension'
 import { memo, use, useCallback, useLayoutEffect, useMemo, useRef } from 'react'
 import { shallow } from '@/store/shallow'
 import { EditorContent } from '@tiptap/react'
@@ -138,8 +136,6 @@ function NativePromptEditor({
   const { editor, historyPaths, selection } = useNativeChatComposerEditor(scopeKey ?? '', {
     extensions: [
       ...nativeChatPromptExtensions(),
-      // Narwhal: command mode (`! ` hides the bang and shows a chip)
-      NarwhalCommandMode,
       ...(group
         ? [groupMentionSeparators({ promptText, promptTextPositions }, 'preventUpdate', members)]
         : []),
