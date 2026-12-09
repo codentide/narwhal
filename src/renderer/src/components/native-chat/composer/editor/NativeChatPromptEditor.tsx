@@ -16,8 +16,6 @@ import { subscribeToNativeChatComposerDraft } from '../../drafts/native-chat-com
 import { closeHistory } from '@tiptap/pm/history'
 import { Slice } from '@tiptap/pm/model'
 import { TextSelection } from '@tiptap/pm/state'
-// Narwhal: command mode
-import { NarwhalCommandMode } from '@/narwhal/native-chat/command-mode-extension'
 import { memo, useCallback, useLayoutEffect, useMemo, useRef } from 'react'
 import { shallow } from 'zustand/shallow'
 import { EditorContent } from '@tiptap/react'
@@ -108,8 +106,6 @@ function NativePromptEditor({
   const { editor, historyPaths, selection } = useNativeChatComposerEditor(scopeKey ?? '', {
     extensions: [
       ...nativeChatPromptExtensions(),
-      // Narwhal: command mode (`! ` hides the bang and shows a chip)
-      NarwhalCommandMode,
       // A disabled box still says why it is disabled, as the plain text box's placeholder does.
       Placeholder.configure({
         placeholder: ({ editor }) => {

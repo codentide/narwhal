@@ -199,7 +199,7 @@ export function renderWorktreeVirtualRow(
         data-index={vItem.index}
         ref={ctx.measureVirtualRowElement}
         className="absolute left-0 right-0 top-0"
-        style={{ transform: getVirtualRowTransform(vItem.start) }}
+        style={{ transform: getWorktreeVirtualRowTransform(vItem.start, 0) }}
       >
         <WorktreeGroupRow
           row={row}

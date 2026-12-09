@@ -1,13 +1,15 @@
 import { create } from 'zustand'
 import { createJSONStorage, persist } from 'zustand/middleware'
-import { useAppStore } from '@/store'
+import type { GlobalSettings } from '../../../../shared/settings/global-settings-types'
+import type { WorktreeCardStyleChangeSource } from '@/components/sidebar/workspace-card/template/worktree-card-style-telemetry'
+import { saveWorktreeCardStyle } from '@/components/sidebar/workspace-card/template/save-worktree-card-style'
 import {
-  trackWorktreeCardStyleChanged,
-  type WorktreeCardStyleChangeSource
-} from '@/components/sidebar/workspace-card/template/worktree-card-style-telemetry'
+  WORKTREE_CARD_STYLES,
+  type WorktreeCardStyle
+} from '@/store/appearance/worktree-card-style'
 
 type CardStyleState = {
-  /** Draws Narwhal's cards over the experimental card layout; off falls back to upstream's. */
+  /** Draws Narwhal's cards over upstream's v1 (PR focused) card layout; off falls back to upstream's. */
   narwhalCards: boolean
   setNarwhalCards: (enabled: boolean) => void
 }
@@ -27,37 +29,28 @@ export const useNarwhalCardStyleStore = create<CardStyleState>()(
   )
 )
 
-export type CardStyleChoice = 'classic' | 'experimental' | 'narwhal'
+export type CardStyleChoice = WorktreeCardStyle | 'narwhal'
 
-/** The Card style control's value: Narwhal rides on the experimental layout. */
-export function resolveCardStyleChoice(
-  experimental: boolean,
-  narwhalCards: boolean
-): CardStyleChoice {
-  if (!experimental) {
-    return 'classic'
-  }
-  return narwhalCards ? 'narwhal' : 'experimental'
+export const CARD_STYLE_CHOICES: readonly CardStyleChoice[] = [...WORKTREE_CARD_STYLES, 'narwhal']
+
+export function isCardStyleChoice(value: string): value is CardStyleChoice {
+  return CARD_STYLE_CHOICES.some((choice) => choice === value)
 }
 
-/** Applies a Card style choice: Narwhal rides on the experimental layout. */
+/** The Card style control's value: Narwhal rides on upstream's v1 (PR focused) layout. */
+export function resolveCardStyleChoice(
+  saved: WorktreeCardStyle,
+  narwhalCards: boolean
+): CardStyleChoice {
+  return saved === 'v1' && narwhalCards ? 'narwhal' : saved
+}
+
+/** Applies a Card style choice: Narwhal saves upstream's v1 and draws its own content on it. */
 export function applyCardStyleChoice(
-  style: CardStyleChoice,
-  source: WorktreeCardStyleChangeSource = 'settings'
+  choice: CardStyleChoice,
+  source: WorktreeCardStyleChangeSource,
+  updateSettings: (updates: Partial<GlobalSettings>) => void | Promise<void>
 ): void {
-  useNarwhalCardStyleStore.getState().setNarwhalCards(style === 'narwhal')
-  const experimental = style !== 'classic'
-  const wasExperimental = useAppStore.getState().settings?.experimentalNewWorktreeCardStyle === true
-  void Promise.resolve(
-    useAppStore.getState().updateSettings({ experimentalNewWorktreeCardStyle: experimental })
-  ).then(() => {
-    const state = useAppStore.getState()
-    if ((state.settings?.experimentalNewWorktreeCardStyle === true) !== experimental) {
-      return
-    }
-    state.setWorktreeCardsIntroChoice(null)
-    if (experimental !== wasExperimental) {
-      trackWorktreeCardStyleChanged(experimental, source)
-    }
-  })
+  useNarwhalCardStyleStore.getState().setNarwhalCards(choice === 'narwhal')
+  saveWorktreeCardStyle(choice === 'narwhal' ? 'v1' : choice, source, updateSettings)
 }

@@ -13,6 +13,7 @@ export function useNarwhalCardContent(card: WorktreeCardController): React.React
   if (
     !enabled ||
     !card.newCardStyle ||
+    card.newCardStyleV2 ||
     card.titleRenaming ||
     card.compactLine ||
     card.affiliateListMode ||

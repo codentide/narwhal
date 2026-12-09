@@ -27,7 +27,7 @@ import { LeftSidebarAppearanceSetting } from './LeftSidebarAppearanceSetting'
 import { getStatusBarUsageFormatEntry } from './appearance-status-bar-usage-format-search'
 import { StatusBarUsageFormatSetting } from './StatusBarUsageFormatSetting'
 import { AppearanceStatusBarToggles } from './AppearanceStatusBarToggles'
-import { WorktreeCardStyleSetting } from './WorktreeCardStyleSetting'
+import { NarwhalWorktreeCardStyleSetting as WorktreeCardStyleSetting } from '@/narwhal/card-style/NarwhalWorktreeCardStyleSetting' // Narwhal: card style
 
 import { useTranslate } from '@/i18n/use-translate'
 import {

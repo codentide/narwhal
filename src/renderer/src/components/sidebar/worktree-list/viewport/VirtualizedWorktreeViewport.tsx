@@ -38,6 +38,8 @@ import type { RepoHeaderProjectActions } from '../rows/repo-header-project-actio
 import { getRepoOwnerWorktreeVisibilityDefaults } from '../../../../store/slices/worktrees/listing/worktree-visibility-defaults-by-host'
 import { renderWorktreeVirtualRows } from '../rows/virtual-row-dispatch'
 import { selectDrawnWorktreeCardStyle } from '@/store/appearance/worktree-card-style'
+// Narwhal: which worktrees sit inside a group folder.
+import { usePublishWorktreeGroupFolderMembers } from '../../../../narwhal/worktree-groups/worktree-group-folder-members'
 
 const EMPTY_HOST_OPTIONS: NonNullable<VirtualizedWorktreeViewportProps['hostOptions']> = []
 
@@ -81,6 +83,8 @@ export const VirtualizedWorktreeViewport = React.memo(function VirtualizedWorktr
     repoMap,
     projectGrouping: props.projectGrouping
   })
+  // Narwhal: which worktrees sit inside a group folder.
+  usePublishWorktreeGroupFolderMembers(rows)
   const cardStyle = useAppStore(selectDrawnWorktreeCardStyle)
   const newCardStyle = cardStyle !== 'classic'
   const newCardStyleV2 = cardStyle === 'v2'

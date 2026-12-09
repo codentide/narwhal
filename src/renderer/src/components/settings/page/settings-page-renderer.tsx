@@ -234,7 +234,7 @@ export function renderSettingsPage(
                     {renderChatSettingsSection(context)}
                     {renderInputSettingsSection(context, t)}
                     {renderNotificationsSettingsSection(context, t)}
-                  {renderNarwhalSpacesSettingsSection(context)} {/* Narwhal: spaces */}
+                    {renderNarwhalSpacesSettingsSection(context)} {/* Narwhal: spaces */}
                     {renderShortcutsSettingsSection(context, t)}
                     {renderStatsSettingsSection(context, t)}
                     {renderServersSettingsSection(context, t)}

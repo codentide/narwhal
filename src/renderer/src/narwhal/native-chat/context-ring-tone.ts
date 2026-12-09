@@ -11,7 +11,10 @@ const mix = (from: string, to: string, share: number): string =>
   `color-mix(in oklab, var(${to}) ${Math.round(share * 100)}%, var(${from}))`
 
 /** Ring color by absolute tokens, so a 1M window warns as early as a 200k one; undefined keeps upstream's. */
-export function narwhalContextRingStyle(usedTokens: number): CSSProperties | undefined {
+export function narwhalContextRingStyle(usedTokens: number | null): CSSProperties | undefined {
+  if (usedTokens === null) {
+    return undefined
+  }
   const share = usedTokens / NARWHAL_CONTEXT_TOKEN_LIMIT
   if (!(share >= GRAY_UNTIL)) {
     return undefined
@@ -27,6 +30,10 @@ export function narwhalContextRingStyle(usedTokens: number): CSSProperties | und
 }
 
 /** Past the limit the ring blinks, as the status line does; never under reduced motion. */
-export function narwhalContextRingBlinkClass(usedTokens: number): string | false {
-  return usedTokens >= NARWHAL_CONTEXT_TOKEN_LIMIT && 'animate-pulse motion-reduce:animate-none'
+export function narwhalContextRingBlinkClass(usedTokens: number | null): string | false {
+  return (
+    usedTokens !== null &&
+    usedTokens >= NARWHAL_CONTEXT_TOKEN_LIMIT &&
+    'animate-pulse motion-reduce:animate-none'
+  )
 }

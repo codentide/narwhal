@@ -313,6 +313,15 @@
       }
     },
     {
+      "files": [
+        "src/shared/sidebar-list/sidebar-row-plan.ts",
+        "src/shared/sidebar-list/hosts/host-section-rows.ts"
+      ],
+      "rules": {
+        "max-lines": ["error", { "max": 305, "skipBlankLines": true, "skipComments": true }]
+      }
+    },
+    {
       "files": ["**/*.mjs"],
       "rules": {
         "max-lines": ["error", { "max": 600, "skipBlankLines": true, "skipComments": true }]

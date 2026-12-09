@@ -8,6 +8,8 @@ import { NativeChatUnkernedRunDecorations } from './native-chat-unkerned-run-dec
 import { NativeChatHardBreakParagraphs } from './native-chat-hard-break-paragraphs'
 import { NativeChatComposerMarkdown } from './markdown/native-chat-composer-markdown'
 import { NativeChatComposerUndoGroups } from './markdown/native-chat-composer-undo-groups'
+// Narwhal: command mode
+import { NarwhalCommandMode } from '@/narwhal/native-chat/command-mode-extension'
 
 /** The composer's plain-text schema: paragraphs, hard breaks and the pills only Orca inserts;
  *  Markdown is styled over it, never parsed into it. */
@@ -43,6 +45,8 @@ export function nativeChatPromptExtensions(): Extensions {
     NativeChatUnkernedRunDecorations,
     NativeChatHardBreakParagraphs,
     NativeChatComposerMarkdown,
+    // Narwhal: command mode (`! ` hides the bang and shows a chip)
+    NarwhalCommandMode,
     NativeChatComposerUndoGroups
   ]
 }
