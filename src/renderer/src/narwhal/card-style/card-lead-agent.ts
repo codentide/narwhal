@@ -3,8 +3,11 @@ import type { DashboardAgentRow } from '@/components/dashboard/rows/dashboard-ag
 import { SUMMARY_STATE_ORDER } from '@/components/sidebar/workspace-card/activity/worktree-card-agent-summary'
 import { agentRowDisplayDotState } from '../../../../shared/agent-row-dot-state'
 
-// Upstream's summary order leaves out permission; an approval prompt outranks everything else.
-const LEAD_STATE_ORDER: readonly AgentDotState[] = ['permission', ...SUMMARY_STATE_ORDER]
+// An approval prompt outranks everything else; upstream's summary ranks it below questions.
+const LEAD_STATE_ORDER: readonly AgentDotState[] = [
+  'permission',
+  ...SUMMARY_STATE_ORDER.filter((state) => state !== 'permission')
+]
 
 export type CardLeadAgent = {
   agent: DashboardAgentRow
