@@ -1,5 +1,6 @@
 import { create } from 'zustand'
 import { createJSONStorage, persist } from 'zustand/middleware'
+import { syncPersistedStoreAcrossWindows } from '../window-sync/persisted-store-window-sync'
 
 type BranchFormatChoicesState = {
   /** repo id → variable → last value picked; a country or type tends to repeat per repo. */
@@ -27,3 +28,5 @@ export const useBranchFormatChoicesStore = create<BranchFormatChoicesState>()(
     }
   )
 )
+
+syncPersistedStoreAcrossWindows(useBranchFormatChoicesStore)

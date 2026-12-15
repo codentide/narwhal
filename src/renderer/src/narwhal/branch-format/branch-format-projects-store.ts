@@ -1,5 +1,6 @@
 import { create } from 'zustand'
 import { createJSONStorage, persist } from 'zustand/middleware'
+import { syncPersistedStoreAcrossWindows } from '../window-sync/persisted-store-window-sync'
 import { migrateStoredProjects, type ProjectBranchFormat } from './branch-format-settings'
 
 type BranchFormatProjectsState = {
@@ -33,3 +34,5 @@ export const useBranchFormatProjectsStore = create<BranchFormatProjectsState>()(
     }
   )
 )
+
+syncPersistedStoreAcrossWindows(useBranchFormatProjectsStore)

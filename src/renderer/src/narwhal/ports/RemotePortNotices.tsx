@@ -1,6 +1,8 @@
 import { useEffect } from 'react'
 import { toast } from 'sonner'
+import { isMainWindow } from '@/lib/workspace/ownership/window-ownership-identity'
 import { useAppStore } from '@/store/index'
+import { subscribeAppStoreKeys } from '@/store/use-app-store-keys'
 import { selectExecutionHostDisplayLabel } from '@/runtime/hosts/display/execution-host-display-label'
 import { probeWorkspacePortPageForTarget } from '@/lib/workspace-ports/workspace-port-scan-client'
 import { openServerLoopbackInSystemBrowser } from '@/lib/workspace-ports/server-port-forward-open'
@@ -27,6 +29,10 @@ function portIdentity(port: WorkspacePort): string {
 /** Toasts when a paired server's workspace starts a web server, with Open forwarding its port. */
 export function RemotePortNotices(): null {
   useEffect(() => {
+    // Every window scans; one toast is enough.
+    if (!isMainWindow()) {
+      return
+    }
     // Per scan key: identities already announced or present at the first scan (the baseline).
     const handled = new Map<string, Set<string>>()
     const probes = new Map<string, number>()
@@ -115,11 +121,12 @@ export function RemotePortNotices(): null {
       }
     }
 
-    onScans(useAppStore.getState().workspacePortScansByKey, undefined)
-    return useAppStore.subscribe((state, prev) => {
-      if (state.workspacePortScansByKey !== prev.workspacePortScansByKey) {
-        onScans(state.workspacePortScansByKey, prev.workspacePortScansByKey)
-      }
+    let previous = useAppStore.getState().workspacePortScansByKey
+    onScans(previous, undefined)
+    return subscribeAppStoreKeys(['workspacePortScansByKey'], () => {
+      const next = useAppStore.getState().workspacePortScansByKey
+      onScans(next, previous)
+      previous = next
     })
   }, [])
   return null

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { UpdateCheckFeedback } from '@/components/maintenance/update-card/UpdateCheckFeedback'
+import { isMainWindow } from '@/lib/workspace/ownership/window-ownership-identity'
 import * as rendererI18n from '@/i18n/i18n'
 import type { NarwhalUpdateState } from '../../../../shared/narwhal/narwhal-update-state'
 
@@ -84,7 +85,7 @@ function FileList({
 export function NarwhalUpdateCard(): React.JSX.Element | null {
   const [state, setState] = useState<NarwhalUpdateState | null>(null)
 
-  useEffect(() => window.api.updater.onNarwhalState?.(setState), [])
+  useEffect(() => window.api.updater?.onNarwhalState?.(setState), [])
 
   // "Up to date" is a confirmation, not a decision: let it go on its own.
   useEffect(() => {
@@ -95,7 +96,8 @@ export function NarwhalUpdateCard(): React.JSX.Element | null {
     return () => window.clearTimeout(timer)
   }, [state])
 
-  if (!state) {
+  // The state reaches every window; only the main one shows the card.
+  if (!state || !isMainWindow()) {
     return null
   }
   const dismiss = (): void => setState(null)

@@ -1,3 +1,4 @@
+import { isMainWindow } from '@/lib/workspace/ownership/window-ownership-identity'
 import { selectWorktreesByRepo } from '@/store/workspaces/catalog/workspace-record-fields'
 import { useWorktreeGroupsStore } from './worktree-groups-store'
 
@@ -16,6 +17,10 @@ export function forgetGoneWorktreeGroupMembers(
   candidateIds?: Iterable<string>,
   isOwnerListed?: (worktreeId: string) => boolean
 ): void {
+  // A popped-out window lists only its own workspaces; the rest would read as deleted.
+  if (!isMainWindow()) {
+    return
+  }
   const worktreesByRepo = selectWorktreesByRepo(catalog)
   // No catalog proves nothing removed; reading it as empty would drop every membership.
   if (!worktreesByRepo) {

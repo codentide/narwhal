@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { useWorktreeGroupsStore } from './worktree-groups-store'
 import { forgetGoneWorktreeGroupMembers } from './worktree-group-gone-members'
 
@@ -7,6 +7,10 @@ const catalog = (...ids: string[]) => ({ worktreesByRepo: { repo: ids.map((id) =
 describe('worktree group members of removed worktrees', () => {
   beforeEach(() => {
     useWorktreeGroupsStore.setState({ groups: {}, membership: {}, collapsed: {} })
+  })
+
+  afterEach(() => {
+    vi.unstubAllGlobals()
   })
 
   it('drops only unlisted candidates, and the group they leave empty', () => {
@@ -34,5 +38,14 @@ describe('worktree group members of removed worktrees', () => {
     forgetGoneWorktreeGroupMembers(catalog(), undefined, (id) => id.startsWith('local::'))
     const state = useWorktreeGroupsStore.getState()
     expect(state.membership).toEqual({ 'remote::unloaded': group })
+  })
+
+  it('never forgets members from a popped-out window, which lists only its own workspaces', () => {
+    const group = useWorktreeGroupsStore.getState().createGroup('Main', ['shown', 'elsewhere'])
+    vi.stubGlobal('window', { api: { ownership: { windowKind: 'tab', windowKey: 'tab-1' } } })
+
+    forgetGoneWorktreeGroupMembers(catalog('shown'))
+    const { membership } = useWorktreeGroupsStore.getState()
+    expect(membership).toEqual({ shown: group, elsewhere: group })
   })
 })

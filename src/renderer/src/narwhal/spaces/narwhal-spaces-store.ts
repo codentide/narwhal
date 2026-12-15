@@ -1,7 +1,10 @@
 import { create } from 'zustand'
 import { createJSONStorage, persist } from 'zustand/middleware'
 import { createNonSecureContextUuid as createBrowserUuid } from '../../../../shared/identifiers/non-secure-context-uuid'
+import { isMainWindow } from '@/lib/workspace/ownership/window-ownership-identity'
 import { useAppStore } from '@/store/index'
+import { subscribeAppStoreKeys } from '@/store/use-app-store-keys'
+import { syncPersistedStoreAcrossWindows } from '../window-sync/persisted-store-window-sync'
 import { presetFilterFor, resolveSpaceSelection, type NarwhalSpace } from './narwhal-space-filter'
 import { normalizeMemberIds, spaceMemberKey } from './narwhal-space-members'
 
@@ -170,6 +173,8 @@ export const useNarwhalSpacesStore = create<NarwhalSpacesState>()(
   )
 )
 
+syncPersistedStoreAcrossWindows(useNarwhalSpacesStore)
+
 /** A project the user just added joins the active space, if any; runs before upstream reveals it in the filter. */
 export function assignAddedRepoToActiveSpace(repoId: string): void {
   const { activeSpaceId, assignProjectToSpace } = useNarwhalSpacesStore.getState()
@@ -183,8 +188,13 @@ export function assignAddedRepoToActiveSpace(repoId: string): void {
  * Repos arrive per host after startup. A filter that showed the active space untouched keeps
  * showing it (a host that connects late adds its locations), and legacy repo ids become project keys.
  */
-useAppStore.subscribe((state, previous) => {
-  if (state.repos === previous.repos) {
+let lastSeen = useAppStore.getState()
+subscribeAppStoreKeys(['repos', 'filterRepoIds'], () => {
+  const state = useAppStore.getState()
+  const previous = lastSeen
+  lastSeen = state
+  // Other windows show their own scope, so only the main one follows the active space.
+  if (state.repos === previous.repos || !isMainWindow()) {
     return
   }
   const spacesState = useNarwhalSpacesStore.getState()
