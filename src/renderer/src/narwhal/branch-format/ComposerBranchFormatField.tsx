@@ -8,7 +8,7 @@ import {
   SelectTrigger,
   SelectValue
 } from '@/components/ui/select'
-import { useAppStore } from '@/store'
+import { useAppStoreKey } from '@/store/use-app-store-keys'
 import type { NewWorkspaceComposerCardProps } from '../../components/new-workspace/composer/new-workspace-composer-card-props'
 import { BRANCH_FORMAT_SEEDS } from './branch-format-config'
 import {
@@ -36,8 +36,9 @@ type ComposerBranchFormatFieldProps = Pick<
 export function ComposerBranchFormatField(
   props: ComposerBranchFormatFieldProps
 ): React.JSX.Element | null {
-  const displayName = useAppStore(
-    (s) => s.repos.find((repo) => repo.id === props.repoId)?.displayName ?? null
+  const displayName = useAppStoreKey(
+    'repos',
+    (repos) => repos.find((repo) => repo.id === props.repoId)?.displayName ?? null
   )
   const projects = useBranchFormatProjectsStore((s) => s.projects)
   const format = resolveProjectBranchFormat({

@@ -354,7 +354,6 @@ function Sidebar({
                   )}
                 </SidebarContentViewport>
               </SidebarSectionDragArea>
-
               <WorktreeGroupNameDialog /> {/* Narwhal: group name prompt */}
               {/* Popped-out windows omit setup prompts, update pills, and the bottom settings/footer bar. */}
               {!rowsMounted || setScoped ? null : (
@@ -362,7 +361,6 @@ function Sidebar({
                   <LazySetupScriptPromptCard />
                   <NarwhalSpaceSwitcher /> {/* Narwhal: spaces */}
                   <SidebarUpdatePillGate />
-
                   <SidebarToolbar
                     workspaceBoardAvailable={workspaceBoardAvailable}
                     workspaceBoardOpen={workspaceBoardOpen}

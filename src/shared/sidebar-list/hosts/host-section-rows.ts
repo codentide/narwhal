@@ -67,10 +67,10 @@ export function getRowHostId(row: Row, defaultHostId: ExecutionHostId): Executio
       return getRepoExecutionHostIdOrDefault(row.repo, defaultHostId)
     case 'folder-workspace':
       return getFolderWorkspaceHostId(row.folderWorkspace, row.projectGroup, defaultHostId)
-    // Narwhal: a feature group spans hosts (no repo, so null); members carry their own.
-    case 'narwhal-worktree-group':
     case 'project-window-marker':
       return row.hostId
+    // Narwhal: a feature group spans hosts (no repo, so null); members carry their own.
+    case 'narwhal-worktree-group':
     case 'header':
       return row.repo ? getRepoExecutionHostIdOrDefault(row.repo, defaultHostId) : null
   }

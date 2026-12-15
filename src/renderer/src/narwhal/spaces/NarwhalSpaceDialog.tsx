@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { useAppStore } from '@/store/index'
+import { useAppStoreKey } from '@/store/use-app-store-keys'
 import RepoBadgeLabel from '@/components/repo/RepoBadgeLabel'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
@@ -29,7 +29,7 @@ export function NarwhalSpaceDialog({
   onOpenChange
 }: NarwhalSpaceDialogProps): React.JSX.Element {
   const label = useNarwhalSpaceLabel()
-  const repos = useAppStore((state) => state.repos)
+  const repos = useAppStoreKey('repos')
   const spaces = useNarwhalSpacesStore((state) => state.spaces)
   const order = useNarwhalSpacesStore((state) => state.order)
   const createSpace = useNarwhalSpacesStore((state) => state.createSpace)

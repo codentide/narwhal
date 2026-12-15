@@ -1,5 +1,5 @@
 import { Settings2 } from 'lucide-react'
-import { useAppStore } from '@/store/index'
+import { useAppStoreKey } from '@/store/use-app-store-keys'
 import { Button } from '@/components/ui/button'
 import {
   Select,
@@ -26,8 +26,8 @@ export function NarwhalSpaceSwitcher(): React.JSX.Element | null {
   const order = useNarwhalSpacesStore((state) => state.order)
   const activeSpaceId = useNarwhalSpacesStore((state) => state.activeSpaceId)
   const activateSpace = useNarwhalSpacesStore((state) => state.activateSpace)
-  const filterRepoIds = useAppStore((state) => state.filterRepoIds)
-  const repos = useAppStore((state) => state.repos)
+  const filterRepoIds = useAppStoreKey('filterRepoIds')
+  const repos = useAppStoreKey('repos')
   useNarwhalSpaceShortcut()
 
   if (order.length === 0) {

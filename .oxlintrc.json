@@ -663,7 +663,8 @@
     {
       "files": [
         "src/shared/sidebar-list/sidebar-row-plan.ts",
-        "src/shared/sidebar-list/hosts/host-section-rows.ts"
+        "src/shared/sidebar-list/hosts/host-section-rows.ts",
+        "src/renderer/src/components/sidebar/worktree-list/listing/use-section-rows.ts"
       ],
       "rules": {
         "max-lines": ["error", { "max": 305, "skipBlankLines": true, "skipComments": true }]

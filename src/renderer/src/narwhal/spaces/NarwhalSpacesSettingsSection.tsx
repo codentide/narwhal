@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { Layers, Pencil, Plus, Search, Trash2 } from 'lucide-react'
-import { useAppStore } from '@/store/index'
+import { useAppStoreKey } from '@/store/use-app-store-keys'
 import type { SettingsRenderContext } from '@/components/settings/page/settings-render-context'
 import { SettingsSection } from '@/components/settings/section-layout/SettingsSection'
 import { SettingsGroup } from '@/components/settings/section-layout/SettingsGroup'
@@ -58,7 +58,7 @@ export function NarwhalSpacesPane(): React.JSX.Element {
   const order = useNarwhalSpacesStore((state) => state.order)
   const activeSpaceId = useNarwhalSpacesStore((state) => state.activeSpaceId)
   const deleteSpace = useNarwhalSpacesStore((state) => state.deleteSpace)
-  const repos = useAppStore((state) => state.repos)
+  const repos = useAppStoreKey('repos')
   const confirm = useConfirmationDialog()
   const [query, setQuery] = useState('')
   const [dialog, setDialog] = useState<DialogState>(null)

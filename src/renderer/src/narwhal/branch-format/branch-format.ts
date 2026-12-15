@@ -1,5 +1,3 @@
-import { sanitizeBranchSlug } from '../../../../shared/source-control/ai/naming/branch-name-from-work'
-
 export const TASK_ID_VARIABLE = 'task-id'
 /** Jira-style keys: project letters, then the number, joined as `KEY-123`. */
 export const TASK_ID_PATTERN = /\b([a-z]{2,6})[-_ ]?(\d{2,6})\b/i
@@ -30,7 +28,8 @@ export function toBranchSegment(value: string): string {
 
 /** The task id a worktree name implies: its task key, else the name as a slug ('' when empty). */
 export function taskIdFromName(name: string): string {
-  return extractTaskId(name) ?? sanitizeBranchSlug(name, FALLBACK_SLUG_WORDS)
+  const words = name.toLowerCase().match(/[a-z0-9]+/g) ?? []
+  return extractTaskId(name) ?? words.slice(0, FALLBACK_SLUG_WORDS).join('-')
 }
 
 /** Every placeholder a template uses, in order and once, the task id included. */

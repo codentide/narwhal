@@ -19,7 +19,7 @@ import {
   renderWorktreeCardIndicators,
   WorktreeCardMetaDetailsHover
 } from '@/components/sidebar/workspace-card/details/worktree-card-details-items'
-import { useAppStore } from '@/store'
+import { useAppStoreKey } from '@/store/use-app-store-keys'
 import { pickCardLeadAgent } from './card-lead-agent'
 import { cardStyleLabel } from './card-style-labels'
 import { CardStateIcon } from './CardStateIcon'
@@ -160,8 +160,8 @@ export function NarwhalCardContent({ card }: { card: WorktreeCardController }): 
   const title = card.visibleCardTitle
   // Card display drives what the card draws: branch, agent statuses, model, indicators.
   const showBranch = card.cardDetails.identity && branch.length > 0 && branch !== title
-  const detailsRow = useAppStore((s) => s.settings?.worktreeCardDetailsRow !== false)
-  const showModel = useAppStore((s) => s.showAgentModels !== false)
+  const detailsRow = useAppStoreKey('settings', (s) => s?.worktreeCardDetailsRow !== false)
+  const showModel = useAppStoreKey('showAgentModels') !== false
   // The card editor's Host property toggles it. Local is the default, so only a remote worktree
   // gets a mark; its host name lives in the tooltip.
   const remoteHostLabel =

@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { useAppStore } from '@/store/index'
+import { useAppStoreKey } from '@/store/use-app-store-keys'
 import { shortcutPlatform } from '@/app-shell/chrome/app-window-chrome'
 import { getKeybindingContext } from '@/lib/app-commands/app-command-handlers'
 import { keybindingMatchesAction } from '../../../../shared/keybindings/matching'
@@ -11,8 +11,8 @@ function isWithoutSpaces(): boolean {
 
 // Own listener: upstream's dispatcher only runs a fixed list of handler ids, so a new Map entry never fires.
 export function useNarwhalSpaceShortcut(): void {
-  const keybindings = useAppStore((s) => s.keybindings)
-  const terminalShortcutPolicy = useAppStore((s) => s.settings?.terminalShortcutPolicy)
+  const keybindings = useAppStoreKey('keybindings')
+  const terminalShortcutPolicy = useAppStoreKey('settings', (s) => s?.terminalShortcutPolicy)
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent): void => {

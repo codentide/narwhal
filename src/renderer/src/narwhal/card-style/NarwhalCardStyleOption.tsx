@@ -1,4 +1,5 @@
 import { useAppStore } from '@/store'
+import { useAppStoreKey } from '@/store/use-app-store-keys'
 import {
   DropdownMenuRadioGroup,
   DropdownMenuRadioItem,
@@ -26,7 +27,7 @@ export function NarwhalCardStyleOption({
   hostOptions?: unknown
 }): React.JSX.Element {
   const t = useTranslate()
-  const saved = useAppStore((s) => selectSavedWorktreeCardStyle(s.settings))
+  const saved = useAppStoreKey('settings', selectSavedWorktreeCardStyle)
   const narwhalCards = useNarwhalCardStyleStore((s) => s.narwhalCards)
   const value = resolveCardStyleChoice(saved, narwhalCards)
   const labels = useCardStyleChoiceLabels()
