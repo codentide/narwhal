@@ -2,6 +2,8 @@ import { Menu } from 'electron'
 import { MAIN_WINDOW_KEY } from '../../shared/window-ownership/window-claims'
 import { translateMain } from '../i18n/main-i18n'
 import { labeledAppMenuRole } from './labeled-app-menu-role'
+// Narwhal: keep a window above other apps
+import { keepOnTopMenuItem, syncKeepOnTopMenuItem } from '../narwhal/window/keep-on-top-menu-item'
 
 export {
   canMoveWorkspaceToNewWindowFromFocused,
@@ -51,6 +53,8 @@ export function createAppWindowMenu(
     },
     labeledAppMenuRole('zoom', 'menu.zoom', 'Zoom')
   ]
+  // Narwhal: keep a window above other apps
+  submenu.push(keepOnTopMenuItem())
 
   if (state) {
     submenu.push(
@@ -131,6 +135,8 @@ export function syncAppWindowMenuFocusState(params: {
   if (!menu) {
     return
   }
+  // Narwhal: the keep-on-top checkmark follows focus
+  syncKeepOnTopMenuItem(menu)
   const moveWorkspaceItem = menu.getMenuItemById(WINDOW_MENU_MOVE_WORKSPACE_ID)
   if (moveWorkspaceItem) {
     moveWorkspaceItem.enabled = params.canMoveWorkspaceToNewWindow
