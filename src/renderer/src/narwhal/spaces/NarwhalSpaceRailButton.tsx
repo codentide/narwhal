@@ -29,6 +29,34 @@ function spaceInitial(name: string, locale: string): string {
   return first?.segment.toLocaleUpperCase(locale) ?? ''
 }
 
+/** An svg, so the rail's muted, hover and open states style it like the icons around it. */
+function SpaceInitialIcon({ initial }: { initial: string }): React.JSX.Element {
+  return (
+    <svg width={17} height={17} viewBox="0 0 17 17" fill="none" aria-hidden>
+      <rect
+        x="1.25"
+        y="1.25"
+        width="14.5"
+        height="14.5"
+        rx="3.5"
+        stroke="currentColor"
+        strokeWidth="1.1"
+      />
+      <text
+        x="8.5"
+        y="8.75"
+        fill="currentColor"
+        fontSize="9.5"
+        fontWeight="500"
+        textAnchor="middle"
+        dominantBaseline="central"
+      >
+        {initial}
+      </text>
+    </svg>
+  )
+}
+
 /** The space switcher as a rail button; takes the footer tabs' place while the rail is on. */
 export function NarwhalSpaceRailButton({ tabStop }: { tabStop: boolean }): React.JSX.Element {
   const locale = useIntlLocale()
@@ -48,12 +76,7 @@ export function NarwhalSpaceRailButton({ tabStop }: { tabStop: boolean }): React
               tabStop={tabStop}
               icon={
                 activeSpace ? (
-                  <span
-                    aria-hidden
-                    className="grid size-[18px] place-items-center rounded-[5px] bg-worktree-sidebar-foreground/12 text-2xs font-semibold text-foreground"
-                  >
-                    {spaceInitial(activeSpace.name, locale)}
-                  </span>
+                  <SpaceInitialIcon initial={spaceInitial(activeSpace.name, locale)} />
                 ) : (
                   <LayoutGrid
                     size={APP_RAIL_ICON_SIZE}
