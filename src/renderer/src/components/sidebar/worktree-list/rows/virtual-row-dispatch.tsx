@@ -234,7 +234,11 @@ export function renderWorktreeVirtualRow(
         className="absolute left-0 right-0 top-0"
         style={{ transform: getWorktreeVirtualRowTransform(vItem.start, 0) }}
       >
-        <WorktreeGroupRow row={row} isGrouped={ctx.groupBy !== 'none'} />
+        <WorktreeGroupRow
+          row={row}
+          isGrouped={ctx.groupBy !== 'none'}
+          isDropTarget={ctx.worktreeDragState.lineageDropTargetIdentity === row.key}
+        />
       </div>
     )
   }

@@ -15,6 +15,8 @@ import type {
   WorktreeDropCommitContext,
   WorktreeStatusDropAtIndexArgs
 } from './drop-commit-context'
+// Narwhal: a card dropped on a group folder joins it.
+import { commitWorktreeGroupDrop } from '@/narwhal/worktree-groups/worktree-group-drop'
 import type { WorktreeSidebarStatusDropTarget } from './worktree-sidebar-drop-preview'
 import type { WorktreePointerDrag } from './row-state'
 
@@ -88,6 +90,11 @@ export function commitWorktreePointerDrop(args: PointerDropCommitArgs): void {
     })
   } else if (!isBackAtDragStart(drag.start, event.clientY, ctx.scrollRef.current)) {
     const preferredStatusTarget = getPointerDragTarget(drag, ctx, event.clientX, event.clientY)
+    // Narwhal: a group folder is not a parent, so this goes before the nesting commit.
+    if (commitWorktreeGroupDrop(ctx, drag, preferredStatusTarget)) {
+      ctx.clearWorktreeDrag()
+      return
+    }
     if (preferredStatusTarget.lineageParentIdentity) {
       ctx.commitWorktreeLineageParentDrop(
         drag.pickedCopies,

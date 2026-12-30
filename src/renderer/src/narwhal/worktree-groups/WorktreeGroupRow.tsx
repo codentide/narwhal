@@ -14,11 +14,9 @@ import type { NarwhalWorktreeGroupRow } from './worktree-group-rows'
 import { useWorktreeGroupsStore } from './worktree-groups-store'
 import { worktreeGroupLabel } from './worktree-group-labels'
 import { WorktreeGroupIcon } from './worktree-group-icons'
-import {
-  CONTEXT_MENU_PARTS,
-  DROPDOWN_MENU_PARTS,
-  WorktreeGroupActions
-} from './WorktreeGroupActions'
+import { WorktreeGroupActions } from './WorktreeGroupActions'
+import { CONTEXT_MENU_PARTS, DROPDOWN_MENU_PARTS } from './worktree-group-menu-parts'
+import { WORKTREE_GROUP_DROP_ATTR } from './worktree-group-drop'
 import { writeWorkspaceDragData } from '../../components/sidebar/workspace-status/presentation/workspace-status-drag-data'
 import { usePublishGuideAnchor } from './worktree-group-guide-anchor'
 
@@ -29,11 +27,14 @@ function stopHeaderEvent(event: React.SyntheticEvent): void {
 
 export function WorktreeGroupRow({
   row,
-  isGrouped
+  isGrouped,
+  isDropTarget
 }: {
   row: NarwhalWorktreeGroupRow
   /** False in the flat "None" view, which has no section indent to align with. */
   isGrouped: boolean
+  /** A dragged card would join this group if released now. */
+  isDropTarget: boolean
 }): React.JSX.Element {
   const toggleCollapsed = useWorktreeGroupsStore((s) => s.toggleCollapsed)
   const requestName = useWorktreeGroupsStore((s) => s.requestName)
@@ -54,7 +55,11 @@ export function WorktreeGroupRow({
           role="button"
           tabIndex={-1}
           aria-expanded={!row.collapsed}
-          className="group flex h-[30px] w-full cursor-pointer items-center gap-1.5 pr-2 text-muted-foreground transition-colors hover:text-foreground"
+          className={cn(
+            'group flex h-[30px] w-full cursor-pointer items-center gap-1.5 rounded-md pr-2 text-muted-foreground transition-colors hover:text-foreground',
+            isDropTarget && 'bg-worktree-sidebar-accent text-foreground ring-1 ring-inset ring-ring'
+          )}
+          {...{ [WORKTREE_GROUP_DROP_ATTR]: row.key }}
           style={{ paddingLeft }}
           // Dropped on a status, the folder moves the members it shows in this section.
           draggable
@@ -97,13 +102,13 @@ export function WorktreeGroupRow({
               onClick={stopHeaderEvent}
               onDoubleClick={stopHeaderEvent}
             >
-              <WorktreeGroupActions row={row} parts={DROPDOWN_MENU_PARTS} />
+              <WorktreeGroupActions group={row} parts={DROPDOWN_MENU_PARTS} />
             </DropdownMenuContent>
           </DropdownMenu>
         </div>
       </ContextMenuTrigger>
       <ContextMenuContent>
-        <WorktreeGroupActions row={row} parts={CONTEXT_MENU_PARTS} />
+        <WorktreeGroupActions group={row} parts={CONTEXT_MENU_PARTS} />
       </ContextMenuContent>
     </ContextMenu>
   )

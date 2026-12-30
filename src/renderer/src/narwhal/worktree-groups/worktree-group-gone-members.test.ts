@@ -6,14 +6,19 @@ const catalog = (...ids: string[]) => ({ worktreesByRepo: { repo: ids.map((id) =
 
 describe('worktree group members of removed worktrees', () => {
   beforeEach(() => {
-    useWorktreeGroupsStore.setState({ groups: {}, membership: {}, collapsed: {} })
+    useWorktreeGroupsStore.setState({
+      groups: {},
+      membership: {},
+      collapsed: {},
+      emptiedGroupIds: []
+    })
   })
 
   afterEach(() => {
     vi.unstubAllGlobals()
   })
 
-  it('drops only unlisted candidates, and the group they leave empty', () => {
+  it('drops only unlisted candidates, and keeps the group they leave empty until answered', () => {
     const store = useWorktreeGroupsStore.getState()
     const solo = store.createGroup('Solo', ['gone'])
     const shared = store.createGroup('Shared', ['live', 'gone-too'])
@@ -22,13 +27,21 @@ describe('worktree group members of removed worktrees', () => {
     forgetGoneWorktreeGroupMembers(catalog('live'), ['gone', 'live'])
     let state = useWorktreeGroupsStore.getState()
     expect(state.membership).toEqual({ live: shared, 'gone-too': shared })
-    expect(state.groups[solo]).toBeUndefined()
+    expect(state.emptiedGroupIds).toEqual([solo])
 
     // With no candidates, every unlisted member goes; listed ones stay.
     forgetGoneWorktreeGroupMembers(catalog('live'))
     state = useWorktreeGroupsStore.getState()
     expect(state.membership).toEqual({ live: shared })
-    expect(Object.keys(state.groups)).toEqual([shared])
+
+    // A kept empty group survives later changes to other groups; only deleting it removes it.
+    store.keepEmptiedGroup(solo)
+    store.removeFromGroup(['live'])
+    state = useWorktreeGroupsStore.getState()
+    expect(Object.keys(state.groups)).toEqual([solo])
+    expect(state.emptiedGroupIds).toEqual([])
+    store.deleteGroup(solo)
+    expect(useWorktreeGroupsStore.getState().groups).toEqual({})
   })
 
   it('keeps unlisted members whose owner did not answer the sweep', () => {

@@ -1,6 +1,9 @@
 import { selectWslHostsServing } from '../../../../runtime/hosts/wsl/use-wsl-hosts-enabled'
 // Narwhal: feature groups.
-import { useWorktreeGroupsStore } from '../../../../narwhal/worktree-groups/worktree-groups-store'
+import {
+  selectWorktreeGroupsRowView,
+  useWorktreeGroupsStore
+} from '../../../../narwhal/worktree-groups/worktree-groups-store'
 import { useMemo } from 'react'
 import { persistedUIValuesEqual } from '../../../../../../shared/collections/persisted-ui-equality'
 import { useShallow } from '@/store/shallow'
@@ -99,9 +102,7 @@ export function useSidebarSectionRows(args: SectionRowsArgs) {
   const lineageParentIdentities = useAppStoreWithHostStatuses(selectSidebarLineageParentIdentities)
 
   // Narwhal: data-only view so actions never rebuild the rows.
-  const worktreeGroups = useWorktreeGroupsStore(
-    useShallow((s) => ({ groups: s.groups, membership: s.membership, collapsed: s.collapsed }))
-  )
+  const worktreeGroups = useWorktreeGroupsStore(useShallow(selectWorktreeGroupsRowView))
   // Why: manual header order is bound to state.repos; Recent/Smart derive order from the sorted worktree stream.
   const allRepoIds = useMemo(() => repos.map((r) => r.id), [repos])
   const repoOrder = useMemo(() => getLogicalRepoOrderRankById(allRepoIds), [allRepoIds])

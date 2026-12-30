@@ -5,6 +5,8 @@ import type {
 import { getWorkspaceStatusFromGroupKey } from '../../../../../../shared/workspace/status/workspace-statuses'
 import { getDragGroupSectionKey } from './groups'
 import { getWorktreeLineageDropTargetIdentity } from './worktree-lineage-drag-drop'
+// Narwhal: a card dropped on a group folder joins it.
+import { worktreeGroupDropTarget } from '@/narwhal/worktree-groups/worktree-group-drop'
 import type { WorktreeSidebarStatusDropTarget } from './worktree-sidebar-drop-preview'
 import type { WorktreeDropCommitContext } from './drop-commit-context'
 import {
@@ -56,6 +58,14 @@ export function getPointerDragTarget(
   const container = ctx.scrollRef.current
   if (container && drag.heldTarget?.scrollTop === container.scrollTop) {
     return drag.heldTarget.target
+  }
+  // Narwhal: a group folder takes the card before the row under the pointer would nest it.
+  const groupTarget = container && worktreeGroupDropTarget(container, x, y, drag.pickedCopies)
+  if (groupTarget) {
+    if (isMultiCardDrag(drag)) {
+      drag.heldTarget = { target: groupTarget, scrollTop: container.scrollTop }
+    }
+    return groupTarget
   }
   const target = ctx.getEligibleLineageDropTarget(
     container ? getPointerDropStatusTarget({ container, x, y }) : NO_WORKTREE_SIDEBAR_DROP_TARGET,

@@ -55,6 +55,8 @@ import { UnifiedSidebarOptionItems } from '../../threads/unified/UnifiedSidebarO
 import { SidebarGroupByToggle } from './SidebarGroupByToggle'
 // Narwhal: the Card style menu also offers the Narwhal design
 import { NarwhalCardStyleOption as CardStyleOption } from '@/narwhal/card-style/NarwhalCardStyleOption'
+// Narwhal: worktree groups in the view options.
+import { WorktreeGroupsViewMenu } from '@/narwhal/worktree-groups/WorktreeGroupsViewMenu'
 import { HideBotCreatedFilterRow } from '@/components/bots/sidebar/HideBotCreatedFilterRow'
 import {
   WORKTREE_CARD_STYLES,
@@ -425,6 +427,7 @@ export function WorkspaceOptionsMenuItems({
         </DropdownMenuSub>
       ) : null}
       {pickers ? optionItems({ ...pickers, options: pickers.options.toReversed() }) : null}
+      <WorktreeGroupsViewMenu /> {/* Narwhal: worktree groups */}
     </>
   )
 }

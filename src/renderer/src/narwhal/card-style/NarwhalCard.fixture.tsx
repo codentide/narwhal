@@ -178,6 +178,7 @@ export const groupTree = defineFixture({
   render: () => (
     <div className="flex flex-col bg-worktree-sidebar py-1.5 text-worktree-sidebar-foreground">
       <WorktreeGroupRow
+        isDropTarget={false}
         isGrouped
         row={{
           type: 'narwhal-worktree-group',

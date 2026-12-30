@@ -9,7 +9,12 @@ type FolderMembersState = {
   publish: (ids: ReadonlySet<string>, positions: ReadonlyMap<string, FolderMemberPosition>) => void
 }
 
-export type FolderMemberPosition = { groupId: string; last: boolean }
+export type FolderMemberPosition = {
+  groupId: string
+  last: boolean
+  /** The folder row's key: a group has one folder per section. */
+  key: string | null
+}
 
 export const useWorktreeGroupFolderMembers = create<FolderMembersState>()((set) => ({
   inFolder: new Set(),
@@ -19,6 +24,7 @@ export const useWorktreeGroupFolderMembers = create<FolderMembersState>()((set) 
 
 type RowLike = {
   type: string
+  key?: string
   worktreeIds?: readonly string[]
   groupId?: string
   collapsed?: boolean
@@ -43,7 +49,9 @@ export function folderMemberPositions(rows: readonly RowLike[]): Map<string, Fol
       continue
     }
     const ids = row.worktreeIds ?? []
-    ids.forEach((id, index) => positions.set(id, { groupId, last: index === ids.length - 1 }))
+    ids.forEach((id, index) =>
+      positions.set(id, { groupId, last: index === ids.length - 1, key: row.key ?? null })
+    )
   }
   return positions
 }
@@ -56,7 +64,11 @@ function samePositions(
     left.size === right.size &&
     [...left].every(([id, position]) => {
       const other = right.get(id)
-      return other?.groupId === position.groupId && other.last === position.last
+      return (
+        other?.groupId === position.groupId &&
+        other.last === position.last &&
+        other.key === position.key
+      )
     })
   )
 }

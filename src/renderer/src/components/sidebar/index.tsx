@@ -20,7 +20,7 @@ import { WorktreeListGate } from './worktree-list/listing/WorktreeListGate'
 import WslMovedProjectsSection from '../wsl-move/WslMovedProjectsSection'
 import SidebarToolbar from './chrome/SidebarToolbar'
 import { NarwhalSpaceSwitcher } from '@/narwhal/spaces/NarwhalSpaceSwitcher' // Narwhal: spaces
-import { WorktreeGroupNameDialog } from '@/narwhal/worktree-groups/WorktreeGroupNameDialog' // Narwhal: group name prompt
+import { WorktreeGroupDialogs } from '@/narwhal/worktree-groups/WorktreeGroupDialogs' // Narwhal: group prompts
 import WorkspaceKanbanDrawer from './workspace-board/surface/WorkspaceKanbanDrawer'
 import type { VirtualizedScrollAnchor } from '@/lib/list-interaction/virtualized-scrolling/useVirtualizedScrollAnchor'
 import { useSidebarProjectDrop } from './project-admission/drop/useSidebarProjectDrop'
@@ -354,7 +354,7 @@ function Sidebar({
                   )}
                 </SidebarContentViewport>
               </SidebarSectionDragArea>
-              <WorktreeGroupNameDialog /> {/* Narwhal: group name prompt */}
+              <WorktreeGroupDialogs /> {/* Narwhal: group prompts */}
               {/* Popped-out windows omit setup prompts, update pills, and the bottom settings/footer bar. */}
               {!rowsMounted || setScoped ? null : (
                 <div className="relative mt-auto shrink-0">
