@@ -1,10 +1,8 @@
-import { LayoutGrid, Settings2 } from 'lucide-react'
+import { Check, LayoutGrid, Settings2 } from 'lucide-react'
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
-  DropdownMenuRadioGroup,
-  DropdownMenuRadioItem,
   DropdownMenuSeparator,
   DropdownMenuTrigger
 } from '@/components/ui/dropdown-menu'
@@ -62,18 +60,21 @@ export function NarwhalSpaceRailButton({ tabStop }: { tabStop: boolean }): React
         </TooltipContent>
       </Tooltip>
       <DropdownMenuContent side="right" align="start" sideOffset={6} className="max-w-64 min-w-48">
-        <DropdownMenuRadioGroup value={value} onValueChange={choose}>
-          <DropdownMenuRadioItem value={ALL_SPACES_VALUE}>
-            <LayoutGrid className="size-3.5" aria-hidden />
-            {label('allProjects')}
-          </DropdownMenuRadioItem>
-          {spaces.map((space) => (
-            <DropdownMenuRadioItem key={space.id} value={space.id}>
-              <NarwhalSpaceIcon space={space} className="size-3.5 shrink-0" />
-              <span className="truncate">{space.name}</span>
-            </DropdownMenuRadioItem>
-          ))}
-        </DropdownMenuRadioGroup>
+        <SpaceItem
+          icon={<LayoutGrid className="size-3.5" aria-hidden />}
+          name={label('allProjects')}
+          selected={value === ALL_SPACES_VALUE}
+          onSelect={() => choose(ALL_SPACES_VALUE)}
+        />
+        {spaces.map((space) => (
+          <SpaceItem
+            key={space.id}
+            icon={<NarwhalSpaceIcon space={space} className="size-3.5 shrink-0" />}
+            name={space.name}
+            selected={value === space.id}
+            onSelect={() => choose(space.id)}
+          />
+        ))}
         <DropdownMenuSeparator />
         <DropdownMenuItem onSelect={openNarwhalSpacesSettings}>
           <Settings2 className="size-3.5" />
@@ -81,5 +82,26 @@ export function NarwhalSpaceRailButton({ tabStop }: { tabStop: boolean }): React
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
+  )
+}
+
+/** A radio row with its check at the end: the shared radio item reserves a left column that pushes the icons in. */
+function SpaceItem({
+  icon,
+  name,
+  selected,
+  onSelect
+}: {
+  icon: React.ReactNode
+  name: string
+  selected: boolean
+  onSelect: () => void
+}): React.JSX.Element {
+  return (
+    <DropdownMenuItem role="menuitemradio" aria-checked={selected} onSelect={onSelect}>
+      {icon}
+      <span className="min-w-0 flex-1 truncate">{name}</span>
+      {selected ? <Check className="size-3.5" aria-hidden /> : null}
+    </DropdownMenuItem>
   )
 }
