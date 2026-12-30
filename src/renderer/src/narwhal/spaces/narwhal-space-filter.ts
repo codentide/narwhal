@@ -1,6 +1,7 @@
 import { matchedMemberId, type SpaceRepo } from './narwhal-space-members'
 
-export type NarwhalSpace = { id: string; name: string; projectIds: string[] }
+/** `icon` is an id from narwhal-space-icons; without one the space shows its initial. */
+export type NarwhalSpace = { id: string; name: string; projectIds: string[]; icon?: string }
 
 export type NarwhalSpaceSelection =
   | { kind: 'all' }

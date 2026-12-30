@@ -5,7 +5,8 @@ import { seedSpacesFixture } from './narwhal-spaces-fixture-seed'
 import { useNarwhalSpacesStore } from './narwhal-spaces-store'
 
 function seed(activeIndex: number | null): void {
-  seedSpacesFixture(['Work', 'Personal', 'Clients'])
+  const ids = seedSpacesFixture(['Work', 'Personal', 'Clients'])
+  useNarwhalSpacesStore.getState().setSpaceIcon(ids[1], 'house')
   useAppStore.setState((state) =>
     state.settings ? { settings: { ...state.settings, experimentalAppRail: true } } : {}
   )

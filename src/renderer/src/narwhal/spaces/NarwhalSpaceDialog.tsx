@@ -14,6 +14,7 @@ import {
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { useNarwhalSpacesStore } from './narwhal-spaces-store'
+import { NarwhalSpaceIconPicker } from './NarwhalSpaceIconPicker'
 import { inSpaceLabel, useNarwhalSpaceLabel } from './narwhal-space-labels'
 import type { NarwhalSpace } from './narwhal-space-filter'
 import { oneRepoPerProject, spaceHasRepo, spaceMemberKey } from './narwhal-space-members'
@@ -34,11 +35,13 @@ export function NarwhalSpaceDialog({
   const order = useNarwhalSpacesStore((state) => state.order)
   const createSpace = useNarwhalSpacesStore((state) => state.createSpace)
   const renameSpace = useNarwhalSpacesStore((state) => state.renameSpace)
+  const setSpaceIcon = useNarwhalSpacesStore((state) => state.setSpaceIcon)
   const assignProjectToSpace = useNarwhalSpacesStore((state) => state.assignProjectToSpace)
   // A project on several hosts lists once; its key covers every host's repo.
   const projects = useMemo(() => oneRepoPerProject(repos), [repos])
 
   const [name, setName] = useState(space?.name ?? '')
+  const [icon, setIcon] = useState(space?.icon)
   // Snapshot of the projects that were in this space when the dialog opened; save diffs against it.
   const [initialKeys] = useState(
     () =>
@@ -79,6 +82,7 @@ export function NarwhalSpaceDialog({
     }
     if (space) {
       renameSpace(space.id, trimmedName)
+      setSpaceIcon(space.id, icon)
       for (const key of new Set([...initialKeys, ...checkedKeys])) {
         const isChecked = checkedKeys.has(key)
         if (initialKeys.has(key) !== isChecked) {
@@ -87,6 +91,7 @@ export function NarwhalSpaceDialog({
       }
     } else {
       const id = createSpace(trimmedName)
+      setSpaceIcon(id, icon)
       for (const key of checkedKeys) {
         assignProjectToSpace(key, id)
       }
@@ -120,6 +125,11 @@ export function NarwhalSpaceDialog({
                 value={name}
                 onChange={(event) => setName(event.target.value)}
               />
+            </div>
+
+            <div className="space-y-2">
+              <Label variant="dialog-field">{label('iconField')}</Label>
+              <NarwhalSpaceIconPicker name={name} icon={icon} onIconChange={setIcon} />
             </div>
 
             <div className="space-y-2">

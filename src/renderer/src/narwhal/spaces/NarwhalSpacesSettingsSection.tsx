@@ -11,6 +11,7 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import type { Repo } from '#shared/repository/repo-types'
 import { NarwhalSpaceDialog } from './NarwhalSpaceDialog'
+import { NarwhalSpaceIcon } from './NarwhalSpaceIcon'
 import { useNarwhalSpacesStore } from './narwhal-spaces-store'
 import {
   deleteSpaceAriaLabel,
@@ -195,6 +196,7 @@ function SpaceRow({
         className="min-w-0 flex-1 cursor-pointer text-left outline-none"
       >
         <span className="flex min-w-0 items-center gap-2">
+          <NarwhalSpaceIcon space={space} className="size-4 shrink-0 text-muted-foreground" />
           <span className="truncate text-sm font-medium">{space.name}</span>
           <Badge variant="referenceLabel">{projectCountLabel(label, projects.length)}</Badge>
           {active ? <Badge variant="referenceLabel">{label('active')}</Badge> : null}

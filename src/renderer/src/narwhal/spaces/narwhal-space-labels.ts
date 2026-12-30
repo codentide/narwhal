@@ -25,6 +25,8 @@ const LABELS = {
     en: 'Choose which projects appear in the sidebar when this space is active.'
   },
   nameField: { es: 'Nombre', en: 'Name' },
+  iconField: { es: 'Ícono', en: 'Icon' },
+  iconInitial: { es: 'Inicial', en: 'Initial' },
   cancel: { es: 'Cancelar', en: 'Cancel' },
   save: { es: 'Guardar', en: 'Save' },
   inSpace: { es: 'en', en: 'in' },

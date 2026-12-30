@@ -19,6 +19,8 @@ export type NarwhalSpacesView = {
 type NarwhalSpacesState = NarwhalSpacesView & {
   createSpace: (name: string, projectIds?: readonly string[]) => string
   renameSpace: (id: string, name: string) => void
+  /** undefined goes back to the initial. */
+  setSpaceIcon: (id: string, icon: string | undefined) => void
   /** Deleting the active space falls back to "All" and clears the project filter. */
   deleteSpace: (id: string) => void
   /** A project belongs to at most one space: assigning removes it from the others; null only unassigns. */
@@ -49,6 +51,9 @@ export function migratePersistedSpaces(persisted: unknown, version: number): Nar
     if (isRecord(raw) && typeof raw.name === 'string') {
       const members = version < 2 ? raw.repoIds : raw.projectIds
       spaces[id] = { id, name: raw.name, projectIds: stringList(members) }
+      if (typeof raw.icon === 'string') {
+        spaces[id].icon = raw.icon
+      }
     }
   }
   const activeSpaceId = typeof state.activeSpaceId === 'string' ? state.activeSpaceId : null
@@ -103,6 +108,13 @@ export const useNarwhalSpacesStore = create<NarwhalSpacesState>()(
           const trimmed = name.trim()
           return space && trimmed
             ? { spaces: { ...state.spaces, [id]: { ...space, name: trimmed } } }
+            : state
+        }),
+      setSpaceIcon: (id, icon) =>
+        set((state) => {
+          const space = state.spaces[id]
+          return space && space.icon !== icon
+            ? { spaces: { ...state.spaces, [id]: { ...space, icon } } }
             : state
         }),
       deleteSpace: (id) => {
