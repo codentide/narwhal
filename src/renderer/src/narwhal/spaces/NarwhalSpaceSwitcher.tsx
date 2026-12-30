@@ -1,5 +1,6 @@
 import { Settings2 } from 'lucide-react'
-import { useAppStoreKey } from '@/store/use-app-store-keys'
+import { useAppStoreFields } from '@/store/use-app-store-keys'
+import { selectAppRailVisible } from '@/components/app-rail/app-rail-layout'
 import { Button } from '@/components/ui/button'
 import {
   Select,
@@ -8,52 +9,47 @@ import {
   SelectTrigger,
   SelectValue
 } from '@/components/ui/select'
-import { openNamingSettings } from '@/components/agent-command-failure/naming-settings-link'
-import { useNarwhalSpacesStore } from './narwhal-spaces-store'
-import { resolveSpaceSelection } from './narwhal-space-filter'
 import { useNarwhalSpaceLabel } from './narwhal-space-labels'
+import {
+  ALL_SPACES_VALUE,
+  openNarwhalSpacesSettings,
+  useNarwhalSpaceChoice
+} from './use-narwhal-space-choice'
 import { useNarwhalSpaceShortcut } from './use-narwhal-space-shortcut'
 import { NarwhalSpaceTabs } from './NarwhalSpaceTabs'
 
-const ALL_VALUE = '__all__'
 // Past this many spaces the tabs get too narrow to read, so the same slot becomes a select.
 const MAX_TAB_SPACES = 4
 
-/** Space tabs above the sidebar footer; renders nothing until a space exists. */
+/** Space tabs above the sidebar footer. With the app rail on, NarwhalSpaceRailButton takes over. */
 export function NarwhalSpaceSwitcher(): React.JSX.Element | null {
+  const railVisible = useAppStoreFields(['settings', 'appRailIntroStage'], selectAppRailVisible)
+  return railVisible ? null : <SpaceFooterRow />
+}
+
+/** Renders nothing until a space exists. */
+function SpaceFooterRow(): React.JSX.Element | null {
   const label = useNarwhalSpaceLabel()
-  const spaces = useNarwhalSpacesStore((state) => state.spaces)
-  const order = useNarwhalSpacesStore((state) => state.order)
-  const activeSpaceId = useNarwhalSpacesStore((state) => state.activeSpaceId)
-  const activateSpace = useNarwhalSpacesStore((state) => state.activateSpace)
-  const filterRepoIds = useAppStoreKey('filterRepoIds')
-  const repos = useAppStoreKey('repos')
+  // A hand-edited project filter selects no tab, so the switcher never claims a space it is not showing.
+  const { spaces, value, choose } = useNarwhalSpaceChoice()
   useNarwhalSpaceShortcut()
 
-  if (order.length === 0) {
+  if (spaces.length === 0) {
     return null
   }
 
-  const selection = resolveSpaceSelection(activeSpaceId, spaces, filterRepoIds, repos)
-  // A hand-edited project filter selects no tab, so the switcher never claims a space it is not showing.
-  const value =
-    selection.kind === 'space' ? selection.id : selection.kind === 'all' ? ALL_VALUE : ''
-
   return (
     <div className="flex items-center gap-1 border-t border-worktree-sidebar-border px-2 py-1.5">
-      {order.length > MAX_TAB_SPACES ? (
-        <Select
-          value={value}
-          onValueChange={(next) => activateSpace(next === ALL_VALUE ? null : next)}
-        >
+      {spaces.length > MAX_TAB_SPACES ? (
+        <Select value={value} onValueChange={choose}>
           <SelectTrigger size="sm" className="min-w-0 flex-1" aria-label={label('switchSpace')}>
             <SelectValue placeholder={label('custom')} />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value={ALL_VALUE}>{label('allProjects')}</SelectItem>
-            {order.map((id) => (
+            <SelectItem value={ALL_SPACES_VALUE}>{label('allProjects')}</SelectItem>
+            {spaces.map(({ id, name }) => (
               <SelectItem key={id} value={id}>
-                {spaces[id].name}
+                {name}
               </SelectItem>
             ))}
           </SelectContent>
@@ -61,11 +57,11 @@ export function NarwhalSpaceSwitcher(): React.JSX.Element | null {
       ) : (
         <NarwhalSpaceTabs
           tabs={[
-            { value: ALL_VALUE, label: label('all'), title: label('allProjects') },
-            ...order.map((id) => ({ value: id, label: spaces[id].name, title: spaces[id].name }))
+            { value: ALL_SPACES_VALUE, label: label('all'), title: label('allProjects') },
+            ...spaces.map(({ id, name }) => ({ value: id, label: name, title: name }))
           ]}
           value={value}
-          onValueChange={(next) => activateSpace(next === ALL_VALUE ? null : next)}
+          onValueChange={choose}
           ariaLabel={label('switchSpace')}
         />
       )}
@@ -75,9 +71,7 @@ export function NarwhalSpaceSwitcher(): React.JSX.Element | null {
         size="icon-xs"
         aria-label={label('manageSpaces')}
         title={label('manageSpaces')}
-        onClick={() =>
-          openNamingSettings({ pane: 'narwhal-spaces', repoId: null, focusFirstControl: true })
-        }
+        onClick={openNarwhalSpacesSettings}
       >
         <Settings2 />
       </Button>

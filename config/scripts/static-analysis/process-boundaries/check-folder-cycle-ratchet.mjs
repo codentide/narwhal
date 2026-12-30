@@ -31,6 +31,7 @@ const ALLOWED_PAIRS = new Set([])
 for (const pair of [
   'src/main: narwhal <-> native-chat',
   'src/shared: narwhal <-> sidebar-list',
+  'src/renderer/src: components/app-rail <-> narwhal/spaces',
   'src/renderer/src: components/native-chat <-> narwhal/native-chat',
   'src/renderer/src: components/new-workspace <-> narwhal/branch-format',
   'src/renderer/src: components/settings <-> narwhal/branch-format',

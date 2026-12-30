@@ -38,6 +38,9 @@ import {
   isAppRailItemId,
   type AppRailItemId
 } from './AppRailButton'
+// Narwhal: spaces
+import { NarwhalSpaceRailButton } from '@/narwhal/spaces/NarwhalSpaceRailButton'
+import { useNarwhalSpacesStore } from '@/narwhal/spaces/narwhal-spaces-store'
 import { AppRailMoreMenu, useAppRailSlotCapacity } from './AppRailMoreMenu'
 import { AppRailCustomizeMenu, type AppRailCustomizeRow } from './AppRailCustomizeMenu'
 import { AppRailAccountMenu } from './AppRailAccountMenu'
@@ -135,11 +138,13 @@ export function AppRail({
   const revealCurrentShown = workspacesActive && listVisible
   // The board is a drawer off the Workspaces list, so its toggle shows under the same condition.
   const workspaceBoardShown = revealCurrentShown && workspaceBoardAvailable
+  // Narwhal: spaces
+  const narwhalSpacesShown = useNarwhalSpacesStore((state) => state.order.length > 0)
   const fixedExtraSlots =
     (activityInbox ? 1 : 0) + (revealCurrentShown ? 1 : 0) + (workspaceBoardShown ? 1 : 0)
   const partition = partitionAppRail(
     shownDestinations.length,
-    Math.max(0, capacity - fixedExtraSlots)
+    Math.max(0, capacity - fixedExtraSlots - (narwhalSpacesShown ? 1 : 0)) // Narwhal: spaces
   )
   const railDestinations = shownDestinations.slice(0, partition.shownDestinations)
   const foldedDestinations = shownDestinations.slice(partition.shownDestinations)
@@ -147,6 +152,7 @@ export function AppRail({
 
   const renderedItems: AppRailItemId[] = [
     'workspaces',
+    ...(narwhalSpacesShown ? (['narwhalSpaces'] as const) : []), // Narwhal: spaces
     ...(activityInbox ? (['activity'] as const) : []),
     ...railDestinations,
     partition.more ? 'more' : 'customize',
@@ -376,6 +382,10 @@ export function AppRail({
               }
             />
           </RailItem>
+          {/* Narwhal: spaces */}
+          {narwhalSpacesShown ? (
+            <NarwhalSpaceRailButton tabStop={tabStopItem === 'narwhalSpaces'} />
+          ) : null}
           {activityInbox ? (
             <ActivityRailButton
               active={activityActive}
