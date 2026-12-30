@@ -36,6 +36,7 @@ cortos, lint, tests, naming.
    arrancar) es el narval. Si un rebase marca conflicto ahí, quedarse con el nuestro
    (se regenera desde `resources/build/narwhal/icon.icns`). La fuente del ícono es
    `resources/build/narwhal/icon.icon` (Icon Composer, capa PNG 1024 `Assets/narwhal.png`), compilada con `xcrun actool`.
+   De ahí salen los dos: `Assets.car` (lo que dibuja macOS 26) e `icon.icns` (versiones anteriores). Si cambia uno, regenerar ambos.
 6. **No tocar `CLAUDE.md` ni `AGENTS.md` de upstream.** Las reglas del fork van en
    `.claude/rules/`.
 

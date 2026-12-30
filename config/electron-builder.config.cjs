@@ -1452,6 +1452,9 @@ module.exports.mac.extraFiles.push(
 
 // Narwhal: own app icon (Icon Composer project in resources/build/narwhal/icon.icon).
 module.exports.mac.icon = 'resources/build/narwhal/icon.icns'
+// Narwhal: macOS 26+ draws the icon from Assets.car, not the icns. If upstream drops the entry this throws.
+module.exports.mac.extraResources.find((resource) => resource.to === 'Assets.car').from =
+  'resources/build/narwhal/Assets.car'
 
 // Narwhal: narwhal-sync builds only the slice it installs (NARWHAL_MAC_ARCHS=arm64 on Apple
 // Silicon). The x64 slice is never installed, and under Rosetta its terminal host boots past the
