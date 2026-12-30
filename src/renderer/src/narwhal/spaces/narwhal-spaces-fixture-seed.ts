@@ -1,5 +1,5 @@
 import { useAppStore } from '@/store/index'
-import type { Repo } from '../../../../shared/repository/repo-types'
+import type { Repo } from '#shared/repository/repo-types'
 import { useNarwhalSpacesStore } from './narwhal-spaces-store'
 
 const PROJECTS = ['narwhal', 'ax-backend', 'ax-app', 'zitta', 'kamae']

@@ -1,7 +1,7 @@
 import type { AgentDotState } from '@/components/agent/status/AgentStateDot'
-import type { DashboardAgentRow } from '@/components/dashboard/rows/dashboard-agent-row'
-import { SUMMARY_STATE_ORDER } from '@/components/sidebar/workspace-card/activity/worktree-card-agent-summary'
-import { agentRowDisplayDotState } from '../../../../shared/agent-row-dot-state'
+import type { DashboardAgentRow } from '@/lib/agent-status/presentation/dashboard-agent-row'
+import { SUMMARY_STATE_ORDER } from '@/lib/agent-status/presentation/agent-summary-state-order'
+import { agentRowDisplayDotState } from '#shared/agent-row-dot-state'
 
 // An approval prompt outranks everything else; upstream's summary ranks it below questions.
 const LEAD_STATE_ORDER: readonly AgentDotState[] = [

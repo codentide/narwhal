@@ -9,8 +9,8 @@ import {
   SelectTrigger,
   SelectValue
 } from '@/components/ui/select'
-import { createNonSecureContextUuid as createBrowserUuid } from '../../../../shared/identifiers/non-secure-context-uuid'
-import type { Repo } from '../../../../shared/repository/repo-types'
+import { createNonSecureContextUuid as createBrowserUuid } from '#shared/identifiers/non-secure-context-uuid'
+import type { Repo } from '#shared/repository/repo-types'
 import { renderBranchName } from './branch-format'
 import { BRANCH_FORMAT_SEEDS } from './branch-format-config'
 import { branchFormatLabel } from './branch-format-labels'

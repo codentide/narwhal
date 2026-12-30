@@ -157,7 +157,7 @@ function CardSurface({ card }: CardSurfaceProps): React.JSX.Element {
     }
   )
   // Narwhal: card style draws its own content in the same frame
-  const narwhalContent = useNarwhalCardContent(card)
+  const narwhalContent = useNarwhalCardContent(card, observeCardContent)
   const parentCardContent =
     newCardStyle || isWindowMarker ? (
       // One roll-up per card feeds the status lane, the title and the title's right-hand slot.

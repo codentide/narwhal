@@ -96,7 +96,7 @@ import type {
   WorktreeApi
 } from './api/workspaces/worktree-api'
 // Narwhal: the same conversation between terminal and chat.
-import type { NarwhalChatHandoffApi } from '../shared/narwhal/chat-handoff/chat-handoff-ipc'
+import type { NarwhalChatHandoffApi } from '#shared/narwhal/chat-handoff/chat-handoff-ipc'
 
 // Flattens contracts that share one PreloadApi key: an intersection is not type-identical to the flat shape.
 type Merged<T> = { [K in keyof T]: T[K] }

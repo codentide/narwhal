@@ -1,7 +1,7 @@
 import { create } from 'zustand'
 import { createJSONStorage, persist } from 'zustand/middleware'
 import { syncPersistedStoreAcrossWindows } from '../window-sync/persisted-store-window-sync'
-import type { GlobalSettings } from '../../../../shared/settings/global-settings-types'
+import type { GlobalSettings } from '#shared/settings/global-settings-types'
 import type { WorktreeCardStyleChangeSource } from '@/components/sidebar/workspace-card/template/worktree-card-style-telemetry'
 import { saveWorktreeCardStyle } from '@/components/sidebar/workspace-card/template/save-worktree-card-style'
 import {

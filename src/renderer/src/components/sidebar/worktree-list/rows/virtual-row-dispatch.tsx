@@ -234,12 +234,7 @@ export function renderWorktreeVirtualRow(
         className="absolute left-0 right-0 top-0"
         style={{ transform: getWorktreeVirtualRowTransform(vItem.start, 0) }}
       >
-        <WorktreeGroupRow
-          row={row}
-          isGrouped={ctx.groupBy !== 'none'}
-          onDragStart={ctx.item.onCardDragStart}
-          onDragEnd={ctx.item.onCardDragEnd}
-        />
+        <WorktreeGroupRow row={row} isGrouped={ctx.groupBy !== 'none'} />
       </div>
     )
   }

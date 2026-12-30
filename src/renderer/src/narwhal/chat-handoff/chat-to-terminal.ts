@@ -8,9 +8,9 @@ import { insertUnifiedTabAfterAnchor } from '@/lib/workspace/tabs/unified-tab-an
 import {
   prepareNativeChatCliFork,
   type NativeChatCliForkSubject
-} from '@/lib/agent-session/resume/cli-fork/native-chat-cli-fork-preparation'
-import { parseExecutionHostId } from '../../../../shared/execution-host/execution-host'
-import { chatPaneKey } from '../../../../shared/agent-session/view/chat-pane-address'
+} from '@/components/tab-bar/session-actions/native-chat-cli-fork-preparation'
+import { parseExecutionHostId } from '#shared/execution-host/execution-host'
+import { chatPaneKey } from '#shared/agent-session/view/chat-pane-address'
 import { chatHandoffText } from './chat-handoff-text'
 
 const pending = new Set<string>()

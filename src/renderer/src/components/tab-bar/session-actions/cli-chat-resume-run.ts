@@ -75,7 +75,7 @@ export async function runCliChatResume(
   key = keyFor(source)
   // Narwhal: local Claude is asked to exit first, then the chat opens on Narwhal's own launch.
   if (isNarwhalTerminalToChat(source)) {
-    return trackNarwhalTerminalToChat(source, pending, key, changed)
+    return trackNarwhalTerminalToChat(source, pending, key, listeners.notify)
   }
   const target = structuredAgentSessionTargetForHost(source.executionHostId)
   if (pending.has(key) || source.hostUpdateRequired || !target) {

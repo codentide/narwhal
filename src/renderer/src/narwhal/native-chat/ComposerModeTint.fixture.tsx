@@ -1,9 +1,9 @@
 import { defineFixture } from '../../component-fixtures/component-fixture'
-import { getDefaultSettings } from '../../../../shared/orca-profiles/constants'
+import { getDefaultSettings } from '#shared/orca-profiles/constants'
 import type {
   SessionOptionDescriptor,
   SessionOptionsSurface
-} from '../../../../shared/native-chat/input/native-chat-session-options'
+} from '#shared/native-chat/input/native-chat-session-options'
 import { NativeChatComposerActions } from '@/components/native-chat/composer/controls/NativeChatComposerActions'
 import { narwhalComposerModeAttrs } from './composer-mode-tint'
 

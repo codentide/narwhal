@@ -1,8 +1,8 @@
-import { LOCAL_EXECUTION_HOST_ID } from '../../../shared/execution-host/execution-host'
-import { isRemoteRuntimePtyId } from '../../../shared/remote-runtime/remote-runtime-pty-id'
-import { parseAppSshPtyId } from '../../../shared/remote-runtime/ssh/ssh-pty-id'
-import { ptyOwnership } from '../../ipc/pty/provider/ownership-state'
-import { getProviderForPty, hasPtyProviderForInspection } from '../../ipc/pty/provider/registry'
+import { LOCAL_EXECUTION_HOST_ID } from '#shared/execution-host/execution-host'
+import { isRemoteRuntimePtyId } from '#shared/remote-runtime/remote-runtime-pty-id'
+import { parseAppSshPtyId } from '#shared/remote-runtime/ssh/ssh-pty-id'
+import { ptyOwnership } from '../../providers/pty/ownership-state'
+import { getProviderForPty, hasPtyProviderForInspection } from '../../providers/pty/registry'
 import { posixShellAlone } from './posix-shell-alone'
 
 /**

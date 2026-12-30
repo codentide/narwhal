@@ -1,3 +1,4 @@
+import { errorMessage } from '#shared/errors/error-message'
 import { app, BrowserWindow, ipcMain, powerMonitor } from 'electron'
 import fs from 'node:fs'
 import { open, readFile, rename } from 'node:fs/promises'
@@ -9,7 +10,7 @@ import {
   NARWHAL_UPDATE_START_CHANNEL,
   NARWHAL_UPDATE_STATE_CHANNEL,
   type NarwhalUpdateState
-} from '../../shared/narwhal/narwhal-update-state'
+} from '#shared/narwhal/narwhal-update-state'
 import {
   backgroundUpdateKey,
   parseInstalledBuildSha,
@@ -196,10 +197,6 @@ async function checkForUpdate(): Promise<void> {
     return
   }
   publish(toNarwhalUpdateState(await readStatus()))
-}
-
-function errorMessage(error: unknown): string {
-  return error instanceof Error ? error.message : String(error)
 }
 
 /** Narwhal's "Check for Updates…": upstream's updater is off (see narwhal-flags.ts). */

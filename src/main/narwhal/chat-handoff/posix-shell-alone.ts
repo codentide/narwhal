@@ -1,9 +1,9 @@
-import { getFreshShellForegroundSnapshot } from '../../../shared/process-observation/tables/process-table-snapshot-reader'
+import { getFreshShellForegroundSnapshot } from '#shared/process-observation/tables/process-table-snapshot-reader'
 import {
   collectDescendantsFromIndex,
   getProcessTableIndex
-} from '../../../shared/process-observation/tables/process-table-index'
-import { isShellProcess } from '../../../shared/agent-status/process/shell-process-detection'
+} from '#shared/process-observation/tables/process-table-index'
+import { isShellProcess } from '#shared/agent-status/process/shell-process-detection'
 import { MACOS_LOGIN_PATH } from '../../providers/shell-launch/macos/tcc-login-shell'
 
 /**

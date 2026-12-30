@@ -5,12 +5,12 @@ import { confirmRuntimeTerminalForegroundProcess } from '@/runtime/hosted-termin
 import { sendRuntimePtyInput } from '@/runtime/hosted-terminals/input/runtime-terminal-input-send'
 import type { CliChatResumeSource } from '@/components/tab-bar/session-actions/cli-chat-resume-source'
 import { reportCliChatResumeFailure } from '@/components/tab-bar/session-actions/cli-chat-resume-feedback'
-import { adoptingAgentOnHost } from '@/components/right-sidebar/ai-vault/session-actions/ai-vault-session-resume-in-chat-launch'
-import { createNonSecureContextUuid } from '../../../../shared/identifiers/non-secure-context-uuid'
+import { adoptingAgentOnHost } from '@/lib/agent-session/resume/history/ai-vault-session-resume-in-chat-launch'
+import { createNonSecureContextUuid } from '#shared/identifiers/non-secure-context-uuid'
 import { adoptAgentSessionLaunchVerdict } from '@/lib/agent-session/launch/routing/agent-session-launch-plan'
 import { beginStructuredAgentSessionProvisionalLaunch } from '@/lib/agent-session/structured-agent-session-provisional-tab'
 import { structuredAgentSessionTargetForHost } from '@/runtime/native-chat/session-ownership/structured-agent-session-owner'
-import { isShellProcess } from '../../../../shared/agent-status/process/shell-process-detection'
+import { isShellProcess } from '#shared/agent-status/process/shell-process-detection'
 import { chatHandoffText } from './chat-handoff-text'
 
 type TerminalToChatTiming = {

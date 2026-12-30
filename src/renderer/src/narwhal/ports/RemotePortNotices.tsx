@@ -8,11 +8,11 @@ import { probeWorkspacePortPageForTarget } from '@/lib/workspace-ports/workspace
 import { openServerLoopbackInSystemBrowser } from '@/lib/workspace-ports/server-port-forward-open'
 import { serverForwardsWorkspacePorts } from '@/lib/workspace-ports/server-port-forward-support'
 import { browserUrlForPort } from '@/lib/workspace-ports/workspace-port-urls'
-import { toRuntimeExecutionHostId } from '../../../../shared/execution-host/execution-host'
+import { toRuntimeExecutionHostId } from '#shared/execution-host/execution-host'
 import type {
   WorkspacePort,
   WorkspacePortScanResult
-} from '../../../../shared/workspace/ports/workspace-ports'
+} from '#shared/workspace/ports/workspace-ports'
 import { remotePortNoticeText } from './remote-port-notice-text'
 
 const ENVIRONMENT_SCAN_KEY = /^environment:(.+):all$/

@@ -7,6 +7,10 @@ import {
   DropdownMenuSubContent,
   DropdownMenuSubTrigger
 } from '@/components/ui/dropdown-menu'
+import {
+  OptionRowValue,
+  optionRowClass
+} from '@/components/sidebar/worktree-list/controls/OptionRowValue'
 import { useTranslate } from '@/i18n/use-translate'
 import { selectSavedWorktreeCardStyle } from '@/store/appearance/worktree-card-style'
 import {
@@ -20,8 +24,10 @@ import { useCardStyleChoiceLabels } from './use-card-style-choice-labels'
 
 /** Workspace options' "Card style" submenu, with Narwhal next to upstream's Classic, PR focused and Minimal. */
 export function NarwhalCardStyleOption({
+  icon,
   preserveWorkspaceBoardOpen
 }: {
+  icon?: React.ReactNode
   preserveWorkspaceBoardOpen: boolean
   // Upstream's option slot passes it to every item.
   hostOptions?: unknown
@@ -34,11 +40,16 @@ export function NarwhalCardStyleOption({
   return (
     <DropdownMenuSub>
       <DropdownMenuSubTrigger>
-        <span className="flex flex-1 items-center justify-between gap-3">
+        {icon}
+        <span className={optionRowClass(icon, true)}>
           <span>
             {t('auto.components.settings.ExperimentalPane.worktreeCardStyle.title', 'Card style')}
           </span>
-          <span className="text-2xs font-medium text-muted-foreground">{labels[value]}</span>
+          {icon ? (
+            <OptionRowValue>{labels[value]}</OptionRowValue>
+          ) : (
+            <span className="text-2xs font-medium text-muted-foreground">{labels[value]}</span>
+          )}
         </span>
       </DropdownMenuSubTrigger>
       <DropdownMenuSubContent
@@ -54,7 +65,8 @@ export function NarwhalCardStyleOption({
           }}
         >
           {CARD_STYLE_CHOICES.map((style) => (
-            <DropdownMenuRadioItem key={style} value={style}>
+            // Keep the menu open for comparing styles, as upstream's does.
+            <DropdownMenuRadioItem key={style} value={style} onSelect={(e) => e.preventDefault()}>
               {labels[style]}
             </DropdownMenuRadioItem>
           ))}

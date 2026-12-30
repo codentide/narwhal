@@ -1,4 +1,4 @@
-import type { NarwhalUpdateState } from '../../../shared/narwhal/narwhal-update-state'
+import type { NarwhalUpdateState } from '#shared/narwhal/narwhal-update-state'
 import type {
   InstallReadiness,
   LinuxPackageInstallInstructions,

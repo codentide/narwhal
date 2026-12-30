@@ -12,7 +12,7 @@ import {
   NARWHAL_UPDATE_START_CHANNEL,
   NARWHAL_UPDATE_STATE_CHANNEL,
   type NarwhalUpdateState
-} from '../../../shared/narwhal/narwhal-update-state'
+} from '#shared/narwhal/narwhal-update-state'
 
 export const updaterApi = {
   getStatus: () => ipcRenderer.invoke('updater:getStatus'),

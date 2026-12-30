@@ -37,13 +37,10 @@ vi.mock('@/runtime/hosted-terminals/input/runtime-terminal-input-send', () => ({
 vi.mock('@/runtime/native-chat/session-ownership/structured-agent-session-owner', () => ({
   structuredAgentSessionTargetForHost: mocks.target
 }))
-vi.mock(
-  '@/components/right-sidebar/ai-vault/session-actions/ai-vault-session-resume-in-chat-launch',
-  () => ({
-    adoptingAgentOnHost: async (agent: string) => agent
-  })
-)
-vi.mock('../../../../shared/identifiers/non-secure-context-uuid', () => ({
+vi.mock('@/lib/agent-session/resume/history/ai-vault-session-resume-in-chat-launch', () => ({
+  adoptingAgentOnHost: async (agent: string) => agent
+}))
+vi.mock('#shared/identifiers/non-secure-context-uuid', () => ({
   createNonSecureContextUuid: () => 'request-1'
 }))
 vi.mock('@/lib/agent-session/launch/routing/agent-session-launch-plan', () => ({

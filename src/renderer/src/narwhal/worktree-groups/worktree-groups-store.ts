@@ -1,7 +1,7 @@
 import { create } from 'zustand'
 import { createJSONStorage, persist } from 'zustand/middleware'
 import { syncPersistedStoreAcrossWindows } from '../window-sync/persisted-store-window-sync'
-import { createNonSecureContextUuid as createBrowserUuid } from '../../../../shared/identifiers/non-secure-context-uuid'
+import { createNonSecureContextUuid as createBrowserUuid } from '#shared/identifiers/non-secure-context-uuid'
 
 /** `color` is a workspace-status color id, `icon` an id from worktree-group-icons; older groups lack them. */
 export type WorktreeGroup = { id: string; name: string; color?: string; icon?: string }

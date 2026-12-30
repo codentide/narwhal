@@ -1,8 +1,8 @@
 import { useEffect } from 'react'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
 import { shortcutPlatform } from '@/app-shell/chrome/app-window-chrome'
-import { getKeybindingContext } from '@/lib/app-commands/app-command-handlers'
-import { keybindingMatchesAction } from '../../../../shared/keybindings/matching'
+import { getKeybindingContext } from '@/lib/app-commands/app-command-input'
+import { keybindingMatchesAction } from '#shared/keybindings/matching'
 import { useNarwhalSpacesStore } from './narwhal-spaces-store'
 
 function isWithoutSpaces(): boolean {

@@ -14,7 +14,8 @@ import {
   type LucideIcon
 } from 'lucide-react'
 
-import { agentStateLabel, type AgentDotState } from '@/components/agent/status/AgentStateDot'
+import type { AgentDotState } from '@/components/agent/status/AgentStateDot'
+import { agentStateLabel } from '@/lib/agent-status/presentation/agent-state-label'
 import { cn } from '@/lib/class-names'
 
 // Shape carries the state on its own; color backs it up. The tooltip names it.

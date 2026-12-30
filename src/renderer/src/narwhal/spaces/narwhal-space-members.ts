@@ -1,5 +1,5 @@
-import { getProjectIdentityKey } from '../../../../shared/project/host-setup/project-host-setup-projection'
-import type { Repo } from '../../../../shared/repository/repo-types'
+import { getProjectIdentityKey } from '#shared/project/host-setup/project-host-setup-projection'
+import type { Repo } from '#shared/repository/repo-types'
 
 /** What a space needs from a repo: its id and the fields its project identity derives from. */
 export type SpaceRepo = Pick<Repo, 'id' | 'upstream' | 'repoIcon' | 'gitRemoteIdentity'>

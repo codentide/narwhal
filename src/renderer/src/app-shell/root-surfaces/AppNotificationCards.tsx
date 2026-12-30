@@ -156,8 +156,8 @@ export function AppNotificationCards({
         </OverlayBoundary>
       ) : null}
       <NotificationCardStack>
-      {/* Narwhal: own update flow (narwhal-sync); upstream's card stays idle. */}
-      <NarwhalUpdateCard />
+        {/* Narwhal: own update flow (narwhal-sync); upstream's card stays idle. */}
+        <NarwhalUpdateCard />
         {stackIntro ? intro : null}
         {mainWindow && chatUiHereCornerCardOpen ? (
           <Suspense fallback={null}>

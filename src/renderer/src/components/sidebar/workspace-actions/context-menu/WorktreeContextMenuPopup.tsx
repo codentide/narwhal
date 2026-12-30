@@ -235,8 +235,13 @@ export function WorktreeContextMenuPopup({
                   onAssignWorkspaceStatus={handleAssignWorkspaceStatus}
                   workspaceStatuses={workspaceStatuses}
                 />
-          {/* Narwhal: feature groups, below the workspace status. */}
-          <WorktreeGroupMenuItems targets={model.activeContextWorktrees} disabled={isDeleting} />
+              )}
+              {/* Narwhal: feature groups, below the workspace status. */}
+              {isThreadHome ? null : (
+                <WorktreeGroupMenuItems
+                  targets={model.activeContextWorktrees}
+                  disabled={isDeleting}
+                />
               )}
               {isMultiContext && (
                 <WorktreeBatchWindowMenuItems

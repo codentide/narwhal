@@ -1,4 +1,5 @@
 // Import-free on purpose: it must evaluate before the persisted stores hydrate from localStorage.
+// COMPAT(cachalote-rename): profiles from before the Narwhal rename keep the old keys; revisit 2027-06-30.
 type LegacyStorage = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>
 
 type LegacyKeyMigration = {

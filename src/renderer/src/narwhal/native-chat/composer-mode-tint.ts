@@ -1,5 +1,5 @@
-import type { SessionOptionDescriptor } from '../../../../shared/native-chat/input/native-chat-session-options'
-import { AGENT_CHAT_PERMISSION_MODE_OPTION_ID } from '../../../../shared/agent-launch/permissions/agent-chat-permission-mode-option-id'
+import type { SessionOptionDescriptor } from '#shared/native-chat/input/native-chat-session-options'
+import { AGENT_CHAT_PERMISSION_MODE_OPTION_ID } from '#shared/agent-launch/permissions/agent-chat-permission-mode-option-id'
 import { COMMAND_MODE_PREFIX } from './command-mode-extension'
 
 // Only plan and bash tint the composer; permission modes show in the menu instead.

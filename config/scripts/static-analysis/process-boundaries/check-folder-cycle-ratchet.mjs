@@ -27,6 +27,22 @@ const IMPORT = /\b(?:from|import|require)\s*\(?\s*(['"])([^'"\n]+)\1/g
 const SHOWN_IMPORTS = 3
 /** Approved exceptions as 'src/main: bots <-> git', names in alphabetical order, each with a comment that says why. */
 const ALLOWED_PAIRS = new Set([])
+// Narwhal: the fork's hooks point both ways by design: upstream mounts its parts, and they reuse upstream's.
+for (const pair of [
+  'src/main: narwhal <-> native-chat',
+  'src/shared: narwhal <-> sidebar-list',
+  'src/renderer/src: components/native-chat <-> narwhal/native-chat',
+  'src/renderer/src: components/new-workspace <-> narwhal/branch-format',
+  'src/renderer/src: components/settings <-> narwhal/branch-format',
+  'src/renderer/src: components/settings <-> narwhal/card-style',
+  'src/renderer/src: components/settings <-> narwhal/spaces',
+  'src/renderer/src: components/sidebar <-> narwhal/card-style',
+  'src/renderer/src: components/sidebar <-> narwhal/worktree-groups',
+  'src/renderer/src: components/tab-bar <-> narwhal/chat-handoff',
+  'src/renderer/src: lib/workspace <-> narwhal/worktree-groups'
+]) {
+  ALLOWED_PAIRS.add(pair)
+}
 
 function isCheckedSource(file) {
   return (

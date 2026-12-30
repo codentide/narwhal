@@ -1,5 +1,5 @@
 import { i18n } from '../../i18n/i18n'
-import { renameAppInCatalog } from '../../../../shared/narwhal/i18n/app-name-catalog'
+import { renameAppInCatalog } from '#shared/narwhal/i18n/app-name-catalog'
 
 // Imported for its effect from the app root: the titlebar and the empty-state screen.
 renameAppInCatalog(i18n, {

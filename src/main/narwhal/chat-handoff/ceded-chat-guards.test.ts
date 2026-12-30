@@ -7,22 +7,21 @@ import {
   restTestSend,
   type RestTestRig
 } from '../../native-chat/agent-session-wire/host/testing/structured-agent-session-rest-test-rig.test-fixture'
-import {
-  createTestParams,
-  CREATE_TEST_CALLER as CALLER
-} from '../../native-chat/agent-session-wire/host/testing/structured-agent-session-create.test-fixture'
+import { createTestParams } from '../../native-chat/agent-session-wire/host/testing/structured-agent-session-create.test-fixture'
 import {
   HOST_TEST_SESSION as SESSION,
   HOST_TEST_THREAD as THREAD,
   hostTestOperationId
 } from '../../native-chat/agent-session-wire/host/testing/structured-agent-session-host-test-data.test-fixture'
 import type { AgentSessionAttachParams } from '../../native-chat/agent-session-wire/acquisition/structured-agent-session-attach'
-import { codexProviderHandle } from '../../../shared/agent-session/lifecycle/provider-handles/agent-session-provider-handle-encoding'
+import { codexProviderHandle } from '#shared/agent-session/lifecycle/provider-handles/agent-session-provider-handle-encoding'
 import {
   configureNarwhalCededChats,
   markNarwhalCededChat,
   unmarkNarwhalCededChat
 } from './ceded-chats'
+
+const CALLER = { callerKey: 'client-1' }
 
 let rig: RestTestRig
 let cededDirectory: string

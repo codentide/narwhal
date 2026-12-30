@@ -4,7 +4,7 @@ import { Button } from '@/components/ui/button'
 import { UpdateCheckFeedback } from '@/components/maintenance/update-card/UpdateCheckFeedback'
 import { isMainWindow } from '@/lib/workspace/ownership/window-ownership-identity'
 import * as rendererI18n from '@/i18n/i18n'
-import type { NarwhalUpdateState } from '../../../../shared/narwhal/narwhal-update-state'
+import type { NarwhalUpdateState } from '#shared/narwhal/narwhal-update-state'
 
 const TEXT = {
   checking: { es: 'Buscando actualizaciones…', en: 'Checking for updates…' },

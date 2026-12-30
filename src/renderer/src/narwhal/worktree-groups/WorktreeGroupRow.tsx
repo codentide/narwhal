@@ -20,25 +20,7 @@ import {
   WorktreeGroupActions
 } from './WorktreeGroupActions'
 import { writeWorkspaceDragData } from '../../components/sidebar/workspace-status/presentation/workspace-status-drag-data'
-import type { DraggedWorktreeCopies } from '../../components/sidebar/worktree-list/drag/dragged-worktree-copies'
-import { useAppStore } from '@/store'
-import { selectWorktreesByRepo } from '@/store/workspaces/catalog/workspace-record-fields'
 import { usePublishGuideAnchor } from './worktree-group-guide-anchor'
-
-type CardDragStart = (
-  event: React.DragEvent<HTMLDivElement>,
-  worktreeId: string,
-  draggedCopies: DraggedWorktreeCopies
-) => void
-
-// The members as the sidebar's own card drag carries them, so the drop targets treat them alike.
-function memberCopies(worktreeIds: readonly string[]): DraggedWorktreeCopies {
-  const all = Object.values(selectWorktreesByRepo(useAppStore.getState())).flat()
-  return worktreeIds.flatMap((id) => {
-    const worktree = all.find((candidate) => candidate.id === id)
-    return worktree ? [{ id: worktree.id, hostId: worktree.hostId }] : []
-  })
-}
 
 // Keeps a click on the ⋯ button from toggling or dragging the header.
 function stopHeaderEvent(event: React.SyntheticEvent): void {
@@ -47,16 +29,11 @@ function stopHeaderEvent(event: React.SyntheticEvent): void {
 
 export function WorktreeGroupRow({
   row,
-  isGrouped,
-  onDragStart,
-  onDragEnd
+  isGrouped
 }: {
   row: NarwhalWorktreeGroupRow
   /** False in the flat "None" view, which has no section indent to align with. */
   isGrouped: boolean
-  /** The sidebar's card drag session, so status sections and rows accept the folder. */
-  onDragStart?: CardDragStart
-  onDragEnd?: () => void
 }): React.JSX.Element {
   const toggleCollapsed = useWorktreeGroupsStore((s) => s.toggleCollapsed)
   const requestName = useWorktreeGroupsStore((s) => s.requestName)
@@ -81,20 +58,7 @@ export function WorktreeGroupRow({
           style={{ paddingLeft }}
           // Dropped on a status, the folder moves the members it shows in this section.
           draggable
-          onDragStart={(event) => {
-            const copies = memberCopies(row.worktreeIds)
-            const first = copies[0]
-            if (!first) {
-              event.preventDefault()
-              return
-            }
-            writeWorkspaceDragData(
-              event.dataTransfer,
-              copies.map((copy) => copy.id)
-            )
-            onDragStart?.(event, first.id, copies)
-          }}
-          onDragEnd={() => onDragEnd?.()}
+          onDragStart={(event) => writeWorkspaceDragData(event.dataTransfer, row.worktreeIds)}
           onClick={() => toggleCollapsed(row.groupId)}
           onDoubleClick={() => requestName({ mode: 'rename', groupId: row.groupId })}
         >

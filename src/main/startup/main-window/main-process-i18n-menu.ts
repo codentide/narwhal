@@ -41,7 +41,7 @@ import { logStartupMilestone } from '../../diagnostics/startup-diagnostics'
 import { getLoadedBrowserHub } from '../../browser/hub/browser-hub-loader'
 
 // Narwhal: the visible app name in the macOS menu bar.
-import { NARWHAL_APP_NAME } from '../../../shared/narwhal/narwhal-name'
+import { NARWHAL_APP_NAME } from '#shared/narwhal/narwhal-name'
 // Narwhal: About and Hide name the app through the translation catalog.
 import '../../narwhal/i18n/app-name-menu'
 let windowMenuRegistryWired = false

@@ -1,8 +1,8 @@
 import { defineFixture } from '../../component-fixtures/component-fixture'
 import { useAppStore } from '@/store'
-import type { Repo } from '../../../../shared/repository/repo-types'
-import type { Worktree } from '../../../../shared/worktree/types'
-import type { WorktreeCardProperty } from '../../../../shared/ui-chrome/ui-chrome-types'
+import type { Repo } from '#shared/repository/repo-types'
+import type { Worktree } from '#shared/worktree/types'
+import type { WorktreeCardProperty } from '#shared/ui-chrome/ui-chrome-types'
 import WorktreeCard from '@/components/sidebar/workspace-card/surface/WorktreeCard'
 import {
   makeWorktree,

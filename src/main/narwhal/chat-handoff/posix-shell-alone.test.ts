@@ -1,12 +1,12 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import type { ProcessTableRow } from '../../../shared/process-observation/tables/process-table-snapshot'
+import type { ProcessTableRow } from '#shared/process-observation/tables/process-table-snapshot'
 
 const snapshot = vi.hoisted(() => {
   const rows: ProcessTableRow[] = []
   return { rows }
 })
 
-vi.mock('../../../shared/process-observation/tables/process-table-snapshot-reader', () => ({
+vi.mock('#shared/process-observation/tables/process-table-snapshot-reader', () => ({
   getFreshShellForegroundSnapshot: async () => snapshot.rows
 }))
 

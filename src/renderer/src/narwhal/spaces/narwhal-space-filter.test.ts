@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest'
 import { useAppStore } from '@/store/index'
-import type { Repo } from '../../../../shared/repository/repo-types'
+import type { Repo } from '#shared/repository/repo-types'
 import { presetFilterFor, resolveSpaceSelection } from './narwhal-space-filter'
 import { migratePersistedSpaces, useNarwhalSpacesStore } from './narwhal-spaces-store'
 

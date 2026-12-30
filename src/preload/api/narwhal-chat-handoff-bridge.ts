@@ -2,7 +2,7 @@ import { ipcRenderer } from 'electron'
 import {
   NARWHAL_CHAT_HANDOFF_CHANNELS,
   type NarwhalChatHandoffApi
-} from '../../shared/narwhal/chat-handoff/chat-handoff-ipc'
+} from '#shared/narwhal/chat-handoff/chat-handoff-ipc'
 
 export const narwhalChatHandoffApi = {
   chatToTerminal: (sessionId) =>

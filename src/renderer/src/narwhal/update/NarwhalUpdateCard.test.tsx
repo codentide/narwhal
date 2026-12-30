@@ -2,7 +2,7 @@
 
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
-import type { NarwhalUpdateState } from '../../../../shared/narwhal/narwhal-update-state'
+import type { NarwhalUpdateState } from '#shared/narwhal/narwhal-update-state'
 import { NarwhalUpdateCard } from './NarwhalUpdateCard'
 
 let push: (state: NarwhalUpdateState) => void = () => {}

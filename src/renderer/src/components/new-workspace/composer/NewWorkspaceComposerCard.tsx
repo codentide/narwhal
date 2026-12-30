@@ -353,10 +353,6 @@ export default function NewWorkspaceComposerCard(
     />
   )
   const memberBranchesSection = (
-        {/* Narwhal: branch name from the project's template. */}
-        {props.selectedRepoIsGit ? <ComposerBranchFormatField {...props} /> : null}
-        {/* Narwhal: only worktree creations go through the group binding. */}
-        {props.selectedRepoIsGit ? <ComposerWorktreeGroupField /> : null}
     <ComposerMemberBaseBranchesSection
       key={JSON.stringify([
         selectedProjectId ?? selectedRepoProjectId,
@@ -436,6 +432,10 @@ export default function NewWorkspaceComposerCard(
           <div className={cn('min-h-0 min-w-0 space-y-4 pt-3', contentClassName)}>
             {projectSection}
             {nameSection}
+            {/* Narwhal: branch name from the project's template. */}
+            {props.selectedRepoIsGit ? <ComposerBranchFormatField {...props} /> : null}
+            {/* Narwhal: only worktree creations go through the group binding. */}
+            {props.selectedRepoIsGit ? <ComposerWorktreeGroupField /> : null}
             {memberBranchesSection}
             <NewWorkspaceComposerAgentSection
               {...props}

@@ -5,16 +5,16 @@ import { cn } from '@/lib/class-names'
 import {
   getRepoExecutionHostId,
   LOCAL_EXECUTION_HOST_ID
-} from '../../../../shared/execution-host/execution-host'
+} from '#shared/execution-host/execution-host'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useNow } from '@/lib/window-activity/use-now'
-import { formatShortTimeAgo } from '../../../../shared/time-format/short-time-ago'
+import { formatShortTimeAgo } from '#shared/time-format/short-time-ago'
 import type { WorktreeCardController } from '@/components/sidebar/workspace-card/controller/use-worktree-card-controller'
 import { getCompactAgentSecondary } from '@/components/sidebar/workspace-card/activity/worktree-card-compact-agent-row'
 import { useWorktreeCardRolledUpUnread } from '@/components/sidebar/workspace-card/surface/worktree-card-title-status'
 import { resolveRepoHeaderColor } from '@/components/sidebar/worktree-list/rows/project-header-color'
 import { conflictOperationLabel } from '@/components/sidebar/workspace-card/metadata/worktree-conflict-label'
-import { useIsSleepingWorktree } from '@/components/sidebar/workspace-actions/sleep/use-worktree-sleep-state'
+import { useIsSleepingWorktree } from '@/lib/workspace/sleep/use-worktree-sleep-state'
 import {
   renderWorktreeCardIndicators,
   WorktreeCardMetaDetailsHover
@@ -151,7 +151,14 @@ const CARD_BOX_CLASS_NAME =
   'flex min-w-0 flex-1 flex-col gap-[5px] rounded-lg border border-transparent p-2.5 transition-[background-color,border-color] duration-200'
 
 /** Narwhal's card: project, branch and time; the name; the lead agent's state. */
-export function NarwhalCardContent({ card }: { card: WorktreeCardController }): React.JSX.Element {
+export function NarwhalCardContent({
+  card,
+  contentRef
+}: {
+  card: WorktreeCardController
+  /** Upstream measures the card's content here; without it the row keeps a stale height. */
+  contentRef?: React.Ref<HTMLDivElement>
+}): React.JSX.Element {
   const { worktree, repo, branch } = card
   const now = useNow(30_000)
   const unread = useWorktreeCardRolledUpUnread()
@@ -196,6 +203,7 @@ export function NarwhalCardContent({ card }: { card: WorktreeCardController }): 
   if (asleep && !card.isActiveSurface) {
     return (
       <div
+        ref={contentRef}
         data-narwhal-card=""
         data-narwhal-card-quiet={quiet || undefined}
         className={cn(boxClassName, 'py-1.5')}
@@ -231,7 +239,12 @@ export function NarwhalCardContent({ card }: { card: WorktreeCardController }): 
   const model = showLead && showModel ? (lead.agent.entry.model?.trim() ?? '') : ''
 
   return (
-    <div data-narwhal-card="" data-narwhal-card-quiet={quiet || undefined} className={boxClassName}>
+    <div
+      ref={contentRef}
+      data-narwhal-card=""
+      data-narwhal-card-quiet={quiet || undefined}
+      className={boxClassName}
+    >
       <WorktreeGroupTreeGuide worktreeId={worktree.id} />
       <div className="flex min-w-0 items-center gap-1.5">
         {projectBadge}
@@ -267,7 +280,7 @@ export function NarwhalCardContent({ card }: { card: WorktreeCardController }): 
             <>
               <CardStateIcon state={lead.state} />
               <span className="min-w-0 flex-1 truncate text-2xs text-muted-foreground">
-                {getCompactAgentSecondary(lead.agent, now)}
+                {getCompactAgentSecondary(lead.agent, now, true)}
               </span>
               {model ? (
                 <span

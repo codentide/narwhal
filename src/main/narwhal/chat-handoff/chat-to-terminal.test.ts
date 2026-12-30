@@ -38,7 +38,8 @@ beforeEach(async () => {
     store: await openTestAgentSessionRecordStore(directory),
     adapter,
     journalDatabase: await openTestAgentSessionDatabase(directory),
-    claimKeyId: 'key-1'
+    claimKeyId: 'key-1',
+    checkpointFolder: (_location, folder) => folder
   })
 })
 

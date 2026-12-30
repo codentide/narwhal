@@ -1,5 +1,5 @@
 // Pure decisions behind Narwhal's "Check for Updates…"; the effects live in narwhal-self-update.ts.
-import { toChangeTitle, type NarwhalUpdateState } from '../../shared/narwhal/narwhal-update-state'
+import { toChangeTitle, type NarwhalUpdateState } from '#shared/narwhal/narwhal-update-state'
 
 export type UpstreamCheck = { kind: 'current' } | { kind: 'new'; tag: string } | { kind: 'error' }
 

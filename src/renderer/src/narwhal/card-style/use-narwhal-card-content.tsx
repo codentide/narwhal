@@ -6,9 +6,12 @@ import { NarwhalCardContent } from './NarwhalCardContent'
 
 /**
  * Narwhal's content for a card, or null to keep upstream's: inline rename, one-line rows,
- * folder workspaces and affiliate lists still draw the upstream template.
+ * folder workspaces, affiliate lists and the unified sidebar's threads still draw the upstream template.
  */
-export function useNarwhalCardContent(card: WorktreeCardController): React.ReactNode | null {
+export function useNarwhalCardContent(
+  card: WorktreeCardController,
+  contentRef: React.Ref<HTMLDivElement>
+): React.ReactNode | null {
   const enabled = useNarwhalCardStyleStore((s) => s.narwhalCards)
   if (
     !enabled ||
@@ -17,9 +20,11 @@ export function useNarwhalCardContent(card: WorktreeCardController): React.React
     card.titleRenaming ||
     card.compactLine ||
     card.affiliateListMode ||
-    card.isFolder
+    card.isFolder ||
+    card.tab ||
+    card.threadRows
   ) {
     return null
   }
-  return <NarwhalCardContent card={card} />
+  return <NarwhalCardContent card={card} contentRef={contentRef} />
 }

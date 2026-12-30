@@ -1,7 +1,7 @@
 import path from 'node:path'
 import { app, ipcMain } from 'electron'
-import { LOCAL_EXECUTION_HOST_ID } from '../../../shared/execution-host/execution-host'
-import { NARWHAL_CHAT_HANDOFF_CHANNELS } from '../../../shared/narwhal/chat-handoff/chat-handoff-ipc'
+import { LOCAL_EXECUTION_HOST_ID } from '#shared/execution-host/execution-host'
+import { NARWHAL_CHAT_HANDOFF_CHANNELS } from '#shared/narwhal/chat-handoff/chat-handoff-ipc'
 import type { StructuredAgentSessionHost } from '../../native-chat/agent-session-wire/host/structured-agent-session-host'
 import { getStructuredAgentSessionHost } from '../../native-chat/agent-session-wire/host/structured-agent-session-registry'
 import {

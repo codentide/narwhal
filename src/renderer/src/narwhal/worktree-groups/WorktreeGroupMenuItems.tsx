@@ -6,7 +6,7 @@ import {
   DropdownMenuSubContent,
   DropdownMenuSubTrigger
 } from '@/components/ui/dropdown-menu'
-import type { Worktree } from '../../../../shared/worktree/types'
+import type { Worktree } from '#shared/worktree/types'
 import { useWorktreeGroupsStore } from './worktree-groups-store'
 import { AFTER_MENU_CLOSE_MS, worktreeGroupLabel } from './worktree-group-labels'
 

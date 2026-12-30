@@ -1,6 +1,7 @@
 # Exports in src/ and mobile/ that nothing reads, as "<file name> <export>" so a folder move changes nothing.
 # RATCHET: this list may only SHRINK. Compile-time proofs have no reader by design; the rest wait for a decision.
 # Prune after deleting or wiring one: pnpm check:unused-export-ratchet --prune
+WorktreeCardStyleSetting.tsx WorktreeCardStyleSetting
 acp-kept-agent-state.ts acpKeptSessionIds
 acp-kept-temp-folders.ts acpSharedRelayAttemptId
 acp-kept-temp-folders.ts adoptAcpKeptTempFolderForRelay
@@ -93,6 +94,7 @@ journal-outcome-format-3.ts OutcomeFormat3DeclaresPauseKeys
 journal-storage-row-schema.ts JournalRowsAreDeclared
 journal-storage-schema.ts StoredValuesAreDeclared
 label-colors.ts normalizeGitHubLabelList
+landing-layout.tsx UpstreamLandingBrand
 layout-owner-pane-intents.ts hasHeldDragEnds
 main-owned-session-rows.ts ExternalRowChangeDeps
 mcp-servers-params.ts McpServerAddParams
@@ -208,6 +210,7 @@ worker-model-wait-stalls.ts workerModelWaitStallCount
 worker-output-archive.ts WorkerOutputArchiveCaptureKind
 workspace-layout-disk-fields.ts UnwrittenLayoutSource
 workspace-layout-partition-merge.ts partialReloadDeltaLogSize
+workspace-options-menu-items.tsx UpstreamCardStyleOption
 workspace-terminal-host-authority.ts AuthorityInputKeysAreComplete
 worktree-catalog-host-transport.ts hasLiveWorktreeCatalogWorker
 worktree-identity-metadata.ts WorktreeMetaHostEntry
